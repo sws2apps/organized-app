@@ -127,16 +127,16 @@ const useMonthlyView = () => {
     Array(selectedWeeks.length).fill(false)
   );
   const [isChairmanAYFParts1, setIsChairmanAYFParts1] = useState(
-    Array(selectedWeeks.length).fill(false)
+    new Array(selectedWeeks.length).fill(false)
   );
   const [isChairmanAYFParts2, setIsChairmanAYFParts2] = useState(
-    Array(selectedWeeks.length).fill(false)
+    new Array(selectedWeeks.length).fill(false)
   );
   const [isChairmanAYFParts3, setIsChairmanAYFParts3] = useState(
-    Array(selectedWeeks.length).fill(false)
+    new Array(selectedWeeks.length).fill(false)
   );
   const [isChairmanAYFParts4, setIsChairmanAYFParts4] = useState(
-    Array(selectedWeeks.length).fill(false)
+    new Array(selectedWeeks.length).fill(false)
   );
   const [lcCount, setLcCount] = useState(Array(selectedWeeks.length).fill(1));
   const [customPartEnabled, setCustomPartEnabled] = useState(

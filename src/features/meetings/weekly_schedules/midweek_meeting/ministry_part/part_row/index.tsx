@@ -22,11 +22,9 @@ const PartRow = (props: PartRowProps) => {
   const { showAuxClass, studentField, ayfType, isChairmanPart, showAssistant } =
     usePartRow(props);
 
-  const mainHallLabel = isChairmanPart
-    ? t('tr_chairman')
-    : ayfType === AssignmentCode.MM_Discussion
-      ? t('tr_brother')
-      : t('tr_student');
+  let mainHallLabel = t('tr_student');
+  if (ayfType === AssignmentCode.MM_Discussion) mainHallLabel = t('tr_brother');
+  if (isChairmanPart) mainHallLabel = t('tr_chairman');
 
   return (
     <DoubleFieldContainer sx={{ flexDirection: laptopUp ? 'row' : 'column' }}>
