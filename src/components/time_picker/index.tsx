@@ -8,6 +8,13 @@ import { useAppTranslation } from '@hooks/index';
 import InputTextField from './slots/textfield';
 import ActionBar from './slots/actionbar';
 
+// a stable key while empty, so the picker is not remounted on every render
+const getPickerKey = (value: Date | null) => {
+  if (!value || Number.isNaN(value.getTime())) return 'empty';
+
+  return value.toISOString();
+};
+
 /**
  * Custom time picker component.
  *
@@ -17,13 +24,6 @@ import ActionBar from './slots/actionbar';
  * @param props.value The value of the time picker.
  * @param props.onChange Function to handle value change.
  */
-// a stable key while empty, so the picker is not remounted on every render
-const getPickerKey = (value: Date | null) => {
-  if (!value || Number.isNaN(value.getTime())) return 'empty';
-
-  return value.toISOString();
-};
-
 const TimePicker = ({
   ampm,
   label,
