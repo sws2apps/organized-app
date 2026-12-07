@@ -88,10 +88,12 @@ const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
 
     if (!override) return '';
 
+    const language = appLang ?? undefined;
+
     // short names start on Sunday, the override counts from Monday
     const weekday = desktopUp
-      ? generateWeekday(appLang)[override.weekday]
-      : generateDayShortNames(appLang)[(override.weekday + 1) % 7];
+      ? generateWeekday(language)[override.weekday]
+      : generateDayShortNames(language)[(override.weekday + 1) % 7];
     const time = formatDate(
       generateDateFromTime(override.time),
       hour24 ? 'HH:mm' : 'h:mm a'
