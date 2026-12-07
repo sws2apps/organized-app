@@ -10,7 +10,11 @@ import { WeekTypeSelectorType } from './index.types';
 import { SchedWeekType, WeekTypeCongregation } from '@definition/schedules';
 import { UpdateSpec } from 'dexie';
 import { schedulesGetDayTimeOverride } from '@services/app/schedules';
-import { generateWeekday } from '@services/i18n/translation';
+import {
+  generateDayShortNames,
+  generateWeekday,
+} from '@services/i18n/translation';
+import { useBreakpoints } from '@hooks/index';
 import { formatDate, generateDateFromTime } from '@utils/date';
 
 const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
@@ -19,6 +23,8 @@ const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
   const userDataView = useAtomValue(userDataViewState);
   const hour24 = useAtomValue(hour24FormatState);
   const appLang = useAtomValue(appLangState);
+
+  const { desktopUp } = useBreakpoints();
 
   const [dayTimeOpen, setDayTimeOpen] = useState(false);
 
@@ -82,14 +88,17 @@ const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
 
     if (!override) return '';
 
-    const weekday = generateWeekday(appLang)[override.weekday];
+    // short names start on Sunday, the override counts from Monday
+    const weekday = desktopUp
+      ? generateWeekday(appLang)[override.weekday]
+      : generateDayShortNames(appLang)[(override.weekday + 1) % 7];
     const time = formatDate(
       generateDateFromTime(override.time),
       hour24 ? 'HH:mm' : 'h:mm a'
     );
 
     return `${weekday} ${time}`;
-  }, [schedule, meeting, userDataView, hour24, appLang]);
+  }, [schedule, meeting, userDataView, hour24, appLang, desktopUp]);
 
   const handleOpenDayTime = () => setDayTimeOpen(true);
 
