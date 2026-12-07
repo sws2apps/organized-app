@@ -48,7 +48,7 @@ const useWeekHeader = ({ dataView, week }: WeekHeaderType) => {
 
     return meetingDate.locale;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source, weekType, schedule]);
+  }, [source, weekType, schedule, dataView]);
 
   const header = useMemo(() => {
     if (!source) return '';

@@ -84,11 +84,12 @@ const useWeekendEditor = () => {
     const meetingDate = schedulesGetMeetingDate({
       week: selectedWeek,
       meeting: 'weekend',
+      dataView,
     });
 
     return meetingDate.locale;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedWeek, weekType, schedule]);
+  }, [selectedWeek, weekType, schedule, dataView]);
 
   const wtStudyTitle = useMemo(() => {
     if (!source) return '';

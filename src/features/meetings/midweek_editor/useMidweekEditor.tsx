@@ -109,11 +109,12 @@ const useMidweekEditor = () => {
     const meetingDate = schedulesGetMeetingDate({
       week: selectedWeek,
       meeting: 'midweek',
+      dataView,
     });
 
     return meetingDate.locale;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedWeek, weekType, schedule]);
+  }, [selectedWeek, weekType, schedule, dataView]);
 
   const isGroup = useMemo(() => dataView !== 'main', [dataView]);
 

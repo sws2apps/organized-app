@@ -36,7 +36,7 @@ const WeekTypeSelector = (props: WeekTypeSelectorType) => {
         label={t('tr_weekType')}
         fullWidth={false}
         sx={{ width: '100%', flex: 1 }}
-        menuMaxHeight="none"
+        menuMaxHeight="calc(100% - 96px)"
         value={weekType}
         renderValue={() => (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -59,7 +59,7 @@ const WeekTypeSelector = (props: WeekTypeSelectorType) => {
             return;
           }
 
-          handleWeekTypeChange(+e.target.value);
+          void handleWeekTypeChange(Number(e.target.value));
         }}
       >
         {options.map((weekType) => (

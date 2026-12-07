@@ -48,13 +48,13 @@ const useWeekItem = (week: string) => {
   }, [schedule, dataView]);
 
   const weekDateLocale = useMemo(() => {
-    const meetingDate = schedulesGetMeetingDate({ week, meeting });
+    const meetingDate = schedulesGetMeetingDate({ week, meeting, dataView });
 
     if (!meetingDate.date) return meetingDate.locale;
 
     return formatDate(new Date(meetingDate.date), shortDateFormat);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [week, meeting, weekType, shortDateFormat, schedule]);
+  }, [week, meeting, weekType, shortDateFormat, schedule, dataView]);
 
   const { assigned, total } = useMemo(() => {
     const values = { assigned: 0, total: 0 };

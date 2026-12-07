@@ -18,7 +18,7 @@ const DayTimeOverride = (props: DayTimeOverrideProps) => {
     weekday,
     setWeekday,
     time,
-    setTime,
+    handleTimeChange,
     hour24,
     usualLabel,
     isOverridden,
@@ -50,7 +50,7 @@ const DayTimeOverride = (props: DayTimeOverrideProps) => {
           label={t('tr_timerLabelTime')}
           ampm={!hour24}
           value={time}
-          onChange={setTime}
+          onChange={handleTimeChange}
         />
 
         <Typography className="body-small-regular" color="var(--grey-400)">

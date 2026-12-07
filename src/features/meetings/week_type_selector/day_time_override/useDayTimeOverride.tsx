@@ -125,6 +125,13 @@ const useDayTimeOverride = ({
     } as unknown as UpdateSpec<SchedWeekType>);
   };
 
+  const handleTimeChange = (value: Date | null) => {
+    // a partly cleared picker emits an invalid date: keep the last valid time
+    if (!value || Number.isNaN(value.getTime())) return;
+
+    setTime(value);
+  };
+
   const handleSave = async () => {
     const timeValue = time ? formatDate(time, 'HH:mm') : usualTime;
     const isUsual = weekday === usualWeekday && timeValue === usualTime;
@@ -140,19 +147,22 @@ const useDayTimeOverride = ({
     onClose();
   };
 
+  const overrideWeekday = override?.weekday;
+  const overrideTime = override?.time;
+
   useEffect(() => {
     if (!open) return;
 
-    setWeekday(override?.weekday ?? usualWeekday);
-    setTime(generateDateFromTime(override?.time ?? usualTime));
-  }, [open, override, usualWeekday, usualTime]);
+    setWeekday(overrideWeekday ?? usualWeekday);
+    setTime(generateDateFromTime(overrideTime ?? usualTime));
+  }, [open, overrideWeekday, overrideTime, usualWeekday, usualTime]);
 
   return {
     days,
     weekday,
     setWeekday,
     time,
-    setTime,
+    handleTimeChange,
     hour24,
     usualLabel,
     isOverridden: !!override,

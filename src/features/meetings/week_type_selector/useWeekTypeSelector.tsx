@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { weekTypeLocaleState } from '@states/weekType';
+import { appLangState } from '@states/app';
 import { schedulesState } from '@states/schedules';
 import { Week } from '@definition/week_type';
 import { hour24FormatState, userDataViewState } from '@states/settings';
@@ -17,6 +18,7 @@ const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
   const schedules = useAtomValue(schedulesState);
   const userDataView = useAtomValue(userDataViewState);
   const hour24 = useAtomValue(hour24FormatState);
+  const appLang = useAtomValue(appLangState);
 
   const [dayTimeOpen, setDayTimeOpen] = useState(false);
 
@@ -80,14 +82,14 @@ const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
 
     if (!override) return '';
 
-    const weekday = generateWeekday()[override.weekday];
+    const weekday = generateWeekday(appLang)[override.weekday];
     const time = formatDate(
       generateDateFromTime(override.time),
       hour24 ? 'HH:mm' : 'h:mm a'
     );
 
     return `${weekday} ${time}`;
-  }, [schedule, meeting, userDataView, hour24]);
+  }, [schedule, meeting, userDataView, hour24, appLang]);
 
   const handleOpenDayTime = () => setDayTimeOpen(true);
 
