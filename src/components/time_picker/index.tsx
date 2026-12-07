@@ -66,7 +66,11 @@ const TimePicker = ({
         sx={{ flex: 1, minWidth: '120px', width: '100%', ...sx }}
       >
         <DesktopTimePicker
-          key={value ? value.toISOString() : crypto.randomUUID()}
+          key={
+            value && !Number.isNaN(value.getTime())
+              ? value.toISOString()
+              : 'empty'
+          }
           readOnly={readOnly}
           localeText={{ toolbarTitle: t('tr_pickerSelectTime') }}
           open={!readOnly && open}
