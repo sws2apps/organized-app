@@ -2069,7 +2069,9 @@ export const schedulesMidweekData = (
   const result = {} as MidweekMeetingDataType;
 
   // get meeting parts timing
-  let pgmStart = store.get(midweekMeetingTimeState);
+  let pgmStart =
+    schedulesGetDayTimeOverride({ schedule, meeting: 'midweek', dataView })
+      ?.time ?? store.get(midweekMeetingTimeState);
   const use24 = store.get(hour24FormatState);
 
   if (!use24) {
@@ -2868,6 +2870,25 @@ export const scheduleDeleteWeekendOutgoingTalk = async (
     'weekend_meeting.outgoing_talks': outgoingSchedule,
   });
 };
+
+export const schedulesGetDayTimeOverride = ({
+  schedule,
+  meeting,
+  dataView,
+}: {
+  schedule: SchedWeekType;
+  meeting: 'midweek' | 'weekend';
+  dataView: string;
+}): { weekday: number; time: string } | undefined => {
+  const override = schedule[`${meeting}_meeting`]?.day_time_override?.find(
+    (record) => record.type === dataView
+  );
+
+  if (typeof override?.weekday !== 'number') return;
+
+  return { weekday: override.weekday, time: override.time };
+};
+
 /**
  * Resolves the actual calendar date of a meeting week.
  *
@@ -2897,6 +2918,11 @@ export const schedulesResolveMeetingDate = ({
   dataView: string;
 }): Date => {
   const week = schedule.weekOf;
+
+  const override = schedulesGetDayTimeOverride({ schedule, meeting, dataView });
+
+  if (override) return addDays(week, override.weekday);
+
   const coMidweekMeetingDay =
     settings.cong_settings.circuit_overseer.midweek_meeting_day?.value ?? 1;
   const weekTypes = schedule[`${meeting}_meeting`]

@@ -54,7 +54,7 @@ const useWeekItem = (week: string) => {
 
     return formatDate(new Date(meetingDate.date), shortDateFormat);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [week, meeting, weekType, shortDateFormat]);
+  }, [week, meeting, weekType, shortDateFormat, schedule]);
 
   const { assigned, total } = useMemo(() => {
     const values = { assigned: 0, total: 0 };
