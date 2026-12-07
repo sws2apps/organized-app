@@ -55,7 +55,7 @@
     "interweave": "^13.1.1",
     "jotai": "^3.0.0",
     "jszip": "^3.10.1",
-    "meeting-schedules-parser": "^4.5.0",
+    "meeting-schedules-parser": "^4.6.0",
     "mui-one-time-password-input": "^7.0.0",
     "nanoid": "^5.1.16",
     "node-html-parser": "^7.1.0",
