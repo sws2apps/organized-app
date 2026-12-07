@@ -69,6 +69,7 @@ import {
   schedulesResolveMeetingDate,
 } from './schedules';
 import {
+  sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
   sourcesCheckLCElderAssignment,
@@ -467,7 +468,9 @@ const getCodeAndElderOnlyAssistant = (
       ? sourcesCheckAYFExplainBeliefsAssignment(sourceSrc, sourceLocale)
       : false;
   const isValidAssistantPart =
-    STUDENT_ASSIGNMENT.includes(sourceType) && !isTalk;
+    STUDENT_ASSIGNMENT.includes(sourceType) &&
+    !isTalk &&
+    !sourcesCheckAYFChairmanAssignment(sourceSrc, sourceLocale);
 
   // If the task does not need an assistant (e.g. pure talk), we abort.
   if (!isValidAssistantPart) return undefined;
@@ -605,6 +608,8 @@ export const getCodeAndElderOnly = (
       `ayf_part${partIndex}` as keyof typeof source.midweek_meeting
     ] as ApplyMinistryType;
     if (!ayfPart) return undefined;
+    if (sourcesCheckAYFChairmanAssignment(ayfPart.src[lang], sourceLocale))
+      return undefined;
     code = ayfPart.type[lang];
     if (code === AssignmentCode.MM_Discussion && key.includes('_B'))
       return undefined;
