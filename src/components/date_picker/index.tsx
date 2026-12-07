@@ -70,7 +70,7 @@ const DatePicker = ({
 
   const handleAccept = (accepted: Date | null = valueTmp) => {
     if (readOnly || !isPickerDateAllowed(accepted, bounds)) return;
-    if (defaultPending.current) onChange?.(accepted);
+    if (defaultPending.current) void onChange?.(accepted);
     defaultPending.current = false;
     setOpen(false);
   };
