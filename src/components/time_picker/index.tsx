@@ -17,6 +17,13 @@ import ActionBar from './slots/actionbar';
  * @param props.value The value of the time picker.
  * @param props.onChange Function to handle value change.
  */
+// a stable key while empty, so the picker is not remounted on every render
+const getPickerKey = (value: Date | null) => {
+  if (!value || Number.isNaN(value.getTime())) return 'empty';
+
+  return value.toISOString();
+};
+
 const TimePicker = ({
   ampm,
   label,
@@ -66,11 +73,7 @@ const TimePicker = ({
         sx={{ flex: 1, minWidth: '120px', width: '100%', ...sx }}
       >
         <DesktopTimePicker
-          key={
-            value && !Number.isNaN(value.getTime())
-              ? value.toISOString()
-              : 'empty'
-          }
+          key={getPickerKey(value)}
           readOnly={readOnly}
           localeText={{ toolbarTitle: t('tr_pickerSelectTime') }}
           open={!readOnly && open}
