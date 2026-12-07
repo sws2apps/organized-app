@@ -127,7 +127,7 @@ const useDayTimeOverride = ({
 
   const handleTimeChange = (value: Date | null) => {
     // a partly cleared picker emits an invalid date: keep the last valid time
-    if (!value || Number.isNaN(value.getTime())) return;
+    if (value && Number.isNaN(value.getTime())) return;
 
     setTime(value);
   };
