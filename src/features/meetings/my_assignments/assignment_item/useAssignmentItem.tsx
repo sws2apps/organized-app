@@ -56,7 +56,8 @@ const useAssignmentItem = ({ history }: AssignmentItemProps) => {
     if (
       history.assignment.dataView === 'main' &&
       !BROTHER_ASSIGNMENT.includes(history.assignment.code) &&
-      history.assignment.code !== AssignmentCode.MM_Discussion
+      (history.assignment.code !== AssignmentCode.MM_Discussion ||
+        history.assignment.key?.endsWith('_B'))
     ) {
       result.push(
         <Badge

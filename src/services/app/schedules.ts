@@ -41,6 +41,7 @@ import {
 } from '@definition/sources';
 import {
   sourcesCBSGetTitle,
+  sourcesCheckAYFAuxClass,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
   sourcesCountLC,
@@ -315,9 +316,14 @@ export const schedulesMidweekInfo = (week: string) => {
       const type: AssignmentCode =
         source.midweek_meeting[`ayf_part${a}`].type[lang];
 
+      const hasAuxClass =
+        weekType === Week.NORMAL &&
+        countAux &&
+        sourcesCheckAYFAuxClass(source, a, lang);
+
       // discussion part
       if (type === AssignmentCode.MM_Discussion) {
-        total = total + 1;
+        total = total + (hasAuxClass ? 2 : 1);
       }
 
       // student discussion part
@@ -398,7 +404,7 @@ export const schedulesMidweekInfo = (week: string) => {
       }
 
       // student aux class
-      if (weekType === Week.NORMAL && countAux) {
+      if (hasAuxClass) {
         assignment =
           schedule.midweek_meeting[`ayf_part${a}`].aux_class_1.student;
 
@@ -851,6 +857,19 @@ export const schedulesGetSpeakerDetails = (
   });
 };
 
+// the monthly view used to offer the second class for every discussion
+const schedulesIsUnusedAuxClass = (
+  assignment: string,
+  source: SourceWeekType | undefined,
+  lang: string
+) => {
+  const part = /^MM_AYFPart(\d)_.*_B$/.exec(assignment)?.[1];
+
+  if (!part) return false;
+
+  return !sourcesCheckAYFAuxClass(source, Number(part), lang);
+};
+
 export const schedulesGetHistoryDetails = ({
   schedule,
   source,
@@ -1164,6 +1183,8 @@ export const schedulesBuildHistoryList = () => {
           languages
             .find((l) => l.type === assigned.type)
             ?.value.toUpperCase() ?? 'E';
+
+        if (schedulesIsUnusedAuxClass(key, source, lang)) continue;
 
         const history = schedulesGetHistoryDetails({
           assigned,
@@ -1790,6 +1811,8 @@ export const schedulesWeekNoMeeting = (week: Week) => {
 
 export const schedulesS89Data = (schedule: SchedWeekType, dataView: string) => {
   const fullnameOption = store.get(fullnameOptionState);
+  const lang = store.get(JWLangState);
+  const source = sourcesFind(schedule.weekOf);
 
   const result: S89DataType[] = [];
 
@@ -1833,6 +1856,8 @@ export const schedulesS89Data = (schedule: SchedWeekType, dataView: string) => {
     ) {
       continue;
     }
+
+    if (schedulesIsUnusedAuxClass(assignment, source, lang)) continue;
 
     const path = ASSIGNMENT_PATH[assignment];
     const assigned = schedulesGetData(
@@ -2326,7 +2351,11 @@ export const schedulesMidweekData = (
         result[fieldAssistantNameA] = assistant;
       }
 
-      if (week_type !== Week.CO_VISIT && hasAux) {
+      if (
+        week_type !== Week.CO_VISIT &&
+        hasAux &&
+        sourcesCheckAYFAuxClass(source, i, lang)
+      ) {
         result[fieldNameB] = schedulesWeekGetAssigned({
           schedule,
           dataView,

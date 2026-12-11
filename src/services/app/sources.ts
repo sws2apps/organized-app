@@ -421,6 +421,35 @@ export const sourcesCheckAYFExplainBeliefsAssignment = (
   return false;
 };
 
+export const sourcesCheckAYFAuxClass = (
+  source: SourceWeekType | undefined,
+  part: number,
+  lang: string
+) => {
+  const midweek = source?.midweek_meeting;
+
+  if (!midweek) return true;
+
+  const getType = (index: number) => {
+    const ayfPart = midweek[
+      `ayf_part${index}` as SourceAssignmentType
+    ] as ApplyMinistryType | undefined;
+
+    return ayfPart?.type?.[lang];
+  };
+
+  if (getType(part) !== AssignmentCode.MM_Discussion) return true;
+
+  // students rejoin the main hall only after the last student part
+  const count = midweek.ayf_count?.[lang] ?? 0;
+
+  for (let next = part + 1; next <= count; next++) {
+    if (getType(next) !== AssignmentCode.MM_Discussion) return true;
+  }
+
+  return false;
+};
+
 export const sourcesCheckLCElderAssignment = (
   source: string,
   desc: string,

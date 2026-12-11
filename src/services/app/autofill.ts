@@ -69,6 +69,7 @@ import {
   schedulesResolveMeetingDate,
 } from './schedules';
 import {
+  sourcesCheckAYFAuxClass,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
   sourcesCheckLCElderAssignment,
@@ -606,7 +607,10 @@ export const getCodeAndElderOnly = (
     ] as ApplyMinistryType;
     if (!ayfPart) return undefined;
     code = ayfPart.type[lang];
-    if (code === AssignmentCode.MM_Discussion && key.includes('_B'))
+    if (
+      key.endsWith('_B') &&
+      !sourcesCheckAYFAuxClass(source, Number(partIndex), lang)
+    )
       return undefined;
   } else if (key.includes('LCPart')) {
     const result = getCodeAndElderOnlyLCPart(

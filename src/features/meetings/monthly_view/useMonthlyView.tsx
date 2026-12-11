@@ -2,6 +2,7 @@ import { AssignmentCode } from '@definition/assignment';
 import { Week } from '@definition/week_type';
 import useAppTranslation from '@hooks/useAppTranslation';
 import {
+  sourcesCheckAYFAuxClass,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
 } from '@services/app/sources';
@@ -183,10 +184,20 @@ const useMonthlyView = () => {
     });
   };
 
-  const showAYFPartDoublePerson = (ayfPart: AssignmentCode[]) => {
-    return ayfPart.map((value, index) => {
-      return showDoublePerson[index] && value !== AssignmentCode.MM_Discussion;
+  const showAYFPartDoublePerson = (part: number) => {
+    return selectedWeeks.map((week, index) => {
+      const source = sources.find((record) => record.weekOf === week);
+
+      return (
+        showDoublePerson[index] && sourcesCheckAYFAuxClass(source, part, lang)
+      );
     });
+  };
+
+  const getAYFStudentLabel = (type: AssignmentCode) => {
+    return type === AssignmentCode.MM_Discussion
+      ? t('tr_brother')
+      : t('tr_student');
   };
 
   const showAYFParts1Assistant = showAYFPartAssistant(
@@ -206,10 +217,10 @@ const useMonthlyView = () => {
     isTalkAYFParts4
   );
 
-  const showAYFParts1DoublePerson = showAYFPartDoublePerson(ayfParts1);
-  const showAYFParts2DoublePerson = showAYFPartDoublePerson(ayfParts2);
-  const showAYFParts3DoublePerson = showAYFPartDoublePerson(ayfParts3);
-  const showAYFParts4DoublePerson = showAYFPartDoublePerson(ayfParts4);
+  const showAYFParts1DoublePerson = showAYFPartDoublePerson(1);
+  const showAYFParts2DoublePerson = showAYFPartDoublePerson(2);
+  const showAYFParts3DoublePerson = showAYFPartDoublePerson(3);
+  const showAYFParts4DoublePerson = showAYFPartDoublePerson(4);
 
   const handleToggleTGW = () => setOpenTGW((prev) => !prev);
 
@@ -491,6 +502,7 @@ const useMonthlyView = () => {
     ayfParts2,
     ayfParts3,
     ayfParts4,
+    getAYFStudentLabel,
     showAYFParts1Assistant,
     showAYFParts1DoublePerson,
     showAYFParts2Assistant,
