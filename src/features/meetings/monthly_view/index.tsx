@@ -545,7 +545,7 @@ const MonthlyView = () => {
                         )}
                       </StyledMonthlyViewColumn>
                     ) : (
-                      <Box key={index} sx={{ flex: 1 }} />
+                      <Box key={value} sx={{ flex: 1 }} />
                     );
                   })}
                 </StyledMonthlyViewRow>
