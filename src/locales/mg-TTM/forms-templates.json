@@ -12,7 +12,7 @@
   "tr_auxClass1": "Efitrano faharoa",
   "tr_auxClass2": "Efitrano fahatelo",
   "tr_otherPart": "Hafa",
-  "tr_midweekMeetingPrint": "Fivoriana Andavanandro",
+  "tr_midweekMeetingPrint": "Fandaharam-pivoriana Andavanandro",
   "tr_noMMeeting": "Tsy misy fivoriana andavanandro",
   "tr_auxClassCounselor": "Mpanome Torohevitra Faharoa",
   "tr_song": "Hira",
@@ -24,7 +24,7 @@
   "tr_partLessTime": "{{ duration }} min. na latsaka",
   "tr_cbs": "Fianarana Baiboly Ataon’ny Fiangonana",
   "tr_cbsConductor": "Mpitarika",
-  "tr_cbsReader": "Mpamaky",
+  "tr_cbsReader": "Mpamaky Fehintsoratra",
   "tr_concludingComments": "Teny Famaranana",
   "tr_coTalk": "Lahateny ataon’ny Mpiandraikitra ny Faritra",
   "tr_auxClass": "Efitrano faharoa",
@@ -45,7 +45,7 @@
   "tr_annualMeeting": "Fivoriana fanao isan-taona",
   "tr_custom": "Hafa",
   "tr_additionalInfo": "Fanazavana fanampiny",
-  "tr_shortTimeFormat": "h:MM",
+  "tr_shortTimeFormat": "H:MM",
   "tr_initialCallVideo": "Video Fitoriana",
   "tr_returnVisitVideo": "Video Fiverenana Mitsidika",
   "tr_memorialInviteVideo": "Video Fanasana Fahatsiarovana",
@@ -59,6 +59,7 @@
   "tr_cbsLffSectionOnlyVariations": "lff famerenana ny fizarana",
   "tr_lcSourceElderVariations": "Zavatra Ilain’ny Fiangonana",
   "tr_lcContentElderVariations": "Ataon’ny anti-panahy",
+  "tr_ayfChairmanVariations": "Talk by chairman",
   "tr_speaker": "Mpandahateny",
   "tr_speakerSymposium": "Mpandahateny (Lahateny mifampitohy, tapany 1)",
   "tr_wtStudyReader": "Mpamaky fehintsoratra",
@@ -110,5 +111,5 @@
   "tr_averageAttendanceWeekly": "Salanisa Isan-ker.",
   "tr_averageAttendanceMonthly": "Salanisa Isam-bolana",
   "tr_S88Title": "FILAZANA NY ISAN’NY MPANATRIKA IREO FIVORIAN’NY FIANGONANA",
-  "tr_findScheduleByScanningQRCode": "Find the latest up-to-date version of this schedule by scanning the QR code or directly in your Organized app."
+  "tr_findScheduleByScanningQRCode": "Jereo ny fandaharana farany indrindra amin’ny alalan’ny fakana sary ny kaody QR, na mivantana ao amin’ny Organized."
 }
