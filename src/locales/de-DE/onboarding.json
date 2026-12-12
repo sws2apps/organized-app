@@ -14,7 +14,7 @@
   "tr_email": "E-Mail",
   "tr_accountCreated": "Dein Organized Konto wurde registriert. Benachrichtige deinen Versammlungsadministrator, damit er dir die erforderlichen Rechte zuweisen kann. Aktualisiere dann die Seite, um dich anzumelden.",
   "tr_createCongregationAccount": "Versammlung erstellen",
-  "tr_unauthorizedRole": "<p>Du besitzt derzeit nicht die erforderlichen Berechtigungen, um diese Anwendung zu nutzen. Bitte wende dich an die Ältesten deiner Versammlung, um deine Rolle zu überprüfen, und <a href='#'>versuche es</a> dann in 5 Minuten erneut. Falls sie zusätzliche Unterstützung benötigen, können sie uns per E-Mail kontaktieren.</p>",
+  "tr_unauthorizedRole": "<p>Dein Konto ist eingerichtet! Um auf die Organized-App zuzugreifen, bitte den App-Administrator deiner Versammlung, dir Berechtigungen zu erteilen, und lade die Seite in 5 Minuten neu.</p><p>Älteste können uns unter <a href='mailto:support@organized-app.com'>support@organized-app.com</a> kontaktieren, wenn sie Hilfe benötigen.</p>",
   "tr_oauthAccept": "<p>Erfahre mehr über die <a href='https://sws2apps.com/terms/' title='Terms of Use' target='_blank' rel='noopener'>Nutzungsbedingungen</a> und <a href='https://sws2apps.com/privacy/' title='Privacy Policy' target='_blank' rel='noopener'>Datenschutzrichtlinie</a>.</p>",
   "tr_signInDesc": "Nutze deine E-Mail-Adresse, um einen einmaligen Anmeldelink zu erhalten, oder melde dich mit einem der aufgeführten Anbieter an. Falls du noch kein Konto hast, wird es automatisch erstellt.",
   "tr_emailAuth": "E-Mail-Authentifizierung",

@@ -54,15 +54,16 @@
   "tr_initialCallVariations": "0",
   "tr_returnVisitVariations": "0",
   "tr_lcNoAssignedVariations": "Wat de organisatie heeft bereikt|Update Besturende Lichaam ",
-  "tr_lcNoAssignedContentVariations": "Play the VIDEO",
+  "tr_lcNoAssignedContentVariations": "Bekijk de VIDEO",
   "tr_cbsLffWithPointsVariations": "lff les {{ lesson }} punten {{ points }}|lff les {{ lesson }} punt {{ points }}",
   "tr_cbsLffSectionOnlyVariations": "lff sectie",
   "tr_lcSourceElderVariations": "Plaatselijke behoeften",
   "tr_lcContentElderVariations": "Te behandelen door een ouderling",
+  "tr_ayfChairmanVariations": "Talk by chairman",
   "tr_speaker": "Spreker",
   "tr_speakerSymposium": "Spreker (Symposium, deel 1)",
   "tr_wtStudyReader": "Wachttoren lezer",
-  "tr_weekendMeetingPrint": "Weekend meeting schedule",
+  "tr_weekendMeetingPrint": "Schema weekendvergadering",
   "tr_publicTalk": "Openbare toepsraak",
   "tr_openingPrayer": "Openingsgebed",
   "tr_noWMeetingWeek": "Er is deze week geen weekend vergadering",
@@ -110,5 +111,5 @@
   "tr_averageAttendanceWeekly": "Gemiddelde aanwezigen per week",
   "tr_averageAttendanceMonthly": "Gemiddelde aanwezigen per maand",
   "tr_S88Title": "BERICHT GEMEENTEVERGADERINGSBEZOEK",
-  "tr_findScheduleByScanningQRCode": "Vind de laatste up-to-date versie van dit schema door de QR-code te scannen of bekijk het rechtstreeks in uw Organiszed app."
+  "tr_findScheduleByScanningQRCode": "Vind de laatste up-to-date versie van dit schema door de QR-code te scannen of bekijk het rechtstreeks in je Organized app."
 }

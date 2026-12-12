@@ -1,0 +1,11 @@
+{
+  "tr_addNewDate": "Tilføj ny dato",
+  "tr_deepCleaning": "Hovedrengøring",
+  "tr_noCleaningSchedulesYet": "Du har ikke lavet nogen rengøringsprogrammer endnu. Tilføj en ny måned for at begynde på dit første program.",
+  "tr_addMonthDesc": "Vælg først de måneder du vil planlægge. Lav derefter en plan for hver enkelt mødedato.",
+  "tr_responsiblePerson": "Ansvarlig person",
+  "tr_deleteDate": "Slet datoen",
+  "tr_deleteDateDecs": "Du kan ikke fortryde denne handling, men du kan oprette en ny dato når som helst.",
+  "tr_deleteMonth": "Slet måneden",
+  "tr_deleteMonthDesc": "Du kan ikke fortryde denne handling, men du kan tilføje en ny måned når som helst."
+}

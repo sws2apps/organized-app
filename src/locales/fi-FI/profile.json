@@ -94,7 +94,7 @@
   "tr_terminatedDesc": "Istunto kyseisessä laitteessa on lopetettu",
   "tr_deleteAccount": "Poista tilini",
   "tr_deleteAccountDesc": "Haluatko varmasti poistaa tilisi Organizedista?",
-  "tr_deleteAccountWithCongregationDesc": "Haluatko varmasti poistaa tilisi Organizista? Tämä poistaa myös seurakunnan, koska olet sen ainoa käyttäjä. Syötä seurakunnan pääavaimen vahvistaaksesi poistamisen.",
+  "tr_deleteAccountWithCongregationDesc": "Haluatko varmasti poistaa tilisi Organizedista? Tämä poistaa myös seurakuntasi, koska olet sen ainoa käyttäjä. Vahvista poistaminen syöttämällä alle seurakunnan pääavain.",
   "tr_deleteAccountAssignAdminFirst": "Varmista ennen tilin poistamista, että määritä toisen sovelluksen ylläpitäjän tukemaan seurakuntasi käyttäjiä.",
   "tr_changeProfilePicture": "Vaihda profiilikuva",
   "tr_savingPicture": "Tallennetaan…",

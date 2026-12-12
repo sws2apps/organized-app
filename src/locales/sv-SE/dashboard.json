@@ -24,7 +24,7 @@
   "tr_timerLabelResume": "Återuppta",
   "tr_syncAppDataInProgress": "Synkroniserar...",
   "tr_welcomeCongregationTitle": "Välkommen till din församling",
-  "tr_welcomeCongregationDesc": "<p>Välkommen till appen! Lär dig allt om appens funktioner på sidan <a href='<https://guide.organized-app.com'>Hur man använder Organized</a></p>",
+  "tr_welcomeCongregationDesc": "<p>Välkommen till appen! Lär dig allt om appens funktioner på sidan <a href='https://guide.organized-app.com' title='Organized' target='_blank'>Hur man använder Organized</a></p>",
   "tr_viewMyAssignments": "Mina uppgifter",
   "tr_viewAssignmentsSchedule": "Veckoscheman",
   "tr_refreshSchedule": "Uppdatera scheman",

@@ -18,6 +18,8 @@
   "tr_type": "Tyyppi",
   "tr_sourceMaterial": "Lähdeaineisto",
   "tr_overwriteWithCustomData": "Ylikirjoita mukautetuilla tiedoilla",
+  "tr_governingBodyUpdate": "Governing Body Update",
+  "tr_governingBodyUpdateTitle": "Governing Body Update #{{ number }}",
   "tr_title": "Otsikko",
   "tr_addCustomMeetingPart": "Lisää mukautettu osa",
   "tr_appointedBrothers": "Nimetyt veljet",

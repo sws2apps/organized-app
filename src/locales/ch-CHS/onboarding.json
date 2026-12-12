@@ -14,7 +14,7 @@
   "tr_email": "电子邮件",
   "tr_accountCreated": "你的 Organized 账号已经创建。请通知会众管理员授予你所需的权限，然后刷新页面登录。",
   "tr_createCongregationAccount": "建立会众",
-  "tr_unauthorizedRole": "<p>你目前没有使用这个应用程序所需的权限。请联系会众长老确认你的角色，然后<a href='#'>5 分钟后重试</a>。如果他们需要进一步协助，可以通过电子邮件联系我们。</p>",
+  "tr_unauthorizedRole": "<p>你的账号已设置完成！要使用 Organized 应用程序，请让会众的应用程序管理员为你授予权限，然后在 5 分钟后刷新页面。</p><p>如果长老需要协助，可以发送电子邮件至 <a href='mailto:support@organized-app.com'>support@organized-app.com</a> 联系我们。</p>",
   "tr_oauthAccept": "<p>进一步了解我们的<a href='https://sws2apps.com/terms/' title='使用条款' target='_blank' rel='noopener'>使用条款</a>和<a href='https://sws2apps.com/privacy/' title='隐私政策' target='_blank' rel='noopener'>隐私政策</a>。</p>",
   "tr_signInDesc": "输入电子邮件地址，接收一次性登录链接；也可以使用下方列出的服务登录。如果还没有账号，系统会自动为你创建。",
   "tr_emailAuth": "电子邮件验证",

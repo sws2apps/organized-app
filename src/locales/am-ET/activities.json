@@ -1,0 +1,11 @@
+{
+  "tr_addNewDate": "አዲስ ቀን አክል",
+  "tr_deepCleaning": "ጥልቅ ጽዳት",
+  "tr_noCleaningSchedulesYet": "እስካሁን ምንም የጽዳት ፕሮግራም አላዘጋጀህም። የመጀመሪያ ፕሮግራምህን ማዘጋጀት ለመጀመር አዲስ ወር አክል።",
+  "tr_addMonthDesc": "በመጀመሪያ ፕሮግራም ልታወጣላቸው የምትፈልጋቸውን ወራት ምረጥ። ከዚያም ለእያንዳንዱ የስብሰባ ቀን ዕቅድ አውጣ።",
+  "tr_responsiblePerson": "ኃላፊ",
+  "tr_deleteDate": "ቀኑን ሰርዝ",
+  "tr_deleteDateDecs": "ይህን እርምጃ መቀልበስ አትችልም፤ ሆኖም በማንኛውም ጊዜ አዲስ ቀን መፍጠር ትችላለህ።",
+  "tr_deleteMonth": "ወሩን ሰርዝ",
+  "tr_deleteMonthDesc": "ይህን እርምጃ መቀልበስ አትችልም፤ ሆኖም በማንኛውም ጊዜ አዲስ ወር ማከል ትችላለህ።"
+}

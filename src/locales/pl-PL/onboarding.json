@@ -14,7 +14,7 @@
   "tr_email": "E-mail",
   "tr_accountCreated": "Twoje konto Organized zostało zarejestrowane. Powiadom administratora swojego zboru, aby mógł przydzielić Ci wymagane uprawnienia. Następnie odśwież stronę, aby się zalogować.",
   "tr_createCongregationAccount": "Utwórz zbór",
-  "tr_unauthorizedRole": "<p>Nie masz obecnie wystarczających uprawnień do korzystania z tej aplikacji. Skontaktuj się z starszymi swojego zboru, aby zweryfikowali twoją rolę, a następnie <a href='#'>spróbuj ponownie</a> za 5 minut. Jeśli potrzebują dodatkowej pomocy, mogą się z nami skontaktować przez e-mail.</p>",
+  "tr_unauthorizedRole": "<p>Twoje konto jest gotowe! Aby uzyskać dostęp do aplikacji Organized, poproś administratora aplikacji w swoim zborze o nadanie uprawnień i odśwież stronę za 5 minut.</p><p>Starsi mogą skontaktować się z nami pod adresem <a href='mailto:support@organized-app.com'>support@organized-app.com</a>, jeśli potrzebują pomocy.</p>",
   "tr_oauthAccept": "<p>Dowiedz się więcej o naszych <a href='https://sws2apps.com/terms/' title='Warunkach użytkowania' target='_blank' rel='noopener'>Warunkach użytkowania</a> i <a href='https://sws2apps.com/privacy/' title='Polityce prywatności' target='_blank' rel='noopener'>Polityce prywatności</a>.</p>",
   "tr_signInDesc": "Użyj swojego adresu e-mail, aby otrzymać jednorazowy link do logowania, lub zaloguj się za pomocą jednego z wymienionych dostawców. Jeśli nie masz jeszcze konta, zostanie ono utworzone automatycznie.",
   "tr_emailAuth": "Uwierzytelnianie e-mail",

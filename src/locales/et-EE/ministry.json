@@ -107,7 +107,7 @@
   "tr_S10ReportNotGenerated": "Selle aasta aruanne pole veel genereeritud. Genereeri see, et näha kõiki üksikasju ja seejärel esita.",
   "tr_quickAssignAP": "Abipioneer määratud",
   "tr_quickAssignAPDesc": "See kuulutaja on määratud abipioneeriks sel kuul. Sa saad seda muuta kuulutaja registreerimiste loendis Inimeste lehel.",
-  "tr_reactivatePublisher": "Reactivate publisher",
+  "tr_reactivatePublisher": "Märgi kuulutaja uuesti tegevaks",
   "tr_S21CardTitle": "Ekspordi mitme kuulutaja kirjeid (S-21)",
   "tr_S21CardTitleDesc": "Vali 'Kõik kuulutajad', et eksportida ja sorteerida kõik kirjed kuulutajate, üldpioneeride ja abipioneeride seast, või 'Vali kuulutajad', et eksportida kirjed ainult valitud kuulutajate jaoks.",
   "tr_allPublisherRecords": "Kõik kuulutajad",
@@ -127,7 +127,7 @@
   "tr_reminderBranchReportDesc": "See tuleb esitada harubüroole hiljemalt kuu 20. kuupäeval.",
   "tr_onlyAvailableForPioneers": "Ainult pioneeridele",
   "tr_firstReport": "Esimene aruanne",
-  "tr_firstReportDesc": "Kuu, millal kuulutaja esitas esimese kuulutustööaruande",
+  "tr_firstReportDesc": "Kuu, mil isiku kuulutustööaruanne esimest korda Organizedisse koguti",
   "tr_bibleStudyCountAbbreviated": "Piibliuurimised: {{ count }}",
   "tr_fieldReportEdit": "Muuda aruannet",
   "tr_undoBranchReportSubmissionDesc": "Kas sa oled kindel, et tahad selle aruande esitamise tühistada? Teevajalikud parandused ja esita ajakohastatud aruanne võimalikult kiiresti.",
@@ -138,8 +138,8 @@
   "tr_hoursDecreaseError": "Tunde ei saa muuta",
   "tr_hoursDecreaseErrorDesc": "Sa ei saa esitada rohkem tunde, kui sul on oma kõigi päevade arvestuses kokku",
   "tr_SCEL": "Kogudusevanemate kool",
-  "tr_timerNothingToSave": "Nothing to save",
-  "tr_timerNothingToSaveDesc": "The session was shorter than a minute, so no time was added to the report.",
-  "tr_timerNoOpenMonth": "No month to add the time to",
-  "tr_timerNoOpenMonthDesc": "Every month since this session started is already confirmed. The session stays paused."
+  "tr_timerNothingToSave": "Pole midagi salvestada",
+  "tr_timerNothingToSaveDesc": "Sessioon kestis alla minuti, seega aruandesse aega ei lisatud.",
+  "tr_timerNoOpenMonth": "Pole kuud, millele aega lisada",
+  "tr_timerNoOpenMonthDesc": "Kõik kuud alates selle sessiooni algusest on juba kinnitatud. Sessioon jääb pausile."
 }
