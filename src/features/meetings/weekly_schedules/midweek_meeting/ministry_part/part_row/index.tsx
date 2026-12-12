@@ -19,8 +19,12 @@ const PartRow = (props: PartRowProps) => {
 
   const { laptopUp } = useBreakpoints();
 
-  const { showAuxClass, studentField, ayfType, showAssistant } =
+  const { showAuxClass, studentField, ayfType, isChairmanPart, showAssistant } =
     usePartRow(props);
+
+  let mainHallLabel = t('tr_student');
+  if (ayfType === AssignmentCode.MM_Discussion) mainHallLabel = t('tr_brother');
+  if (isChairmanPart) mainHallLabel = t('tr_chairman');
 
   return (
     <DoubleFieldContainer sx={{ flexDirection: laptopUp ? 'row' : 'column' }}>
@@ -52,7 +56,7 @@ const PartRow = (props: PartRowProps) => {
 
             <Stack>
               <PersonComponent
-                label={`${ayfType === AssignmentCode.MM_Discussion ? t('tr_brother') : t('tr_student')}:`}
+                label={`${mainHallLabel}:`}
                 week={props.week}
                 assignment={studentField.main_hall.student}
                 dataView={props.dataView}
@@ -84,7 +88,7 @@ const PartRow = (props: PartRowProps) => {
 
               <Stack>
                 <PersonComponent
-                  label={`${t('tr_student')}:`}
+                  label={`${isChairmanPart ? t('tr_auxClassCounselor') : t('tr_student')}:`}
                   week={props.week}
                   assignment={studentField.aux_class.student}
                   dataView={props.dataView}

@@ -2,6 +2,7 @@ import { AssignmentCode } from '@definition/assignment';
 import { Week } from '@definition/week_type';
 import useAppTranslation from '@hooks/useAppTranslation';
 import {
+  sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
 } from '@services/app/sources';
@@ -9,6 +10,7 @@ import { dbSourcesUpdate } from '@services/dexie/sources';
 import { monthNamesState } from '@states/app';
 import { schedulesState } from '@states/schedules';
 import {
+  JWLangLocaleState,
   JWLangState,
   midweekMeetingClassCountState,
   midweekMeetingClosingPrayerLinkedState,
@@ -37,6 +39,7 @@ const useMonthlyView = () => {
   const dataView = useAtomValue(userDataViewState);
   const classCount = useAtomValue(midweekMeetingClassCountState);
   const lang = useAtomValue(JWLangState);
+  const sourceLocale = useAtomValue(JWLangLocaleState);
   const openingPrayerLinked = useAtomValue(
     midweekMeetingOpeningPrayerLinkedState
   );
@@ -60,22 +63,24 @@ const useMonthlyView = () => {
     [sourcesFormatted]
   );
 
-  const currentYear = new Date().getFullYear().toString();
-
-  // the months of this year that have material, newest first already
-  const thisYearMonths = useMemo(() => {
-    const year = sourcesFormatted.find(
-      (record) => record.value.toString() === currentYear
-    );
-
-    return (year?.months ?? []).map((month) => ({
-      value: month.value,
-      label: monthNames[Number(month.value.split('/')[1]) - 1],
-    }));
-  }, [sourcesFormatted, currentYear, monthNames]);
+  // the material files a month under a `YYYY/MM` key, so that key is what the
+  // list, the selection and the lookup all speak. All years with material
+  // are offered, newest first, so a January 2027 schedule stays reachable
+  // when the calendar still shows 2026.
+  const availableMonths = useMemo(() => {
+    return [...sourcesFormatted]
+      .sort((a, b) => Number(b.value) - Number(a.value))
+      .flatMap((year) =>
+        year.months.map((month) => ({
+          value: month.value,
+          label: monthNames[Number(month.value.split('/')[1]) - 1],
+          year: month.value.split('/')[0],
+        }))
+      );
+  }, [sourcesFormatted, monthNames]);
 
   // a congregation whose material stops short of today opens on its newest
-  const preferredMonth = useCallback((months: typeof thisYearMonths) => {
+  const preferredMonth = useCallback((months: typeof availableMonths) => {
     const today = new Date();
 
     const thisMonth = `${today.getFullYear()}/${String(
@@ -88,7 +93,7 @@ const useMonthlyView = () => {
   }, []);
 
   const [selectedMonth, setSelectedMonth] = useState(() =>
-    preferredMonth(thisYearMonths)
+    preferredMonth(availableMonths)
   );
 
   const [selectedWeeks, setSelectedWeeks] = useState(() =>
@@ -123,6 +128,18 @@ const useMonthlyView = () => {
   const [isTalkAYFParts4, setIsTalkAYFParts4] = useState(
     Array(selectedWeeks.length).fill(false)
   );
+  const [isChairmanAYFParts1, setIsChairmanAYFParts1] = useState(
+    new Array(selectedWeeks.length).fill(false)
+  );
+  const [isChairmanAYFParts2, setIsChairmanAYFParts2] = useState(
+    new Array(selectedWeeks.length).fill(false)
+  );
+  const [isChairmanAYFParts3, setIsChairmanAYFParts3] = useState(
+    new Array(selectedWeeks.length).fill(false)
+  );
+  const [isChairmanAYFParts4, setIsChairmanAYFParts4] = useState(
+    new Array(selectedWeeks.length).fill(false)
+  );
   const [lcCount, setLcCount] = useState(Array(selectedWeeks.length).fill(1));
   const [customPartEnabled, setCustomPartEnabled] = useState(
     Array(selectedWeeks.length).fill(true)
@@ -156,7 +173,7 @@ const useMonthlyView = () => {
     useState(null);
 
   const monthName =
-    thisYearMonths.find((month) => month.value === selectedMonth)?.label ?? '';
+    availableMonths.find((month) => month.value === selectedMonth)?.label ?? '';
 
   const getWeekLocale = (date, monthName) => {
     return t('tr_longDateNoYearLocale', {
@@ -171,9 +188,12 @@ const useMonthlyView = () => {
 
   const showAYFPartAssistant = (
     ayfPart: AssignmentCode[],
-    isTalkAYFPart: unknown[]
+    isTalkAYFPart: unknown[],
+    isChairmanAYFPart: unknown[]
   ) => {
     return ayfPart.map((value, index) => {
+      if (isChairmanAYFPart[index]) return false;
+
       return (
         (value !== AssignmentCode.MM_ExplainingBeliefs &&
           value !== AssignmentCode.MM_Talk &&
@@ -191,19 +211,23 @@ const useMonthlyView = () => {
 
   const showAYFParts1Assistant = showAYFPartAssistant(
     ayfParts1,
-    isTalkAYFParts1
+    isTalkAYFParts1,
+    isChairmanAYFParts1
   );
   const showAYFParts2Assistant = showAYFPartAssistant(
     ayfParts2,
-    isTalkAYFParts2
+    isTalkAYFParts2,
+    isChairmanAYFParts2
   );
   const showAYFParts3Assistant = showAYFPartAssistant(
     ayfParts3,
-    isTalkAYFParts3
+    isTalkAYFParts3,
+    isChairmanAYFParts3
   );
   const showAYFParts4Assistant = showAYFPartAssistant(
     ayfParts4,
-    isTalkAYFParts4
+    isTalkAYFParts4,
+    isChairmanAYFParts4
   );
 
   const showAYFParts1DoublePerson = showAYFPartDoublePerson(ayfParts1);
@@ -232,16 +256,16 @@ const useMonthlyView = () => {
   // the material arrives from the database after this view is mounted, and a
   // month can equally disappear from it, so the choice is kept answerable
   useEffect(() => {
-    if (thisYearMonths.length === 0) return;
+    if (availableMonths.length === 0) return;
 
-    const stillOffered = thisYearMonths.some(
+    const stillOffered = availableMonths.some(
       (month) => month.value === selectedMonth
     );
 
     if (stillOffered) return;
 
-    setSelectedMonth(preferredMonth(thisYearMonths));
-  }, [thisYearMonths, selectedMonth, preferredMonth]);
+    setSelectedMonth(preferredMonth(availableMonths));
+  }, [availableMonths, selectedMonth, preferredMonth]);
 
   useEffect(() => {
     setSelectedWeeks(getWeeksByMonth(selectedMonth));
@@ -279,6 +303,13 @@ const useMonthlyView = () => {
       setIsTalkAYFParts4,
     ];
 
+    const isChairmanAYFPartsSetters = [
+      setIsChairmanAYFParts1,
+      setIsChairmanAYFParts2,
+      setIsChairmanAYFParts3,
+      setIsChairmanAYFParts4,
+    ];
+
     selectedWeeks.forEach((value, index) => {
       const source = sources.find((record) => record.weekOf === value);
 
@@ -290,6 +321,10 @@ const useMonthlyView = () => {
         );
 
         isTalkAYFPartsSetters.forEach((setter) =>
+          changeValueInArrayState(setter, index, false)
+        );
+
+        isChairmanAYFPartsSetters.forEach((setter) =>
           changeValueInArrayState(setter, index, false)
         );
 
@@ -308,6 +343,12 @@ const useMonthlyView = () => {
         const partType = ayfPart?.type?.[lang] ?? AssignmentCode.MM_Discussion;
         changeValueInArrayState(setter, index, partType);
 
+        changeValueInArrayState(
+          isChairmanAYFPartsSetters[setterIndex],
+          index,
+          sourcesCheckAYFChairmanAssignment(ayfPart?.src?.[lang], sourceLocale)
+        );
+
         if (partType === AssignmentCode.MM_ExplainingBeliefs) {
           changeValueInArrayState(
             isTalkAYFPartsSetters[setterIndex],
@@ -317,7 +358,7 @@ const useMonthlyView = () => {
         }
       });
     });
-  }, [lang, selectedWeeks, sources]);
+  }, [lang, selectedWeeks, sources, sourceLocale]);
 
   useEffect(() => {
     const lcNoAssignPartsSetters = [setLcNoAssignParts1, setLcNoAssignParts2];
@@ -467,8 +508,7 @@ const useMonthlyView = () => {
 
   return {
     // General Settings
-    currentYear,
-    thisYearMonths,
+    availableMonths,
     openingPrayerLinked,
     closingPrayerLinked,
     showDoublePerson,
@@ -492,6 +532,10 @@ const useMonthlyView = () => {
     ayfParts3,
     ayfParts4,
     showAYFParts1Assistant,
+    isChairmanAYFParts1,
+    isChairmanAYFParts2,
+    isChairmanAYFParts3,
+    isChairmanAYFParts4,
     showAYFParts1DoublePerson,
     showAYFParts2Assistant,
     showAYFParts2DoublePerson,
