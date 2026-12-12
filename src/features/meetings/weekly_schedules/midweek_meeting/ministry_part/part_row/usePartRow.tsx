@@ -16,6 +16,7 @@ import {
 } from '@states/settings';
 import { PartRowProps } from './index.types';
 import {
+  sourcesCheckAYFAuxClass,
   sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
 } from '@services/app/sources';
@@ -35,15 +36,17 @@ const usePartRow = ({ type, week, dataView }: PartRowProps) => {
     );
   }, [settings, dataView]);
 
-  const ayfSource = useMemo(() => {
-    const source = sources.find((record) => record.weekOf === week);
+  const source = useMemo(() => {
+    return sources.find((record) => record.weekOf === week);
+  }, [sources, week]);
 
+  const ayfSource = useMemo(() => {
     if (!source) return;
 
     const ayfField = type.toString();
 
     return source.midweek_meeting[ayfField] as ApplyMinistryType;
-  }, [sources, week, type]);
+  }, [source, type]);
 
   const ayfType = useMemo(() => {
     if (!ayfSource) return;
@@ -82,12 +85,17 @@ const usePartRow = ({ type, week, dataView }: PartRowProps) => {
   }, [schedule]);
 
   const showAuxClass = useMemo(() => {
+    if (!source) return false;
+
+    const part = Number(type.toString().replace('ayf_part', ''));
+
     return (
       classCount === 2 &&
       weekType !== Week.CO_VISIT &&
-      !MIDWEEK_WITH_STUDENTS_LANGUAGE_GROUP.includes(languageWeekType)
+      !MIDWEEK_WITH_STUDENTS_LANGUAGE_GROUP.includes(languageWeekType) &&
+      sourcesCheckAYFAuxClass(source, part, lang)
     );
-  }, [classCount, weekType, languageWeekType]);
+  }, [source, type, lang, classCount, weekType, languageWeekType]);
 
   const studentField = useMemo(() => {
     const baseName = type.toString().replace('ayf_part', 'MM_AYFPart');

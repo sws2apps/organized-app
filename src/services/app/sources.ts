@@ -10,6 +10,8 @@ import {
 } from '@definition/sources';
 import { AssignmentAYFOnlyType, AssignmentCode } from '@definition/assignment';
 import { assignmentState } from '@states/assignment';
+import { sourcesState } from '@states/sources';
+import { setAssignmentsHistory } from '@services/states/schedules';
 import { dbSourcesSave } from '@services/dexie/sources';
 import { dbSchedCheck } from '@services/dexie/schedules';
 import { cookiesConsentState } from '@states/app';
@@ -22,8 +24,10 @@ import {
 } from '@states/settings';
 import { addWeeks, formatDate, getWeekDate } from '@utils/date';
 import { splitTranslationVariations } from '@utils/i18n';
-import { STORAGE_KEY } from '@constants/index';
+import { AYF_NON_STUDENT_PARTS, STORAGE_KEY } from '@constants/index';
 import logger from '@services/logger';
+import appDb from '@db/appDb';
+import { schedulesBuildHistoryList } from '@services/app/schedules';
 
 export const sourcesImportEPUB = async (
   fileEPUB: File | Blob | { url: string }
@@ -380,6 +384,10 @@ const sourcesFormatAndSaveData = async (
       await dbSchedCheck(obj.weekOf);
     }
   }
+
+  // the history depends on the part types, which an import can change
+  store.set(sourcesState, await appDb.sources.toArray());
+  setAssignmentsHistory(schedulesBuildHistoryList());
 };
 
 const escapeRegExp = (value: string) =>
@@ -416,6 +424,37 @@ export const sourcesCheckAYFExplainBeliefsAssignment = (
     return talkVariations.some((variation) =>
       new RegExp(`^${variation}$`, 'i').test(match[1])
     );
+  }
+
+  return false;
+};
+
+export const sourcesCheckAYFAuxClass = (
+  source: SourceWeekType | undefined,
+  part: number,
+  lang: string
+) => {
+  const midweek = source?.midweek_meeting;
+
+  if (!midweek) return true;
+
+  const getType = (index: number) => {
+    const ayfPart = midweek[
+      `ayf_part${index}` as SourceAssignmentType
+    ] as ApplyMinistryType | undefined;
+
+    return ayfPart?.type?.[lang];
+  };
+
+  if (getType(part) !== AssignmentCode.MM_Discussion) return true;
+
+  // students rejoin the main hall only after the last student part
+  const count = midweek.ayf_count?.[lang] ?? 0;
+
+  for (let next = part + 1; next <= count; next++) {
+    const type = getType(next);
+
+    if (type && !AYF_NON_STUDENT_PARTS.includes(type)) return true;
   }
 
   return false;

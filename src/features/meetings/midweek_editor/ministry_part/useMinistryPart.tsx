@@ -14,6 +14,7 @@ import { AssignmentCode, AssignmentFieldType } from '@definition/assignment';
 import { MinistryPartProps } from './index.types';
 import { schedulesState } from '@states/schedules';
 import {
+  sourcesCheckAYFAuxClass,
   sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
 } from '@services/app/sources';
@@ -104,8 +105,8 @@ const useMinistryPart = ({ part, selectedWeek }: MinistryPartProps) => {
   }, [ayfPart, lang, sourceLocale]);
 
   const doublePerson = useMemo(() => {
-    return showDoublePerson && assignmentType !== AssignmentCode.MM_Discussion;
-  }, [showDoublePerson, assignmentType]);
+    return showDoublePerson && sourcesCheckAYFAuxClass(source, part, lang);
+  }, [showDoublePerson, source, part, lang]);
 
   const showAssistant = useMemo(() => {
     if (isChairmanPart) return false;

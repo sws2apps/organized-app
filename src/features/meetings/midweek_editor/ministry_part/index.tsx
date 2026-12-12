@@ -34,6 +34,11 @@ const MinistryPart = (props: MinistryPartProps) => {
     dataView,
   } = useMinistryPart(props);
 
+  const studentLabel =
+    assignmentType === AssignmentCode.MM_Discussion
+      ? t('tr_brother')
+      : t('tr_student');
+
   return (
     <DoubleFieldContainer sx={{ flexDirection: laptopUp ? 'row' : 'column' }}>
       <PrimaryFieldContainer>
@@ -46,7 +51,7 @@ const MinistryPart = (props: MinistryPartProps) => {
       </PrimaryFieldContainer>
       <SecondaryFieldContainer sx={{ maxWidth: laptopUp ? '360px' : '100%' }}>
         <ClassAssignmentContainer>
-          {assignmentType !== AssignmentCode.MM_Discussion && doublePerson && (
+          {doublePerson && (
             <Typography
               className="body-small-semibold"
               sx={{
@@ -69,11 +74,7 @@ const MinistryPart = (props: MinistryPartProps) => {
                 <PersonSelector
                   key={selectedWeek}
                   week={selectedWeek}
-                  label={
-                    assignmentType === AssignmentCode.MM_Discussion
-                      ? t('tr_brother')
-                      : t('tr_student')
-                  }
+                  label={studentLabel}
                   type={assignmentType}
                   assignment={assignmentName.main_hall.student}
                   readOnly={isEdit}
@@ -126,7 +127,7 @@ const MinistryPart = (props: MinistryPartProps) => {
                   <PersonSelector
                     key={selectedWeek}
                     week={selectedWeek}
-                    label={t('tr_student')}
+                    label={studentLabel}
                     type={assignmentType}
                     assignment={assignmentName.aux_class_1.student}
                     readOnly={isEdit}

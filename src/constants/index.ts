@@ -859,6 +859,14 @@ export const STUDENT_ASSIGNMENT = [
   AssignmentCode.MM_ExplainingBeliefs,
 ];
 
+export const AYF_NON_STUDENT_PARTS = [
+  AssignmentCode.MM_Discussion,
+  AssignmentCode.MM_InitialCallVideo,
+  AssignmentCode.MM_ReturnVisitVideo,
+  AssignmentCode.MM_MemorialVideo,
+  AssignmentCode.MM_Other,
+];
+
 export const ASSISTANT_ASSIGNMENT = [
   ...STUDENT_ASSIGNMENT,
   AssignmentCode.MM_AssistantOnly,
@@ -867,6 +875,7 @@ export const ASSISTANT_ASSIGNMENT = [
 export const CLASSROOM_QUALIFICATIONS_ASSIGNMENT = [
   AssignmentCode.MM_BibleReading,
   ...STUDENT_ASSIGNMENT,
+  AssignmentCode.MM_Discussion,
   AssignmentCode.MM_Talk,
   AssignmentCode.MM_AssistantOnly,
 ];

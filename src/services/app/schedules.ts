@@ -41,6 +41,7 @@ import {
 } from '@definition/sources';
 import {
   sourcesCBSGetTitle,
+  sourcesCheckAYFAuxClass,
   sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
@@ -328,9 +329,14 @@ export const schedulesMidweekInfo = (week: string) => {
         continue;
       }
 
+      const hasAuxClass =
+        weekType === Week.NORMAL &&
+        countAux &&
+        sourcesCheckAYFAuxClass(source, a, lang);
+
       // discussion part
       if (type === AssignmentCode.MM_Discussion) {
-        total = total + 1;
+        total = total + (hasAuxClass ? 2 : 1);
       }
 
       // student discussion part
@@ -411,7 +417,7 @@ export const schedulesMidweekInfo = (week: string) => {
       }
 
       // student aux class
-      if (weekType === Week.NORMAL && countAux) {
+      if (hasAuxClass) {
         assignment =
           schedule.midweek_meeting[`ayf_part${a}`].aux_class_1.student;
 
@@ -864,6 +870,19 @@ export const schedulesGetSpeakerDetails = (
   });
 };
 
+// the monthly view used to offer the second class for every discussion
+const schedulesIsUnusedAuxClass = (
+  assignment: string,
+  source: SourceWeekType | undefined,
+  lang: string
+) => {
+  const part = /^MM_AYFPart(\d)_.*_B$/.exec(assignment)?.[1];
+
+  if (!part) return false;
+
+  return !sourcesCheckAYFAuxClass(source, Number(part), lang);
+};
+
 // a student or assistant saved before the workbook gave the part to the
 // chairman must not count as that person's assignment
 const schedulesIsAYFChairmanField = (
@@ -1198,6 +1217,7 @@ export const schedulesBuildHistoryList = () => {
             .find((l) => l.type === assigned.type)
             ?.value.toUpperCase() ?? 'E';
 
+        if (schedulesIsUnusedAuxClass(key, source, lang)) continue;
         if (schedulesIsAYFChairmanField(key, source, lang)) continue;
 
         const history = schedulesGetHistoryDetails({
@@ -1871,6 +1891,7 @@ export const schedulesS89Data = (schedule: SchedWeekType, dataView: string) => {
       continue;
     }
 
+    if (schedulesIsUnusedAuxClass(assignment, source, lang)) continue;
     if (source && schedulesIsAYFChairmanField(assignment, source, lang)) {
       continue;
     }
@@ -2377,7 +2398,11 @@ export const schedulesMidweekData = (
         result[fieldAssistantNameA] = assistant;
       }
 
-      if (week_type !== Week.CO_VISIT && hasAux) {
+      if (
+        week_type !== Week.CO_VISIT &&
+        hasAux &&
+        sourcesCheckAYFAuxClass(source, i, lang)
+      ) {
         result[fieldNameB] = schedulesWeekGetAssigned({
           schedule,
           dataView,

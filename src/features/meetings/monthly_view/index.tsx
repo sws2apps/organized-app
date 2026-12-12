@@ -45,6 +45,7 @@ const MonthlyView = () => {
     ayfParts3,
     ayfParts4,
     ayfCount,
+    getAYFStudentLabel,
     showAYFParts1Assistant,
     isChairmanAYFParts1,
     isChairmanAYFParts2,
@@ -471,11 +472,7 @@ const MonthlyView = () => {
                           week={value}
                           showIcon={false}
                           flex={false}
-                          label={
-                            ayfParts1[index] === AssignmentCode.MM_Discussion
-                              ? t('tr_brother')
-                              : t('tr_student')
-                          }
+                          label={getAYFStudentLabel(ayfParts1[index])}
                           type={ayfParts1[index]}
                           assignment="MM_AYFPart1_Student_A"
                           readOnly={false}
@@ -527,49 +524,49 @@ const MonthlyView = () => {
                     }}
                   />
                   {selectedWeeks.map((value, index) => {
-                    return (
-                      showAYFParts1DoublePerson && (
-                        <StyledMonthlyViewColumn
-                          sx={{ flex: 1 }}
-                          key={`ayf-part1-aux-classroom-${index}`}
-                        >
-                          {isChairmanAYFParts1[index] ? (
-                            <AYFChairmanSelector
-                              week={value}
-                              showIcon={false}
-                              flex={false}
-                              auxClass
-                            />
-                          ) : (
-                            <PersonSelector
-                              week={value}
-                              label={t('tr_student')}
-                              type={ayfParts1[index]}
-                              showIcon={false}
-                              flex={false}
-                              assignment="MM_AYFPart1_Student_B"
-                              readOnly={false}
-                            />
-                          )}
-                          {showAYFParts1Assistant[index] ? (
-                            <PersonSelector
-                              week={value}
-                              label={t('tr_assistant')}
-                              type={ayfParts1[index]}
-                              showIcon={false}
-                              flex={false}
-                              assignment="MM_AYFPart1_Assistant_B"
-                              readOnly={false}
-                            />
-                          ) : (
-                            <Box
-                              sx={{
-                                height: 44,
-                              }}
-                            />
-                          )}
-                        </StyledMonthlyViewColumn>
-                      )
+                    return showAYFParts1DoublePerson[index] ? (
+                      <StyledMonthlyViewColumn
+                        sx={{ flex: 1 }}
+                        key={`ayf-part1-aux-classroom-${index}`}
+                      >
+                        {isChairmanAYFParts1[index] ? (
+                          <AYFChairmanSelector
+                            week={value}
+                            showIcon={false}
+                            flex={false}
+                            auxClass
+                          />
+                        ) : (
+                          <PersonSelector
+                            week={value}
+                            label={getAYFStudentLabel(ayfParts1[index])}
+                            type={ayfParts1[index]}
+                            showIcon={false}
+                            flex={false}
+                            assignment="MM_AYFPart1_Student_B"
+                            readOnly={false}
+                          />
+                        )}
+                        {showAYFParts1Assistant[index] ? (
+                          <PersonSelector
+                            week={value}
+                            label={t('tr_assistant')}
+                            type={ayfParts1[index]}
+                            showIcon={false}
+                            flex={false}
+                            assignment="MM_AYFPart1_Assistant_B"
+                            readOnly={false}
+                          />
+                        ) : (
+                          <Box
+                            sx={{
+                              height: 44,
+                            }}
+                          />
+                        )}
+                      </StyledMonthlyViewColumn>
+                    ) : (
+                      <Box key={value} sx={{ flex: 1 }} />
                     );
                   })}
                 </StyledMonthlyViewRow>
@@ -625,11 +622,7 @@ const MonthlyView = () => {
                       ) : (
                         <PersonSelector
                           week={value}
-                          label={
-                            ayfParts2[index] === AssignmentCode.MM_Discussion
-                              ? t('tr_brother')
-                              : t('tr_student')
-                          }
+                          label={getAYFStudentLabel(ayfParts2[index])}
                           showIcon={false}
                           flex={false}
                           type={ayfParts2[index]}
@@ -690,7 +683,8 @@ const MonthlyView = () => {
                     }}
                   />
                   {selectedWeeks.map((value, index) => {
-                    return ayfCount[index] > 1 && showAYFParts2DoublePerson ? (
+                    return ayfCount[index] > 1 &&
+                      showAYFParts2DoublePerson[index] ? (
                       <StyledMonthlyViewColumn
                         sx={{ flex: 1 }}
                         key={`ayf-part2-aux-classroom-${index}`}
@@ -705,7 +699,7 @@ const MonthlyView = () => {
                         ) : (
                           <PersonSelector
                             week={value}
-                            label={t('tr_student')}
+                            label={getAYFStudentLabel(ayfParts2[index])}
                             type={ayfParts2[index]}
                             showIcon={false}
                             flex={false}
@@ -795,11 +789,7 @@ const MonthlyView = () => {
                           week={value}
                           showIcon={false}
                           flex={false}
-                          label={
-                            ayfParts3[index] === AssignmentCode.MM_Discussion
-                              ? t('tr_brother')
-                              : t('tr_student')
-                          }
+                          label={getAYFStudentLabel(ayfParts3[index])}
                           type={ayfParts3[index]}
                           assignment="MM_AYFPart3_Student_A"
                           readOnly={false}
@@ -858,7 +848,8 @@ const MonthlyView = () => {
                     }}
                   />
                   {selectedWeeks.map((value, index) => {
-                    return ayfCount[index] > 2 && showAYFParts3DoublePerson ? (
+                    return ayfCount[index] > 2 &&
+                      showAYFParts3DoublePerson[index] ? (
                       <StyledMonthlyViewColumn
                         sx={{ flex: 1 }}
                         key={`ayf-part3-aux-classroom-${index}`}
@@ -873,7 +864,7 @@ const MonthlyView = () => {
                         ) : (
                           <PersonSelector
                             week={value}
-                            label={t('tr_student')}
+                            label={getAYFStudentLabel(ayfParts3[index])}
                             showIcon={false}
                             flex={false}
                             type={ayfParts3[index]}
@@ -964,11 +955,7 @@ const MonthlyView = () => {
                             week={value}
                             showIcon={false}
                             flex={false}
-                            label={
-                              ayfParts4[index] === AssignmentCode.MM_Discussion
-                                ? t('tr_brother')
-                                : t('tr_student')
-                            }
+                            label={getAYFStudentLabel(ayfParts4[index])}
                             type={ayfParts4[index]}
                             assignment="MM_AYFPart4_Student_A"
                             readOnly={false}
@@ -1028,7 +1015,7 @@ const MonthlyView = () => {
                     />
                     {selectedWeeks.map((value, index) => {
                       return ayfCount[index] > 3 &&
-                        showAYFParts4DoublePerson ? (
+                        showAYFParts4DoublePerson[index] ? (
                         <StyledMonthlyViewColumn
                           flex={1}
                           key={`ayf-part4-aux-classroom-${index}`}
@@ -1043,7 +1030,7 @@ const MonthlyView = () => {
                           ) : (
                             <PersonSelector
                               week={value}
-                              label={t('tr_student')}
+                              label={getAYFStudentLabel(ayfParts4[index])}
                               type={ayfParts4[index]}
                               showIcon={false}
                               flex={false}

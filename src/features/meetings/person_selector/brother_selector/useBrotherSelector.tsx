@@ -10,14 +10,20 @@ import {
   sourcesCheckLCElderAssignment,
   sourcesLCGet,
 } from '@services/app/sources';
-import { personIsAway, personIsElder } from '@services/app/persons';
+import {
+  personAssignmentHasClassroom,
+  personIsAway,
+  personIsElder,
+} from '@services/app/persons';
 import {
   displayNameMeetingsEnableState,
   fullnameOptionState,
   JWLangLocaleState,
   JWLangState,
+  midweekMeetingAuxClassQualificationsState,
   midweekMeetingAuxCounselorDefaultEnabledState,
   midweekMeetingAuxCounselorDefaultState,
+  midweekMeetingClassCountState,
   midweekMeetingClosingPrayerLinkedState,
   midweekMeetingOpeningPrayerLinkedState,
   shortDateFormatState,
@@ -87,6 +93,10 @@ const useBrotherSelector = ({ type, week, assignment }: PersonSelectorType) => {
   const wmShowMonthlyWarning = useAtomValue(
     weekendMeetingShowMonthlyWarningState
   );
+  const classCount = useAtomValue(midweekMeetingClassCountState);
+  const congAuxClassQualifications = useAtomValue(
+    midweekMeetingAuxClassQualificationsState
+  );
 
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isFreeSolo, setIsFreeSolo] = useState(false);
@@ -154,27 +164,56 @@ const useBrotherSelector = ({ type, week, assignment }: PersonSelectorType) => {
     }
   }, [assignment, personsByView, talkType, persons, languageGroups]);
 
+  const checkClassrooms =
+    type === AssignmentCode.MM_Discussion &&
+    congAuxClassQualifications &&
+    classCount === 2;
+
+  const assignedUID = useMemo(() => {
+    if (!checkClassrooms || !schedule) return;
+
+    const assigned = schedulesGetData(
+      schedule,
+      ASSIGNMENT_PATH[assignment],
+      dataView
+    ) as AssignmentCongregation;
+
+    return assigned?.value;
+  }, [checkClassrooms, schedule, assignment, dataView]);
+
   const options = useMemo(() => {
+    const classroom = assignment.endsWith('_B') ? '2' : '1';
+
     const filteredPersons = personsList.filter((record) => {
-      const activeAssignments =
-        record.person_data.assignments.find((a) => {
-          if (
-            assignment !== 'WM_Speaker_Part1' &&
-            assignment !== 'WM_Speaker_Part2'
-          ) {
-            return a.type === dataView;
-          }
-
-          if (talkType === 'group') {
-            return a.type !== 'main';
-          }
-
-          if (talkType === 'host') {
-            return a.type === 'main';
-          }
-
+      const personAssignments = record.person_data.assignments.find((a) => {
+        if (
+          assignment !== 'WM_Speaker_Part1' &&
+          assignment !== 'WM_Speaker_Part2'
+        ) {
           return a.type === dataView;
-        })?.values ?? [];
+        }
+
+        if (talkType === 'group') {
+          return a.type !== 'main';
+        }
+
+        if (talkType === 'host') {
+          return a.type === 'main';
+        }
+
+        return a.type === dataView;
+      });
+
+      const activeAssignments = personAssignments?.values ?? [];
+
+      // keep the assigned brother visible even if a restriction excludes him
+      if (
+        checkClassrooms &&
+        record.person_uid !== assignedUID &&
+        !personAssignmentHasClassroom(personAssignments, type, classroom)
+      ) {
+        return false;
+      }
 
       if (
         type !== AssignmentCode.MM_LCPart &&
@@ -306,6 +345,8 @@ const useBrotherSelector = ({ type, week, assignment }: PersonSelectorType) => {
     fullnameOption,
     sourceLocale,
     talkType,
+    checkClassrooms,
+    assignedUID,
   ]);
 
   const value = useMemo(() => {

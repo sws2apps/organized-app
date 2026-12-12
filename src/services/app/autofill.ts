@@ -69,6 +69,7 @@ import {
   schedulesResolveMeetingDate,
 } from './schedules';
 import {
+  sourcesCheckAYFAuxClass,
   sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
@@ -495,7 +496,10 @@ const getCodeAYFStudent = (
   if (sourcesCheckAYFChairmanAssignment(ayfPart.src[lang], sourceLocale))
     return undefined;
   const code = ayfPart.type[lang];
-  if (code === AssignmentCode.MM_Discussion && key.includes('_B'))
+  if (
+    key.endsWith('_B') &&
+    !sourcesCheckAYFAuxClass(source, Number(partIndex), lang)
+  )
     return undefined;
   return code;
 };
