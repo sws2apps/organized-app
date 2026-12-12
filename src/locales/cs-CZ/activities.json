@@ -1,0 +1,11 @@
+{
+  "tr_addNewDate": "Přidat nové datum",
+  "tr_deepCleaning": "Generální úklid",
+  "tr_noCleaningSchedulesYet": "Zatím tu nejsou žádné rozpisy úklidu. Přidej nový měsíc a začni vytvářet první rozpis.",
+  "tr_addMonthDesc": "Nejdřív vyber měsíce, které chceš naplánovat. Potom vytvoř plán pro každé konkrétní datum shromáždění.",
+  "tr_responsiblePerson": "Odpovědná osoba",
+  "tr_deleteDate": "Smazat datum",
+  "tr_deleteDateDecs": "Tuto akci nejde vrátit zpět, ale nové datum můžeš kdykoli vytvořit.",
+  "tr_deleteMonth": "Smazat měsíc",
+  "tr_deleteMonthDesc": "Tuto akci nejde vrátit zpět, ale nový měsíc můžeš kdykoli přidat."
+}
