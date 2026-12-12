@@ -18,6 +18,8 @@
   "tr_type": "Typ",
   "tr_sourceMaterial": "Källmaterial",
   "tr_overwriteWithCustomData": "Skriv över med anpassade data",
+  "tr_governingBodyUpdate": "Governing Body Update",
+  "tr_governingBodyUpdateTitle": "Governing Body Update #{{ number }}",
   "tr_title": "Tema",
   "tr_addCustomMeetingPart": "Lägg till anpassad del",
   "tr_appointedBrothers": "Förordnade bröder",
