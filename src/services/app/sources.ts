@@ -24,7 +24,7 @@ import {
 } from '@states/settings';
 import { addWeeks, formatDate, getWeekDate } from '@utils/date';
 import { splitTranslationVariations } from '@utils/i18n';
-import { STORAGE_KEY } from '@constants/index';
+import { AYF_NON_STUDENT_PARTS, STORAGE_KEY } from '@constants/index';
 import logger from '@services/logger';
 import appDb from '@db/appDb';
 import { schedulesBuildHistoryList } from '@services/app/schedules';
@@ -452,7 +452,9 @@ export const sourcesCheckAYFAuxClass = (
   const count = midweek.ayf_count?.[lang] ?? 0;
 
   for (let next = part + 1; next <= count; next++) {
-    if (getType(next) !== AssignmentCode.MM_Discussion) return true;
+    const type = getType(next);
+
+    if (type && !AYF_NON_STUDENT_PARTS.includes(type)) return true;
   }
 
   return false;
