@@ -10,7 +10,7 @@
   "error_app_generic-title": "Ett fel uppstod",
   "error_app_generic-desc": "Ett fel har uppstått. Försök att uppdatera sidan. Om det inte hjälper, prova att starta om Organized helt. Observera att detta kommer att radera all din osynkroniserade data.",
   "error_app_unsupported-browser-title": "Webbläsaren stöds inte",
-  "error_app_unsupported-browser-desc": "Du använder en webbläsare som inte stöds. Se till att din webbläsare är uppdaterad och att privat- eller inkognitoläget är avstängt. Alternativt prova en annan webbläsare.",
+  "error_app_unsupported-browser-desc": "Du använder en webbläsare som inte stöds för Organized-appen. Se till att din webbläsare är uppdaterad och att privat- eller inkognitoläget är avstängt. Alternativt prova en annan webbläsare.",
   "error_app_security_user-not-found": "Ingen användare hittades med denna e-postadress",
   "error_app_persons_spiritual-status-change": "Kan inte ändra andlig status",
   "error_app_persons_spiritual-status-baptized-unbaptized": "En döpt förkunnare kan inte ändras till odöpt.",
