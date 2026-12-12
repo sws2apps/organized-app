@@ -43,7 +43,7 @@
   "tr_incompleteCongregationInfo": "Zorg ervoor dat je alle benodigde details hebt verstrekt om je gemeente op te zetten",
   "tr_firstname": "Voornaam",
   "tr_lastname": "Achternaam",
-  "tr_gender": "Gender",
+  "tr_gender": "Geslacht",
   "tr_encryptionCode": "Encryptiecode",
   "tr_encryptionCodeSetupDesc": "Maak je gemeenteencryptiecode aan.",
   "tr_encryptionCodeLostDesc": "Voer de encryptiecode van je gemeente in om toegang te krijgen",
@@ -116,7 +116,7 @@
   "tr_createMasterKey": "Maak hoofdsleutel aan",
   "tr_createMasterKeyDesc": "<p><strong>Eerst maak eerst je gemeente hoofdsleutel.</strong> Het versleutelt de gegevens van je gemeente, inclusief rapporten en personen, en is essentieel voor administratieve taken zoals gegevensexport/import en het aanpassen van instellingen.</p>",
   "tr_createAccessCode": "Toegangscode aanmaken",
-  "tr_createAccessCodeDesc": "<p><strong>Tot slot, maak de toegangscode aan.</strong> Deze unieke code staat nieuwe gebruikers toe om verbinding te maken met je gemeente in Organized. Het zorgt ervoor dat de informatie van uw gemeente altijd beveiligd blijft, waardoor alleen goedgekeurde gebruikers toegang krijgen.</p>",
+  "tr_createAccessCodeDesc": "<p><strong>Tot slot, maak de toegangscode aan.</strong> Deze unieke code staat nieuwe gebruikers toe om verbinding te maken met je gemeente in Organized. Het zorgt ervoor dat de informatie van je gemeente altijd beveiligd blijft, waardoor alleen goedgekeurde gebruikers toegang krijgen.</p>",
   "tr_otherInCongDesc": "Gedoopte zuster, ongedoopte verkondiger, doordeweekse vergadering student",
   "tr_baptizedBrotherDesc": "Elke gedoopte broeder, met verantwoordelijkheden of nog niet",
   "tr_accountPublisherStudent": "Andere in de gemeente",
@@ -127,8 +127,8 @@
   "tr_loginOAuthHint": "Log sneller in met {{ oauth }} door onderstaande knop te gebruiken",
   "tr_disconnectAccount": "Ontkoppel mijn account",
   "tr_loginWithEmail": "E-mail login",
-  "tr_loginWithEmailDesc": "Gebruik Google, Yahoo, of een andere e-mail om uw account op elk gewenst apparaat aan te maken en te gebruiken",
+  "tr_loginWithEmailDesc": "Gebruik Google, Yahoo, of een andere e-mail om je account op elk gewenst apparaat aan te maken en te gebruiken",
   "tr_loginWithCode": "Uitnodigingscode login",
-  "tr_loginWithCodeDesc": "Alleen toegang tot deze browser met een eenmalige code. U heeft elke keer een nieuwe code nodig",
-  "tr_loginEmailCode": "Alternatively, you can also enter the secure code that we sent to your email."
+  "tr_loginWithCodeDesc": "Alleen toegang tot deze browser met een eenmalige code. Je hebt elke keer een nieuwe code nodig",
+  "tr_loginEmailCode": "Je kunt ook de beveiligde code invoeren die we naar je e-mailadres hebben gestuurd."
 }
