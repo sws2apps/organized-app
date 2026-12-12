@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
 
       - name: Use Node.js LTS version
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: lts/Krypton
 
@@ -29,7 +29,7 @@ jobs:
         run: npm ci && npm i -D @rollup/rollup-linux-x64-gnu
 
       - name: Cypress run testing
-        uses: cypress-io/github-action@789d836053c5ca389c2905fc0c9f2909da778c46
+        uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601
         with:
           command-prefix: '--'
           install: false
