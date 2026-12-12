@@ -1,0 +1,11 @@
+{
+  "tr_addNewDate": "Pridėti naują datą",
+  "tr_deepCleaning": "Generalinis valymas",
+  "tr_noCleaningSchedulesYet": "Dar nesukūrei nė vieno valymo tvarkaraščio. Pridėk naują mėnesį ir pradėk kurti pirmąjį tvarkaraštį.",
+  "tr_addMonthDesc": "Pirmiausia pasirink mėnesius, kuriuos nori planuoti. Tada sudaryk kiekvienos sueigos datos planą.",
+  "tr_responsiblePerson": "Atsakingas asmuo",
+  "tr_deleteDate": "Ištrinti datą",
+  "tr_deleteDateDecs": "Šio veiksmo anuliuoti negalėsi, bet bet kada gali sukurti naują datą.",
+  "tr_deleteMonth": "Ištrinti mėnesį",
+  "tr_deleteMonthDesc": "Šio veiksmo anuliuoti negalėsi, bet bet kada gali pridėti naują mėnesį."
+}
