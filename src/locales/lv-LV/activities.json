@@ -1,0 +1,11 @@
+{
+  "tr_addNewDate": "Pievienot jaunu datumu",
+  "tr_deepCleaning": "Ģenerāltīrīšana",
+  "tr_noCleaningSchedulesYet": "Vēl nav izveidots neviens uzkopšanas grafiks. Pievieno jaunu mēnesi, lai sāktu veidot pirmo grafiku.",
+  "tr_addMonthDesc": "Vispirms izvēlies mēnešus, kuriem vēlies veidot grafiku. Pēc tam izveido plānu katram sapulces datumam.",
+  "tr_responsiblePerson": "Atbildīgā persona",
+  "tr_deleteDate": "Dzēst datumu",
+  "tr_deleteDateDecs": "Šo darbību nevar atsaukt, bet jebkurā laikā vari izveidot jaunu datumu.",
+  "tr_deleteMonth": "Dzēst mēnesi",
+  "tr_deleteMonthDesc": "Šo darbību nevar atsaukt, bet jebkurā laikā vari pievienot jaunu mēnesi."
+}
