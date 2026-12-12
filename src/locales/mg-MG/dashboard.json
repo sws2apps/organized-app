@@ -1,7 +1,7 @@
 {
   "tr_congregationSettings": "Fanamboarana",
   "tr_midweekMeeting": "Fivoriana andavanandro",
-  "tr_fieldServiceGroups": "Andiam-pitory",
+  "tr_fieldServiceGroups": "Andia-mpitory",
   "tr_meetingAttendanceRecord": "Isan’ny mpanatrika fivoriana",
   "tr_serviceYear": "Taom-panompoana",
   "tr_weekendMeeting": "Fivoriana faran’ny herinandro",
@@ -56,7 +56,7 @@
   "tr_installAppStepsSafariDesktop": "Add Organized to your Dock:<br/><br/>1. Open the <strong>File</strong> menu in Safari<br/>2. Choose <strong>Add to Dock</strong><br/>3. Confirm the name and click <strong>Add</strong>",
   "tr_installAppStepsChromiumMobile": "Add Organized to your home screen:<br/><br/>1. Open your browser menu<br/>2. Tap <strong>Add to Home screen</strong> or <strong>Install app</strong><br/>3. Confirm to finish",
   "tr_installAppStepsChromiumDesktop": "Install Organized as an app:<br/><br/>1. Look for the <strong>install icon</strong> at the end of the address bar<br/>2. If it is not there, open your browser menu and choose <strong>Install</strong> or <strong>Add to your apps</strong><br/><br/>Nothing to see? Then the app is already installed on this device.",
-  "tr_installAppStepsUnsupported": "This browser cannot install web apps.<br/><br/>Open Organized in <strong>Chrome</strong>, <strong>Edge</strong> or <strong>Safari</strong> to install it, and keep using it here in the meantime.",
+  "tr_installAppStepsUnsupported": "Tsy afaka mametraka programa web ity programa fijerena internet ity.<br/><br/>Sokafy ao amin’ny <strong>Chrome</strong>, <strong>Edge</strong> na <strong>Safari</strong> ny Organized mba hametrahana azy, ary mbola ampiasao eto aloha izy mandritra izany.",
   "tr_reminders": "Fampahatsiahivana",
   "tr_reminderS1NotReady": "Tsy mbola nalefa ny Tatitra Momba ny Fanompoan’ny Fiangonana sy Isan’ny Mpanatrika Fivoriana (S-1).",
   "tr_reminderS1NotReadyDesc": "Tokony ho lasa any amin’ny biraon’ny sampana izy io alohan’ny faharoapolon’ny volana.",
