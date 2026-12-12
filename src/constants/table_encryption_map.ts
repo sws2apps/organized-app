@@ -192,6 +192,7 @@ export const TABLE_ENCRYPTION_MAP = {
     wt_study: 'shared',
     outgoing_talks: 'shared',
     aux_fsg: 'shared',
+    day_time_override: 'shared',
   },
   sources: {
     event_name: 'shared',

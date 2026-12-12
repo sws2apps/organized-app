@@ -193,5 +193,9 @@
   "tr_meetingPortion": "Meeting portion",
   "tr_specialTalkOnly": "Special talk only",
   "tr_hostCongregationShort": "Host",
-  "tr_outgoingSpeakersSchedule": "Outgoing speakers schedule"
+  "tr_outgoingSpeakersSchedule": "Outgoing speakers schedule",
+  "tr_changeDayTime": "Change day or time",
+  "tr_changeDayTimeDesc": "Moves only this week's meeting. Assignments stay as they are.",
+  "tr_usualDayTime": "Usually {{ day }} at {{ time }}",
+  "tr_resetToUsual": "Reset to usual"
 }
