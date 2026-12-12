@@ -107,7 +107,7 @@
   "tr_S10ReportNotGenerated": "Ежегодный отчёт за этот год еще не создан. Сгенерируй его, чтобы увидеть все детали, а затем отправить.",
   "tr_quickAssignAP": "Назначен подсобным пионером",
   "tr_quickAssignAPDesc": "Этот возвещатель назначен подсобным пионером на этот месяц. Ты можешь изменить это в окне ʼВиды служения' возвещателя на странице 'Персоны'.",
-  "tr_reactivatePublisher": "Reactivate publisher",
+  "tr_reactivatePublisher": "Сделать возвещателя снова активным",
   "tr_S21CardTitle": "Экспорт нескольких записей возвещателей (S-21)",
   "tr_S21CardTitleDesc": "Выбери «Все возвещатели» для экспорта и сортировки всех записей для возвещателей, полно временных и подсобных служителей, или «Конкретные возвещатели» для экспорта записей только выбранных возвещателей.",
   "tr_allPublisherRecords": "Все возвещатели",
@@ -127,7 +127,7 @@
   "tr_reminderBranchReportDesc": "Он должен быть передан в филиал не позднее 20-го дня месяца.",
   "tr_onlyAvailableForPioneers": "Доступно только для пионеров",
   "tr_firstReport": "Первый отчёт",
-  "tr_firstReportDesc": "Месяц, когда возвещатель впервые сдал отчёт о служении",
+  "tr_firstReportDesc": "Месяц, когда отчёт о служении возвещателя впервые был получен в Organized",
   "tr_bibleStudyCountAbbreviated": "Изучения Библии: {{ count }}",
   "tr_fieldReportEdit": "Редактировать отчет",
   "tr_undoBranchReportSubmissionDesc": "Ты уверен, что хочешь отменить отправку этого отчёта? Внеси необходимые изменения и отправь обновленный отчёт как можно скорее.",
@@ -138,8 +138,8 @@
   "tr_hoursDecreaseError": "Нельзя изменить количество часов",
   "tr_hoursDecreaseErrorDesc": "Ты не можешь установить количество часов меньше, чем общее количество из ежедневных твоих записей",
   "tr_SCEL": "Школа для старейшин собрания",
-  "tr_timerNothingToSave": "Nothing to save",
-  "tr_timerNothingToSaveDesc": "The session was shorter than a minute, so no time was added to the report.",
-  "tr_timerNoOpenMonth": "No month to add the time to",
-  "tr_timerNoOpenMonthDesc": "Every month since this session started is already confirmed. The session stays paused."
+  "tr_timerNothingToSave": "Нечего сохранять",
+  "tr_timerNothingToSaveDesc": "Сеанс длился меньше минуты, поэтому время не было добавлено в отчёт.",
+  "tr_timerNoOpenMonth": "Нет месяца, в который можно добавить время",
+  "tr_timerNoOpenMonthDesc": "Все месяцы с начала этого сеанса уже подтверждены. Сеанс остаётся на паузе."
 }
