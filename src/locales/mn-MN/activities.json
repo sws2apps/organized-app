@@ -1,11 +1,11 @@
 {
-  "tr_addNewDate": "Add new date",
-  "tr_deepCleaning": "Deep cleaning",
-  "tr_noCleaningSchedulesYet": "You have no cleaning schedules created yet. Add a new month to start creating your first schedule.",
-  "tr_addMonthDesc": "First, choose the months you want to schedule. Then, create a plan for each specific meeting date.",
-  "tr_responsiblePerson": "Responsible person",
-  "tr_deleteDate": "Delete the date",
-  "tr_deleteDateDecs": "You cannot undo this action, but you can create a new date at any time.",
-  "tr_deleteMonth": "Delete the month",
-  "tr_deleteMonthDesc": "You cannot undo this action, but you can add a new month at any time."
+  "tr_addNewDate": "Шинэ огноо нэмэх",
+  "tr_deepCleaning": "Их цэвэрлэгээ",
+  "tr_noCleaningSchedulesYet": "Чамд одоогоор цэвэрлэгээний хуваарь алга. Анхны хуваариа гаргаж эхлэхийн тулд шинэ сар нэмээрэй.",
+  "tr_addMonthDesc": "Эхлээд хуваарь гаргах саруудаа сонгоорой. Дараа нь цуглаан болох огноо бүрд төлөвлөгөө гаргаарай.",
+  "tr_responsiblePerson": "Хариуцах хүн",
+  "tr_deleteDate": "Огноог устгах",
+  "tr_deleteDateDecs": "Энэ үйлдлийг буцаах боломжгүй, гэхдээ хүссэн үедээ шинэ огноо үүсгэж болно.",
+  "tr_deleteMonth": "Сарыг устгах",
+  "tr_deleteMonthDesc": "Энэ үйлдлийг буцаах боломжгүй, гэхдээ хүссэн үедээ шинэ сар нэмж болно."
 }
