@@ -138,8 +138,8 @@
   "tr_hoursDecreaseError": "Tsy voatahiry ny ora",
   "tr_hoursDecreaseErrorDesc": "Tsy tokony ho latsaky ny fitambaran’ny ora nandritra ny volana ny ora ampidirina",
   "tr_SCEL": "Sekolin’ny Anti-panahy",
-  "tr_timerNothingToSave": "Nothing to save",
+  "tr_timerNothingToSave": "Tsy misy hotehirizina",
   "tr_timerNothingToSaveDesc": "Tsy nisy ora notehirizina satria tsy feno iray minitra.",
-  "tr_timerNoOpenMonth": "No month to add the time to",
-  "tr_timerNoOpenMonthDesc": "Every month since this session started is already confirmed. The session stays paused."
+  "tr_timerNoOpenMonth": "Tsy misy volana hampidirana ny ora",
+  "tr_timerNoOpenMonthDesc": "Efa voamarina avokoa ny volana rehetra hatramin’ny nanombohan’ity fanisana ity. Mbola miato ihany ny famantaranora."
 }
