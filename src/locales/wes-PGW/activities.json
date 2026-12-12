@@ -1,0 +1,11 @@
+{
+  "tr_addNewDate": "Add new date",
+  "tr_deepCleaning": "Deep cleaning",
+  "tr_noCleaningSchedulesYet": "You never make any cleaning schedule. Add new month to start to make your first schedule.",
+  "tr_addMonthDesc": "First, choose the months wey you want schedule. Then, make plan for each meeting date.",
+  "tr_responsiblePerson": "Person wey go handle-am",
+  "tr_deleteDate": "Delete the date",
+  "tr_deleteDateDecs": "You no go fit undo this one, but you fit create new date anytime.",
+  "tr_deleteMonth": "Delete the month",
+  "tr_deleteMonthDesc": "You no go fit undo this one, but you fit add new month anytime."
+}
