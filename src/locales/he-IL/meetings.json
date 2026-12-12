@@ -18,6 +18,8 @@
   "tr_type": "סוג",
   "tr_sourceMaterial": "חומר מקור",
   "tr_overwriteWithCustomData": "החלף בנתונים מותאמים אישית",
+  "tr_governingBodyUpdate": "Governing Body Update",
+  "tr_governingBodyUpdateTitle": "Governing Body Update #{{ number }}",
   "tr_title": "כותרת",
   "tr_addCustomMeetingPart": "הוסף רכיב מותאם אישית",
   "tr_appointedBrothers": "אחים ממונים",
