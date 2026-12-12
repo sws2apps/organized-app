@@ -458,6 +458,28 @@ export const sourcesCheckAYFAuxClass = (
   return false;
 };
 
+export const sourcesCheckAYFChairmanAssignment = (
+  source: string,
+  language: string
+) => {
+  if (!source) return false;
+
+  const text = source.toLowerCase();
+
+  const matchesWording = splitTranslationVariations(
+    getTranslation({ key: 'tr_ayfChairmanVariations', language })
+  ).some((variation) => text.includes(variation.toLowerCase()));
+
+  if (matchesWording) return true;
+
+  // a reworded workbook still names the chairman in the opening sentence
+  const firstSentence = text.split(/[.。।։]/u)[0];
+
+  return splitTranslationVariations(
+    getTranslation({ key: 'tr_chairman', language })
+  ).some((variation) => firstSentence.includes(variation.toLowerCase()));
+};
+
 export const sourcesCheckLCElderAssignment = (
   source: string,
   desc: string,

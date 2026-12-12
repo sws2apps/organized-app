@@ -17,6 +17,7 @@ import {
 import { PartRowProps } from './index.types';
 import {
   sourcesCheckAYFAuxClass,
+  sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
 } from '@services/app/sources';
 
@@ -52,6 +53,12 @@ const usePartRow = ({ type, week, dataView }: PartRowProps) => {
 
     return ayfSource.type[lang];
   }, [ayfSource, lang]);
+
+  const isChairmanPart = useMemo(() => {
+    if (!ayfSource) return false;
+
+    return sourcesCheckAYFChairmanAssignment(ayfSource.src[lang], sourceLocale);
+  }, [ayfSource, lang, sourceLocale]);
 
   const schedule = useMemo(() => {
     return schedules.find((record) => record.weekOf === week);
@@ -94,18 +101,22 @@ const usePartRow = ({ type, week, dataView }: PartRowProps) => {
     const baseName = type.toString().replace('ayf_part', 'MM_AYFPart');
     return {
       main_hall: {
-        student: `${baseName}_Student_A` as AssignmentFieldType,
+        student: (isChairmanPart
+          ? 'MM_Chairman_A'
+          : `${baseName}_Student_A`) as AssignmentFieldType,
         assistant: `${baseName}_Assistant_A` as AssignmentFieldType,
       },
       aux_class: {
-        student: `${baseName}_Student_B` as AssignmentFieldType,
+        student: (isChairmanPart
+          ? 'MM_Chairman_B'
+          : `${baseName}_Student_B`) as AssignmentFieldType,
         assistant: `${baseName}_Assistant_B` as AssignmentFieldType,
       },
     };
-  }, [type]);
+  }, [type, isChairmanPart]);
 
   const showAssistant = useMemo(() => {
-    if (!ayfSource) return false;
+    if (!ayfSource || isChairmanPart) return false;
 
     if (!STUDENT_ASSIGNMENT.includes(ayfType)) return false;
 
@@ -117,9 +128,15 @@ const usePartRow = ({ type, week, dataView }: PartRowProps) => {
     }
 
     return true;
-  }, [ayfSource, ayfType, lang, sourceLocale]);
+  }, [ayfSource, ayfType, isChairmanPart, lang, sourceLocale]);
 
-  return { ayfType, showAuxClass, studentField, showAssistant };
+  return {
+    ayfType,
+    isChairmanPart,
+    showAuxClass,
+    studentField,
+    showAssistant,
+  };
 };
 
 export default usePartRow;

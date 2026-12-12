@@ -42,6 +42,7 @@ import {
 import {
   sourcesCBSGetTitle,
   sourcesCheckAYFAuxClass,
+  sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
   sourcesCountLC,
@@ -62,6 +63,7 @@ import {
 } from '@definition/schedules';
 import {
   ASSIGNMENT_PATH,
+  LANGUAGE_LIST,
   MIDWEEK_FULL,
   MIDWEEK_WITH_CBS,
   MIDWEEK_WITH_LIVING,
@@ -315,6 +317,16 @@ export const schedulesMidweekInfo = (week: string) => {
     for (let a = 1; a <= 4; a++) {
       const type: AssignmentCode =
         source.midweek_meeting[`ayf_part${a}`].type[lang];
+
+      // a part given by the chairman needs no assignment
+      if (
+        sourcesCheckAYFChairmanAssignment(
+          source.midweek_meeting[`ayf_part${a}`].src[lang],
+          sourceLocale
+        )
+      ) {
+        continue;
+      }
 
       const hasAuxClass =
         weekType === Week.NORMAL &&
@@ -870,6 +882,26 @@ const schedulesIsUnusedAuxClass = (
   return !sourcesCheckAYFAuxClass(source, Number(part), lang);
 };
 
+// a student or assistant saved before the workbook gave the part to the
+// chairman must not count as that person's assignment
+const schedulesIsAYFChairmanField = (
+  assignment: string,
+  source: SourceWeekType,
+  lang: string
+) => {
+  const part = /^MM_AYFPart(\d)_/.exec(assignment)?.[1];
+
+  if (!part) return false;
+
+  const locale =
+    LANGUAGE_LIST.find((record) => record.code.toUpperCase() === lang)
+      ?.threeLettersCode ?? 'eng';
+
+  const ayfPart: ApplyMinistryType = source.midweek_meeting[`ayf_part${part}`];
+
+  return sourcesCheckAYFChairmanAssignment(ayfPart?.src[lang], locale);
+};
+
 export const schedulesGetHistoryDetails = ({
   schedule,
   source,
@@ -1185,6 +1217,7 @@ export const schedulesBuildHistoryList = () => {
             ?.value.toUpperCase() ?? 'E';
 
         if (schedulesIsUnusedAuxClass(key, source, lang)) continue;
+        if (schedulesIsAYFChairmanField(key, source, lang)) continue;
 
         const history = schedulesGetHistoryDetails({
           assigned,
@@ -1858,6 +1891,9 @@ export const schedulesS89Data = (schedule: SchedWeekType, dataView: string) => {
     }
 
     if (schedulesIsUnusedAuxClass(assignment, source, lang)) continue;
+    if (source && schedulesIsAYFChairmanField(assignment, source, lang)) {
+      continue;
+    }
 
     const path = ASSIGNMENT_PATH[assignment];
     const assigned = schedulesGetData(
@@ -2298,6 +2334,16 @@ export const schedulesMidweekData = (
         sourcesPartTiming(source, assignment, dataView, lang) + ' ' + minLabel;
 
       const src = ayfSource.src[lang];
+
+      if (sourcesCheckAYFChairmanAssignment(src, sourceLocale)) {
+        result[fieldLabel] = '';
+        result[fieldNameA] = result.chairman_A_name;
+        result[fieldStudentNameA] = result.chairman_A_name;
+        result[fieldNameB] = result.chairman_B_name;
+        result[fieldStudentNameB] = result.chairman_B_name;
+        continue;
+      }
+
       const isTalk =
         ayfType === AssignmentCode.MM_ExplainingBeliefs
           ? sourcesCheckAYFExplainBeliefsAssignment(src, sourceLocale)

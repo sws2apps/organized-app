@@ -15,6 +15,7 @@ import MeetingPart from '@features/meetings/meeting_part';
 import Tooltip from '@components/tooltip';
 import Typography from '@components/typography';
 import PersonSelector from '@features/meetings/person_selector';
+import AYFChairmanSelector from '@features/meetings/ayf_chairman_selector';
 
 const MinistryPart = (props: MinistryPartProps) => {
   const { t } = useAppTranslation();
@@ -26,6 +27,7 @@ const MinistryPart = (props: MinistryPartProps) => {
   const {
     type,
     assignmentType,
+    isChairmanPart,
     doublePerson,
     showAssistant,
     assignmentName,
@@ -61,20 +63,24 @@ const MinistryPart = (props: MinistryPartProps) => {
           )}
 
           <PersonDoubleContainer>
-            <Tooltip
-              title={t('tr_notEditableInEditPartsMode')}
-              show={isEdit}
-              followCursor
-            >
-              <PersonSelector
-                key={selectedWeek}
-                week={selectedWeek}
-                label={studentLabel}
-                type={assignmentType}
-                assignment={assignmentName.main_hall.student}
-                readOnly={isEdit}
-              />
-            </Tooltip>
+            {isChairmanPart ? (
+              <AYFChairmanSelector key={selectedWeek} week={selectedWeek} />
+            ) : (
+              <Tooltip
+                title={t('tr_notEditableInEditPartsMode')}
+                show={isEdit}
+                followCursor
+              >
+                <PersonSelector
+                  key={selectedWeek}
+                  week={selectedWeek}
+                  label={studentLabel}
+                  type={assignmentType}
+                  assignment={assignmentName.main_hall.student}
+                  readOnly={isEdit}
+                />
+              </Tooltip>
+            )}
 
             {showAssistant && (
               <Tooltip
@@ -106,20 +112,28 @@ const MinistryPart = (props: MinistryPartProps) => {
               {t('tr_auxClass')}
             </Typography>
             <PersonDoubleContainer>
-              <Tooltip
-                title={t('tr_notEditableInEditPartsMode')}
-                show={isEdit}
-                followCursor
-              >
-                <PersonSelector
+              {isChairmanPart ? (
+                <AYFChairmanSelector
                   key={selectedWeek}
                   week={selectedWeek}
-                  label={studentLabel}
-                  type={assignmentType}
-                  assignment={assignmentName.aux_class_1.student}
-                  readOnly={isEdit}
+                  auxClass
                 />
-              </Tooltip>
+              ) : (
+                <Tooltip
+                  title={t('tr_notEditableInEditPartsMode')}
+                  show={isEdit}
+                  followCursor
+                >
+                  <PersonSelector
+                    key={selectedWeek}
+                    week={selectedWeek}
+                    label={studentLabel}
+                    type={assignmentType}
+                    assignment={assignmentName.aux_class_1.student}
+                    readOnly={isEdit}
+                  />
+                </Tooltip>
+              )}
 
               {showAssistant && (
                 <Tooltip

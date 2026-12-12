@@ -3,6 +3,7 @@ import { Week } from '@definition/week_type';
 import useAppTranslation from '@hooks/useAppTranslation';
 import {
   sourcesCheckAYFAuxClass,
+  sourcesCheckAYFChairmanAssignment,
   sourcesCheckAYFExplainBeliefsAssignment,
   sourcesCheckLCAssignments,
 } from '@services/app/sources';
@@ -10,6 +11,7 @@ import { dbSourcesUpdate } from '@services/dexie/sources';
 import { monthNamesState } from '@states/app';
 import { schedulesState } from '@states/schedules';
 import {
+  JWLangLocaleState,
   JWLangState,
   midweekMeetingClassCountState,
   midweekMeetingClosingPrayerLinkedState,
@@ -38,6 +40,7 @@ const useMonthlyView = () => {
   const dataView = useAtomValue(userDataViewState);
   const classCount = useAtomValue(midweekMeetingClassCountState);
   const lang = useAtomValue(JWLangState);
+  const sourceLocale = useAtomValue(JWLangLocaleState);
   const openingPrayerLinked = useAtomValue(
     midweekMeetingOpeningPrayerLinkedState
   );
@@ -124,6 +127,18 @@ const useMonthlyView = () => {
   const [isTalkAYFParts4, setIsTalkAYFParts4] = useState(
     Array(selectedWeeks.length).fill(false)
   );
+  const [isChairmanAYFParts1, setIsChairmanAYFParts1] = useState(
+    new Array(selectedWeeks.length).fill(false)
+  );
+  const [isChairmanAYFParts2, setIsChairmanAYFParts2] = useState(
+    new Array(selectedWeeks.length).fill(false)
+  );
+  const [isChairmanAYFParts3, setIsChairmanAYFParts3] = useState(
+    new Array(selectedWeeks.length).fill(false)
+  );
+  const [isChairmanAYFParts4, setIsChairmanAYFParts4] = useState(
+    new Array(selectedWeeks.length).fill(false)
+  );
   const [lcCount, setLcCount] = useState(Array(selectedWeeks.length).fill(1));
   const [customPartEnabled, setCustomPartEnabled] = useState(
     Array(selectedWeeks.length).fill(true)
@@ -172,9 +187,12 @@ const useMonthlyView = () => {
 
   const showAYFPartAssistant = (
     ayfPart: AssignmentCode[],
-    isTalkAYFPart: unknown[]
+    isTalkAYFPart: unknown[],
+    isChairmanAYFPart: unknown[]
   ) => {
     return ayfPart.map((value, index) => {
+      if (isChairmanAYFPart[index]) return false;
+
       return (
         (value !== AssignmentCode.MM_ExplainingBeliefs &&
           value !== AssignmentCode.MM_Talk &&
@@ -202,19 +220,23 @@ const useMonthlyView = () => {
 
   const showAYFParts1Assistant = showAYFPartAssistant(
     ayfParts1,
-    isTalkAYFParts1
+    isTalkAYFParts1,
+    isChairmanAYFParts1
   );
   const showAYFParts2Assistant = showAYFPartAssistant(
     ayfParts2,
-    isTalkAYFParts2
+    isTalkAYFParts2,
+    isChairmanAYFParts2
   );
   const showAYFParts3Assistant = showAYFPartAssistant(
     ayfParts3,
-    isTalkAYFParts3
+    isTalkAYFParts3,
+    isChairmanAYFParts3
   );
   const showAYFParts4Assistant = showAYFPartAssistant(
     ayfParts4,
-    isTalkAYFParts4
+    isTalkAYFParts4,
+    isChairmanAYFParts4
   );
 
   const showAYFParts1DoublePerson = showAYFPartDoublePerson(1);
@@ -290,6 +312,13 @@ const useMonthlyView = () => {
       setIsTalkAYFParts4,
     ];
 
+    const isChairmanAYFPartsSetters = [
+      setIsChairmanAYFParts1,
+      setIsChairmanAYFParts2,
+      setIsChairmanAYFParts3,
+      setIsChairmanAYFParts4,
+    ];
+
     selectedWeeks.forEach((value, index) => {
       const source = sources.find((record) => record.weekOf === value);
 
@@ -301,6 +330,10 @@ const useMonthlyView = () => {
         );
 
         isTalkAYFPartsSetters.forEach((setter) =>
+          changeValueInArrayState(setter, index, false)
+        );
+
+        isChairmanAYFPartsSetters.forEach((setter) =>
           changeValueInArrayState(setter, index, false)
         );
 
@@ -319,6 +352,12 @@ const useMonthlyView = () => {
         const partType = ayfPart?.type?.[lang] ?? AssignmentCode.MM_Discussion;
         changeValueInArrayState(setter, index, partType);
 
+        changeValueInArrayState(
+          isChairmanAYFPartsSetters[setterIndex],
+          index,
+          sourcesCheckAYFChairmanAssignment(ayfPart?.src?.[lang], sourceLocale)
+        );
+
         if (partType === AssignmentCode.MM_ExplainingBeliefs) {
           changeValueInArrayState(
             isTalkAYFPartsSetters[setterIndex],
@@ -328,7 +367,7 @@ const useMonthlyView = () => {
         }
       });
     });
-  }, [lang, selectedWeeks, sources]);
+  }, [lang, selectedWeeks, sources, sourceLocale]);
 
   useEffect(() => {
     const lcNoAssignPartsSetters = [setLcNoAssignParts1, setLcNoAssignParts2];
@@ -504,6 +543,10 @@ const useMonthlyView = () => {
     ayfParts4,
     getAYFStudentLabel,
     showAYFParts1Assistant,
+    isChairmanAYFParts1,
+    isChairmanAYFParts2,
+    isChairmanAYFParts3,
+    isChairmanAYFParts4,
     showAYFParts1DoublePerson,
     showAYFParts2Assistant,
     showAYFParts2DoublePerson,
