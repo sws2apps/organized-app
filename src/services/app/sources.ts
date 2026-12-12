@@ -10,6 +10,8 @@ import {
 } from '@definition/sources';
 import { AssignmentAYFOnlyType, AssignmentCode } from '@definition/assignment';
 import { assignmentState } from '@states/assignment';
+import { sourcesState } from '@states/sources';
+import { setAssignmentsHistory } from '@services/states/schedules';
 import { dbSourcesSave } from '@services/dexie/sources';
 import { dbSchedCheck } from '@services/dexie/schedules';
 import { cookiesConsentState } from '@states/app';
@@ -24,6 +26,8 @@ import { addWeeks, formatDate, getWeekDate } from '@utils/date';
 import { splitTranslationVariations } from '@utils/i18n';
 import { STORAGE_KEY } from '@constants/index';
 import logger from '@services/logger';
+import appDb from '@db/appDb';
+import { schedulesBuildHistoryList } from '@services/app/schedules';
 
 export const sourcesImportEPUB = async (
   fileEPUB: File | Blob | { url: string }
@@ -380,6 +384,10 @@ const sourcesFormatAndSaveData = async (
       await dbSchedCheck(obj.weekOf);
     }
   }
+
+  // the history depends on the part types, which an import can change
+  store.set(sourcesState, await appDb.sources.toArray());
+  setAssignmentsHistory(schedulesBuildHistoryList());
 };
 
 const escapeRegExp = (value: string) =>
