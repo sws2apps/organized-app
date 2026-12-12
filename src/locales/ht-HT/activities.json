@@ -1,11 +1,11 @@
 {
-  "tr_addNewDate": "Add new date",
-  "tr_deepCleaning": "Deep cleaning",
-  "tr_noCleaningSchedulesYet": "You have no cleaning schedules created yet. Add a new month to start creating your first schedule.",
-  "tr_addMonthDesc": "First, choose the months you want to schedule. Then, create a plan for each specific meeting date.",
-  "tr_responsiblePerson": "Responsible person",
-  "tr_deleteDate": "Delete the date",
-  "tr_deleteDateDecs": "You cannot undo this action, but you can create a new date at any time.",
-  "tr_deleteMonth": "Delete the month",
-  "tr_deleteMonthDesc": "You cannot undo this action, but you can add a new month at any time."
+  "tr_addNewDate": "Ajoute nouvo dat",
+  "tr_deepCleaning": "Gwo netwayaj",
+  "tr_noCleaningSchedulesYet": "Ou poko kreye okenn orè netwayaj. Ajoute yon nouvo mwa pou w kòmanse kreye premye orè w.",
+  "tr_addMonthDesc": "Premye, chwazi mwa ou vle planifye yo. Apre sa, fè yon plan pou chak dat reyinyon.",
+  "tr_responsiblePerson": "Moun responsab",
+  "tr_deleteDate": "Efase dat la",
+  "tr_deleteDateDecs": "Ou pa kapab anile aksyon sa a, men ou kapab kreye yon nouvo dat nenpòt ki lè.",
+  "tr_deleteMonth": "Efase mwa a",
+  "tr_deleteMonthDesc": "Ou pa kapab anile aksyon sa a, men ou kapab ajoute yon nouvo mwa nenpòt ki lè."
 }
