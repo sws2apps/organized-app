@@ -18,6 +18,8 @@
   "tr_type": "Tipo",
   "tr_sourceMaterial": "Material de origem",
   "tr_overwriteWithCustomData": "Substituir por dados personalizados",
+  "tr_governingBodyUpdate": "Governing Body Update",
+  "tr_governingBodyUpdateTitle": "Governing Body Update #{{ number }}",
   "tr_title": "Título",
   "tr_addCustomMeetingPart": "Add custom part",
   "tr_appointedBrothers": "Irmãos com privilégios de serviço",
