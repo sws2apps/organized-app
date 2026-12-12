@@ -875,6 +875,7 @@ export const ASSISTANT_ASSIGNMENT = [
 export const CLASSROOM_QUALIFICATIONS_ASSIGNMENT = [
   AssignmentCode.MM_BibleReading,
   ...STUDENT_ASSIGNMENT,
+  AssignmentCode.MM_Discussion,
   AssignmentCode.MM_Talk,
   AssignmentCode.MM_AssistantOnly,
 ];
