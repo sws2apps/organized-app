@@ -6,7 +6,7 @@
   "error_auth_user-not-found": "Tsy misy data mifandramby amy fanazavà nameanao",
   "error_api_unauthorized-request": "Tsy mana alala hahita an’io iha",
   "error_app_security_invalid-invitation-code-title": "Misy diso ty kody fanasà",
-  "error_app_security_invalid-invitation-code": "Hamarino tsara azafady ny kaody nampidirinao",
+  "error_app_security_invalid-invitation-code": "Hamarino soa azafady ty kôdy nampilirinao",
   "error_app_generic-title": "Nisy problemo niseho",
   "error_app_generic-desc": "Nisy problemo niseho ka azonao ampoly sokafa pejy io. Laha mbo tsy mety, le ampolio baka amy voalohany mihintsy Organized io. Hifafa iaby ze data iaby mbo tsy natao mise a Jour laha mifily an'io iha.",
   "error_app_unsupported-browser-title": "Programa tsy mahazaka Organized",
@@ -21,5 +21,5 @@
   "error_api_bad-request": "Nisy olana niseho ka tsy lasa ny fangatahana. Avereno sokafana ilay programa dia andramo indray.",
   "error_api_sync-conflict": "Nisy olana ka tsy vita ny fampifanitsiana. Avereno sokafana ilay programa dia andramo indray, na tsindrio ilay fampifanitsiana.",
   "error_app_congregation-search-error": "Tsy hita ny fiangonana. Manorata raha tsy mety mihitsy.",
-  "error_app_country-search-error": "Unable to search for a country. Report the issue if it persists."
+  "error_app_country-search-error": "Tsy afaka mitady firenena. Manorata raha tsy mety mihitsy."
 }
