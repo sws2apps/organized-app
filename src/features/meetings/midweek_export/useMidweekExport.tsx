@@ -16,6 +16,7 @@ import {
   MidweekMeetingDataType,
   S140TemplateType,
   S89DataType,
+  S89ScopeType,
   S89TemplateType,
   SchedWeekType,
 } from '@definition/schedules';
@@ -62,6 +63,7 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [exportS140, setExportS140] = useState(false);
   const [exportS89, setExportS89] = useState(false);
+  const [S89Scope, setS89Scope] = useState<S89ScopeType>('students');
 
   const handleSetStartWeek = (value: string) => setStartWeek(value);
 
@@ -70,6 +72,8 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
   const handleToggleS140 = () => setExportS140((prev) => !prev);
 
   const handleToggleS89 = () => setExportS89((prev) => !prev);
+
+  const handleSelectS89Scope = (scope: S89ScopeType) => setS89Scope(scope);
 
   const handleSelectS89Template = (template: S89TemplateType) => {
     setS89Template(template);
@@ -91,7 +95,7 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
     const S89: S89DataType[] = [];
 
     for (const schedule of weeks) {
-      const data = schedulesS89Data(schedule, dataView);
+      const data = schedulesS89Data(schedule, dataView, S89Scope);
       S89.push(...data);
     }
 
@@ -111,15 +115,22 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
 
       if (S89Template === 'S89_1x1') {
         const pdfBlobs: PDFBlobType[] = [];
+        const filenames = new Map<string, number>();
 
         for await (const data of S89) {
           const blob = await pdf(
             <TemplateS89 data={data} lang={sourceLocale} />
           ).toBlob();
 
-          let filename = 'S-89_';
-          filename += data.weekOf.replaceAll('/', '') + '_';
-          filename += data.student_name.replace(' ', '_') + '.pdf';
+          let name = 'S-89_';
+          name += data.weekOf.replaceAll('/', '') + '_';
+          name += data.student_name.replace(' ', '_');
+
+          // one person can have several assignments in the same week
+          const count = (filenames.get(name) ?? 0) + 1;
+          filenames.set(name, count);
+
+          const filename = count > 1 ? `${name}_${count}.pdf` : `${name}.pdf`;
 
           pdfBlobs.push({ pdfBlob: blob, filename });
         }
@@ -246,6 +257,8 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
     exportS89,
     handleToggleS140,
     handleToggleS89,
+    S89Scope,
+    handleSelectS89Scope,
     S89Template,
     handleSelectS89Template,
     S140Template,

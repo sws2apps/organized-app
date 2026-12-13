@@ -31,11 +31,13 @@ const TemplateS89 = ({ data, lang }: S89Type) => {
                 value={data.student_name}
               />
 
-              <S89DetailsRow
-                lang={lang}
-                field={`${t('tr_assistant', { lng: lang })}:`}
-                value={data.assistant_name}
-              />
+              {!data.assignment_name && (
+                <S89DetailsRow
+                  lang={lang}
+                  field={`${t('tr_assistant', { lng: lang })}:`}
+                  value={data.assistant_name}
+                />
+              )}
 
               <S89DetailsRow
                 lang={lang}
@@ -43,11 +45,21 @@ const TemplateS89 = ({ data, lang }: S89Type) => {
                 value={data.assignment_date}
               />
 
-              <S89DetailsRow
-                lang={lang}
-                field={t('tr_partNo', { lng: lang })}
-                value={data.part_number}
-              />
+              {data.assignment_name && (
+                <S89DetailsRow
+                  lang={lang}
+                  field={`${t('tr_assignment', { lng: lang })}:`}
+                  value={data.assignment_name}
+                />
+              )}
+
+              {(!data.assignment_name || data.part_number) && (
+                <S89DetailsRow
+                  lang={lang}
+                  field={t('tr_partNo', { lng: lang })}
+                  value={data.part_number}
+                />
+              )}
             </View>
 
             <S89ToBeGiven
@@ -58,10 +70,12 @@ const TemplateS89 = ({ data, lang }: S89Type) => {
             />
           </View>
 
-          <View style={rtlStyles.bottomSection}>
-            <S89StudentNote lang={lang} />
-            <S89Footer lang={lang} />
-          </View>
+          {!data.assignment_name && (
+            <View style={rtlStyles.bottomSection}>
+              <S89StudentNote lang={lang} />
+              <S89Footer lang={lang} />
+            </View>
+          )}
         </View>
       </Page>
     </Document>

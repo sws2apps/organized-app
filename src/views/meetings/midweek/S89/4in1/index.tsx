@@ -54,11 +54,13 @@ const TemplateS89Doc4in1 = ({ s89Data, lang }: S89Doc4in1Type) => {
                             value={data.student_name}
                           />
 
-                          <S89DetailsRow
-                            lang={lang}
-                            field={`${t('tr_assistant', { lng: lang })}:`}
-                            value={data.assistant_name}
-                          />
+                          {!data.assignment_name && (
+                            <S89DetailsRow
+                              lang={lang}
+                              field={`${t('tr_assistant', { lng: lang })}:`}
+                              value={data.assistant_name}
+                            />
+                          )}
 
                           <S89DetailsRow
                             lang={lang}
@@ -67,12 +69,22 @@ const TemplateS89Doc4in1 = ({ s89Data, lang }: S89Doc4in1Type) => {
                             align="center"
                           />
 
-                          <S89DetailsRow
-                            lang={lang}
-                            field={t('tr_partNo', { lng: lang })}
-                            value={data.part_number}
-                            align="center"
-                          />
+                          {data.assignment_name && (
+                            <S89DetailsRow
+                              lang={lang}
+                              field={`${t('tr_assignment', { lng: lang })}:`}
+                              value={data.assignment_name}
+                            />
+                          )}
+
+                          {(!data.assignment_name || data.part_number) && (
+                            <S89DetailsRow
+                              lang={lang}
+                              field={t('tr_partNo', { lng: lang })}
+                              value={data.part_number}
+                              align="center"
+                            />
+                          )}
                         </View>
 
                         <S89ToBeGiven
@@ -83,10 +95,12 @@ const TemplateS89Doc4in1 = ({ s89Data, lang }: S89Doc4in1Type) => {
                         />
                       </View>
 
-                      <View style={rtlStyles.bottomSection}>
-                        <S89StudentNote lang={lang} />
-                        <S89Footer lang={lang} />
-                      </View>
+                      {!data.assignment_name && (
+                        <View style={rtlStyles.bottomSection}>
+                          <S89StudentNote lang={lang} />
+                          <S89Footer lang={lang} />
+                        </View>
+                      )}
                     </View>
                   ))}
                 </Fragment>
