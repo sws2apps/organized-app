@@ -13,6 +13,10 @@ const S89Slip = ({ data, lang }: S89SlipType) => {
   const { t } = useAppTranslation();
   const rtlStyles = applyRTL(styles, lang);
 
+  // some translations already end with a colon
+  const label = (key: string) =>
+    t(key, { lng: lang }).replace(/\s*[:：]\s*$/, '') + ':';
+
   const part = [data.part_number, data.part_title].filter(Boolean).join('. ');
 
   return (
@@ -23,21 +27,21 @@ const S89Slip = ({ data, lang }: S89SlipType) => {
         <View style={rtlStyles.details}>
           <S89DetailsRow
             lang={lang}
-            field={`${t('tr_name', { lng: lang })}:`}
+            field={label('tr_name')}
             value={data.student_name}
           />
 
           {data.is_student && (
             <S89DetailsRow
               lang={lang}
-              field={`${t('tr_assistant', { lng: lang })}:`}
+              field={label('tr_assistant')}
               value={data.assistant_name}
             />
           )}
 
           <S89DetailsRow
             lang={lang}
-            field={`${t('tr_date', { lng: lang })}:`}
+            field={label('tr_date')}
             value={data.assignment_date}
           />
 
@@ -46,7 +50,7 @@ const S89Slip = ({ data, lang }: S89SlipType) => {
             field={
               data.part_number
                 ? t('tr_partNo', { lng: lang })
-                : `${t('tr_assignment', { lng: lang })}:`
+                : label('tr_assignment')
             }
             value={part || data.assignment_name}
             suffix={

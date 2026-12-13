@@ -2104,13 +2104,9 @@ export const schedulesS89Data = (
 
     const { part, partSource } = schedulesGetAYFPart(assignment, source);
 
-    const isDiscussion =
-      partSource?.type[lang] === AssignmentCode.MM_Discussion;
-
-    // the student form stays for discussions when only students are exported
     const isStudentPart =
       S89_STUDENT_ASSIGNMENTS.includes(assignment) &&
-      !(scope === 'all' && isDiscussion);
+      partSource?.type[lang] !== AssignmentCode.MM_Discussion;
 
     const assignedField = getLinkedAssignment(assignment) || assignment;
 
@@ -2131,14 +2127,14 @@ export const schedulesS89Data = (
       is_student: isStudentPart,
       student_name: name,
       assignment_date: assignmentDate,
-      part_number: number,
+      part_number: number || (part ? String(part + 3) : ''),
       part_title: title,
       main_hall: !assignment.endsWith('_B'),
       aux_class_1: assignment.endsWith('_B'),
     } as S89DataType;
 
     if (isStudentPart) {
-      obj.part_number ||= part ? String(part + 3) : '3';
+      obj.part_number ||= '3';
 
       if (part) {
         const assistant = assignment.replace(
@@ -2156,7 +2152,7 @@ export const schedulesS89Data = (
           key: roleLabel,
           language: sourceLocale,
         });
-      } else if (!number) {
+      } else if (!obj.part_number) {
         obj.assignment_name = title;
       }
     }

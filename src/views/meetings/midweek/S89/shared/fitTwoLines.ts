@@ -4,9 +4,9 @@ import { FIELD_GAP, FIELD_SIZE, ROW_WIDTH } from './index.styles';
 // the canvas font is close to the PDF font, but not identical
 const SAFETY = 0.96;
 
-// words, or single characters in scripts without spaces
+// words (with the verse after a Bible book), or single characters in scripts without spaces
 const WORDS =
-  /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]|[^\s\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]+|\s+/g;
+  /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]|[^\s\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]+(?: \d+:\S+)?|\s+/g;
 
 let context: CanvasRenderingContext2D | null = null;
 
