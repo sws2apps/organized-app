@@ -4,6 +4,10 @@ import { StyleSheet } from '@react-pdf/renderer';
 export const S89_WIDTH = 241.2;
 export const S89_HEIGHT = 319.68;
 
+export const ROW_HEIGHT = 17;
+const FIELD_SIZE = 11;
+
+// sizes stay above the DIN 1450 legibility minimum for a 40 cm reading distance
 const styles = StyleSheet.create({
   body: {
     padding: '10px 12px',
@@ -27,30 +31,37 @@ const styles = StyleSheet.create({
   details: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px',
+    flexShrink: 0,
+    gap: '5px',
   },
   detailsRow: {
+    flexShrink: 0,
     display: 'flex',
     flexDirection: 'row',
     gap: '4px',
-    alignItems: 'flex-end',
   },
   field: {
     fontWeight: 800,
-    fontSize: '11px',
-    paddingBottom: '2px',
+    flexShrink: 0,
+  },
+  fieldText: {
+    fontSize: FIELD_SIZE,
+    lineHeight: ROW_HEIGHT / FIELD_SIZE,
+    textAlign: 'left',
   },
   fieldValue: {
-    flex: '1 0 0',
+    flex: '1 1 0',
+    overflow: 'hidden',
+    paddingLeft: '4px',
   },
-  fieldValueText: {
-    paddingBottom: '1px',
-    paddingLeft: '5px',
-    borderBottom: '1px dashed #B5B5B5',
-    fontSize: '11px',
+  rule: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    borderBottom: '1px dashed black',
   },
   toBeGiven: {
-    marginTop: '16px',
+    marginTop: '12px',
     fontSize: '12px',
     fontWeight: 800,
     textAlign: 'left',
@@ -73,16 +84,15 @@ const styles = StyleSheet.create({
     fontWeight: 'normal',
   },
   note: {
-    fontSize: '8.5px',
-    marginTop: '16px',
-    lineHeight: 1.1,
-    letterSpacing: -0.4,
-    textAlign: 'justify',
+    fontSize: '8px',
+    marginTop: '4px',
+    lineHeight: 1.2,
+    textAlign: 'left',
   },
   bottomSection: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '10px',
+    gap: '5px',
     marginTop: 'auto',
   },
   footer: {
@@ -90,7 +100,7 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     gap: '10px',
-    fontWeight: 300,
+    fontWeight: 400,
   },
 });
 

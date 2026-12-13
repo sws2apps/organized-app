@@ -1,38 +1,29 @@
 import { Text, View } from '@react-pdf/renderer';
 import { S89DetailsRowType } from './index.types';
-import styles from './index.styles';
-import clipText from './clipText';
+import styles, { ROW_HEIGHT } from './index.styles';
 import { applyRTL, isRTL } from '@views/utils/pdf_utils';
 
-const S89DetailsRow = ({
-  field = '',
-  value = '',
-  clipWidth,
-  lang,
-}: S89DetailsRowType & { lang: string }) => {
+const MAX_LINES = 10;
+
+const S89DetailsRow = ({ field, value = '', lang }: S89DetailsRowType) => {
   const rtlStyles = applyRTL(styles, lang);
-  const rtl = isRTL(lang);
+  const mark = isRTL(lang) ? '\u200f' : '';
 
   return (
-    <View
-      style={{
-        ...rtlStyles.detailsRow,
-        alignItems: value ? 'flex-start' : 'flex-end',
-      }}
-    >
-      <Text style={rtlStyles.field}>
-        {rtl && '\u200f'}
-        {field}
-        {rtl && '\u200f'}
+    <View style={rtlStyles.detailsRow}>
+      <Text style={[rtlStyles.fieldText, rtlStyles.field]}>
+        {`${mark}${field}${mark}`}
       </Text>
-      <View
-        style={{ ...rtlStyles.fieldValue, textAlign: rtl ? 'right' : 'left' }}
-      >
-        <Text style={rtlStyles.fieldValueText}>
-          {rtl && '\u200f'}
-          {clipWidth ? clipText(value, field, clipWidth) : value}
-          {rtl && '\u200f'}
-        </Text>
+
+      <View style={rtlStyles.fieldValue}>
+        {Array.from({ length: MAX_LINES }, (_, index) => (
+          <View
+            key={index}
+            style={[rtlStyles.rule, { top: ROW_HEIGHT * (index + 1) - 2 }]}
+          />
+        ))}
+
+        <Text style={rtlStyles.fieldText}>{`${mark}${value}${mark}`}</Text>
       </View>
     </View>
   );

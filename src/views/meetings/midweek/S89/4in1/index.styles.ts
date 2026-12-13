@@ -8,10 +8,6 @@ const A4_HEIGHT = 841.89;
 export const MARGIN_X = (A4_WIDTH - S89_WIDTH * 2) / 2;
 export const MARGIN_Y = (A4_HEIGHT - S89_HEIGHT * 2) / 2;
 
-const SLIP_PADDING = 12;
-
-export const SLIP_CONTENT_WIDTH = S89_WIDTH - SLIP_PADDING * 2;
-
 const stylesCustom = StyleSheet.create({
   page: {
     flexDirection: 'row',
@@ -23,7 +19,7 @@ const stylesCustom = StyleSheet.create({
   slip: {
     width: S89_WIDTH,
     height: S89_HEIGHT,
-    padding: `10px ${SLIP_PADDING}px`,
+    padding: '10px 12px',
   },
 });
 

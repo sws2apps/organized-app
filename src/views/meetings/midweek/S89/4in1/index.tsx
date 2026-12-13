@@ -6,7 +6,7 @@ import registerFonts from '@views/registerFonts';
 import styles from '../shared/index.styles';
 import S89Slip from '../shared/S89Slip';
 import CutLines from './CutLines';
-import stylesCustom, { SLIP_CONTENT_WIDTH } from './index.styles';
+import stylesCustom from './index.styles';
 import { applyRTL } from '@views/utils/pdf_utils';
 
 registerFonts();
@@ -37,7 +37,7 @@ const TemplateS89Doc4in1 = ({ s89Data, lang }: S89Doc4in1Type) => {
 
               {slips.map((data) => (
                 <View key={data.id} style={rtlStylesCustom.slip}>
-                  <S89Slip data={data} width={SLIP_CONTENT_WIDTH} lang={lang} />
+                  <S89Slip data={data} lang={lang} />
                 </View>
               ))}
             </Page>

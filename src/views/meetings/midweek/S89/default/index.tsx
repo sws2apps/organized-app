@@ -9,7 +9,6 @@ import S89Slip from '../shared/S89Slip';
 registerFonts();
 
 const PAGE_SIZE: [number, number] = [S89_WIDTH, S89_HEIGHT];
-const CONTENT_WIDTH = PAGE_SIZE[0] - 24;
 
 const TemplateS89 = ({ data, lang }: S89Type) => {
   const rtlStyles = applyRTL(styles, lang);
@@ -17,7 +16,7 @@ const TemplateS89 = ({ data, lang }: S89Type) => {
   return (
     <Document title="S-89" lang={lang}>
       <Page size={PAGE_SIZE} style={rtlStyles.body}>
-        <S89Slip data={data} width={CONTENT_WIDTH} lang={lang} />
+        <S89Slip data={data} lang={lang} />
       </Page>
     </Document>
   );

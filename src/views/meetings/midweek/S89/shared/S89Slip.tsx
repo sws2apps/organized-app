@@ -9,15 +9,16 @@ import S89Header from './S89Header';
 import S89Note from './S89Note';
 import S89ToBeGiven from './S89ToBeGiven';
 
-const S89Slip = ({ data, width, lang }: S89SlipType) => {
+const S89Slip = ({ data, lang }: S89SlipType) => {
   const { t } = useAppTranslation();
   const rtlStyles = applyRTL(styles, lang);
 
   const part = [data.part_number, data.part_title].filter(Boolean).join('. ');
+  const assignment = [part, data.assignment_name].filter(Boolean).join(' – ');
 
   return (
     <View style={rtlStyles.content}>
-      <View>
+      <View style={{ flexShrink: 0 }}>
         <S89Header lang={lang} />
 
         <View style={rtlStyles.details}>
@@ -41,23 +42,15 @@ const S89Slip = ({ data, width, lang }: S89SlipType) => {
             value={data.assignment_date}
           />
 
-          {data.assignment_name && (
-            <S89DetailsRow
-              lang={lang}
-              field={`${t('tr_assignment', { lng: lang })}:`}
-              value={data.assignment_name}
-              clipWidth={width}
-            />
-          )}
-
-          {data.part_number && (
-            <S89DetailsRow
-              lang={lang}
-              field={t('tr_partNo', { lng: lang })}
-              value={part}
-              clipWidth={width}
-            />
-          )}
+          <S89DetailsRow
+            lang={lang}
+            field={
+              data.part_number
+                ? t('tr_partNo', { lng: lang })
+                : `${t('tr_assignment', { lng: lang })}:`
+            }
+            value={assignment}
+          />
         </View>
 
         <S89ToBeGiven

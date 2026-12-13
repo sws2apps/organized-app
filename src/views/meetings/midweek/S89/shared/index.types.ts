@@ -2,7 +2,6 @@ import { S89DataType } from '@definition/schedules';
 
 export type S89SlipType = {
   data: S89DataType;
-  width: number;
   lang: string;
 };
 
@@ -14,8 +13,7 @@ export type S89ClassType = {
 
 export type S89DetailsRowType = {
   field: string;
-  value: string;
-  clipWidth?: number;
+  value?: string;
   lang: string;
 };
 
