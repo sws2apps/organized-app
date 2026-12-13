@@ -13,7 +13,12 @@ const S89DetailsRow = ({
   const rtl = isRTL(lang);
 
   return (
-    <View style={rtlStyles.detailsRow}>
+    <View
+      style={{
+        ...rtlStyles.detailsRow,
+        alignItems: value ? 'flex-start' : 'flex-end',
+      }}
+    >
       <Text style={rtlStyles.field}>
         {rtl && '\u200f'}
         {field}

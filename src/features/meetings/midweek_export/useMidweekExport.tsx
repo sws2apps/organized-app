@@ -124,7 +124,9 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
 
           let name = 'S-89_';
           name += data.weekOf.replaceAll('/', '') + '_';
-          name += data.student_name.replace(' ', '_');
+          name += data.student_name
+            .replace(' ', '_')
+            .replaceAll(/[/\\:*?"<>|]/g, '-');
 
           // one person can have several assignments in the same week
           const count = (filenames.get(name) ?? 0) + 1;
