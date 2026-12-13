@@ -1,7 +1,10 @@
-import { Line, Path, Svg, View } from '@react-pdf/renderer';
-import stylesCustom, { PAGE_HEIGHT, PAGE_WIDTH } from './index.styles';
+import { Line, Path, Svg } from '@react-pdf/renderer';
+import { S89_HEIGHT, S89_WIDTH } from '../shared/index.styles';
+import { MARGIN_X, MARGIN_Y } from './index.styles';
 
-const EDGE = 14;
+const PAGE_WIDTH = MARGIN_X * 2 + S89_WIDTH * 2;
+const PAGE_HEIGHT = MARGIN_Y * 2 + S89_HEIGHT * 2;
+const OVERHANG = 16;
 const ICON_SIZE = 12;
 
 const ICON_PATH =
@@ -13,42 +16,51 @@ const line = {
   strokeDasharray: '6 4',
 } as const;
 
-// two straight cuts separate the four slips
+// the lines run past the slips, so the cuts stay easy to follow
 const CutLines = () => {
-  const centerX = PAGE_WIDTH / 2;
-  const centerY = PAGE_HEIGHT / 2;
   const scale = ICON_SIZE / 24;
-  const lineStart = EDGE + ICON_SIZE + 4;
+  const left = MARGIN_X - OVERHANG;
+  const top = MARGIN_Y - OVERHANG;
+
+  const columns = [0, 1, 2].map((index) => MARGIN_X + S89_WIDTH * index);
+  const rows = [0, 1, 2].map((index) => MARGIN_Y + S89_HEIGHT * index);
 
   return (
-    <View fixed style={stylesCustom.cutLines}>
-      <Svg width={PAGE_WIDTH} height={PAGE_HEIGHT}>
+    <Svg
+      width={PAGE_WIDTH}
+      height={PAGE_HEIGHT}
+      style={{ position: 'absolute', top: 0, left: 0 }}
+    >
+      {rows.map((y) => (
         <Line
-          x1={lineStart}
-          y1={centerY}
-          x2={PAGE_WIDTH - EDGE}
-          y2={centerY}
+          key={y}
+          x1={left}
+          y1={y}
+          x2={PAGE_WIDTH - left}
+          y2={y}
           {...line}
         />
-        <Line
-          x1={centerX}
-          y1={lineStart}
-          x2={centerX}
-          y2={PAGE_HEIGHT - EDGE}
-          {...line}
-        />
+      ))}
+      {columns.map((x) => (
+        <Line key={x} x1={x} y1={top} x2={x} y2={PAGE_HEIGHT - top} {...line} />
+      ))}
+      {rows.map((y) => (
         <Path
+          key={y}
           d={ICON_PATH}
           fill={line.stroke}
-          transform={`translate(${EDGE}, ${centerY - ICON_SIZE / 2}) scale(${scale})`}
+          transform={`translate(${left - ICON_SIZE - 4}, ${y - ICON_SIZE / 2}) scale(${scale})`}
         />
+      ))}
+      {columns.map((x) => (
         <Path
+          key={x}
           d={ICON_PATH}
           fill={line.stroke}
-          transform={`translate(${centerX + ICON_SIZE / 2}, ${EDGE}) rotate(90) scale(${scale})`}
+          transform={`translate(${x + ICON_SIZE / 2}, ${top - ICON_SIZE - 4}) rotate(90) scale(${scale})`}
         />
-      </Svg>
-    </View>
+      ))}
+    </Svg>
   );
 };
 

@@ -1,28 +1,28 @@
 import { StyleSheet } from '@react-pdf/renderer';
+import { S89_HEIGHT, S89_WIDTH } from '../shared/index.styles';
 
-export const PAGE_WIDTH = 595.28;
-export const PAGE_HEIGHT = 841.89;
+const A4_WIDTH = 595.28;
+const A4_HEIGHT = 841.89;
 
-const SLIP_PADDING = 22;
+// four slips in their original size, edge to edge in the middle of the page
+export const MARGIN_X = (A4_WIDTH - S89_WIDTH * 2) / 2;
+export const MARGIN_Y = (A4_HEIGHT - S89_HEIGHT * 2) / 2;
 
-export const SLIP_CONTENT_WIDTH = PAGE_WIDTH / 2 - SLIP_PADDING * 2;
+const SLIP_PADDING = 12;
+
+export const SLIP_CONTENT_WIDTH = S89_WIDTH - SLIP_PADDING * 2;
 
 const stylesCustom = StyleSheet.create({
   page: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignContent: 'flex-start',
-    padding: 0,
-  },
-  cutLines: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
+    padding: `${MARGIN_Y}px ${MARGIN_X}px`,
   },
   slip: {
-    width: PAGE_WIDTH / 2,
-    height: PAGE_HEIGHT / 2,
-    padding: `32px ${SLIP_PADDING}px`,
+    width: S89_WIDTH,
+    height: S89_HEIGHT,
+    padding: `10px ${SLIP_PADDING}px`,
   },
 });
 

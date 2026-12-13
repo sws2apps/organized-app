@@ -1,5 +1,9 @@
 import { StyleSheet } from '@react-pdf/renderer';
 
+// the printed S-89 form, in points (85 x 113 mm)
+export const S89_WIDTH = 241.2;
+export const S89_HEIGHT = 319.68;
+
 const styles = StyleSheet.create({
   body: {
     padding: '10px 12px',

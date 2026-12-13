@@ -31,6 +31,7 @@ const TemplateS89Doc4in1 = ({ s89Data, lang }: S89Doc4in1Type) => {
             <Page
               key={slips[0].id}
               size="A4"
+              wrap={false}
               style={[rtlStyles.body, rtlStylesCustom.page]}
             >
               <CutLines />

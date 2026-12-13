@@ -2,13 +2,13 @@ import { Page } from '@react-pdf/renderer';
 import { Document } from '@views/components';
 import { S89Type } from './index.types';
 import registerFonts from '@views/registerFonts';
-import styles from '../shared/index.styles';
+import styles, { S89_HEIGHT, S89_WIDTH } from '../shared/index.styles';
 import { applyRTL } from '@views/utils/pdf_utils';
 import S89Slip from '../shared/S89Slip';
 
 registerFonts();
 
-const PAGE_SIZE: [number, number] = [241.2, 319.68];
+const PAGE_SIZE: [number, number] = [S89_WIDTH, S89_HEIGHT];
 const CONTENT_WIDTH = PAGE_SIZE[0] - 24;
 
 const TemplateS89 = ({ data, lang }: S89Type) => {
