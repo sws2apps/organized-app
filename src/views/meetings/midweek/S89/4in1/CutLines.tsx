@@ -48,22 +48,16 @@ const CutLines = () => {
             {...line}
           />
         ))}
-        {rows.map((y) => (
-          <Path
-            key={y}
-            d={ICON_PATH}
-            fill={line.stroke}
-            transform={`translate(${left - ICON_SIZE - 4}, ${y - ICON_SIZE / 2}) scale(${scale})`}
-          />
-        ))}
-        {columns.map((x) => (
-          <Path
-            key={x}
-            d={ICON_PATH}
-            fill={line.stroke}
-            transform={`translate(${x + ICON_SIZE / 2}, ${top - ICON_SIZE - 4}) rotate(90) scale(${scale})`}
-          />
-        ))}
+        <Path
+          d={ICON_PATH}
+          fill={line.stroke}
+          transform={`translate(${left - ICON_SIZE - 4}, ${rows[1] - ICON_SIZE / 2}) scale(${scale})`}
+        />
+        <Path
+          d={ICON_PATH}
+          fill={line.stroke}
+          transform={`translate(${columns[1] + ICON_SIZE / 2}, ${top - ICON_SIZE - 4}) rotate(90) scale(${scale})`}
+        />
       </Svg>
     </View>
   );

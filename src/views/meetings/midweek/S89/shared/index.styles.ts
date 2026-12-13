@@ -4,13 +4,17 @@ import { StyleSheet } from '@react-pdf/renderer';
 export const S89_WIDTH = 241.2;
 export const S89_HEIGHT = 319.68;
 
-export const ROW_HEIGHT = 17;
-const FIELD_SIZE = 11;
+const PADDING_X = 12;
+
+export const ROW_WIDTH = S89_WIDTH - PADDING_X * 2;
+export const FIELD_SIZE = 11;
+export const FIELD_GAP = 8;
+const ROW_GAP = 5;
 
 // sizes stay above the DIN 1450 legibility minimum for a 40 cm reading distance
 const styles = StyleSheet.create({
   body: {
-    padding: '10px 12px',
+    padding: `10px ${PADDING_X}px`,
     fontSize: '10px',
     color: 'black',
   },
@@ -32,36 +36,39 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'column',
     flexShrink: 0,
-    gap: '5px',
+    gap: ROW_GAP,
   },
   detailsRow: {
-    flexShrink: 0,
     display: 'flex',
     flexDirection: 'row',
-    gap: '4px',
+    gap: FIELD_GAP / 2,
   },
   field: {
-    fontWeight: 800,
-    flexShrink: 0,
-  },
-  fieldText: {
     fontSize: FIELD_SIZE,
-    lineHeight: ROW_HEIGHT / FIELD_SIZE,
-    textAlign: 'left',
+    fontWeight: 800,
+    lineHeight: 1.3,
+    flexShrink: 0,
   },
   fieldValue: {
     flex: '1 1 0',
-    overflow: 'hidden',
-    paddingLeft: '4px',
-  },
-  rule: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
+    minHeight: 16.3,
+    paddingBottom: 1,
+    fontSize: FIELD_SIZE,
+    lineHeight: 1.3,
+    textAlign: 'left',
     borderBottom: '1px dashed black',
   },
+  row: {
+    flexShrink: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: ROW_GAP,
+  },
+  firstLine: {
+    paddingLeft: FIELD_GAP / 2,
+  },
   toBeGiven: {
-    marginTop: '12px',
+    marginTop: '11px',
     fontSize: '12px',
     fontWeight: 800,
     textAlign: 'left',

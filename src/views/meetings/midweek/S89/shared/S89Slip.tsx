@@ -14,7 +14,6 @@ const S89Slip = ({ data, lang }: S89SlipType) => {
   const rtlStyles = applyRTL(styles, lang);
 
   const part = [data.part_number, data.part_title].filter(Boolean).join('. ');
-  const assignment = [part, data.assignment_name].filter(Boolean).join(' – ');
 
   return (
     <View style={rtlStyles.content}>
@@ -49,7 +48,10 @@ const S89Slip = ({ data, lang }: S89SlipType) => {
                 ? t('tr_partNo', { lng: lang })
                 : `${t('tr_assignment', { lng: lang })}:`
             }
-            value={assignment}
+            value={part || data.assignment_name}
+            suffix={
+              part && data.assignment_name && ` – ${data.assignment_name}`
+            }
           />
         </View>
 

@@ -14,6 +14,7 @@ export type S89ClassType = {
 export type S89DetailsRowType = {
   field: string;
   value?: string;
+  suffix?: string;
   lang: string;
 };
 
