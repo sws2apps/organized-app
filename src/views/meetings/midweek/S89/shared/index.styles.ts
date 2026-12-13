@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   },
   header: {
     fontWeight: 800,
-    marginBottom: '8px',
+    marginBottom: '6px',
     lineHeight: 1.1,
     textAlign: 'center',
     fontSize: '11.5px',
@@ -92,14 +92,14 @@ const styles = StyleSheet.create({
   },
   note: {
     fontSize: '8px',
-    marginTop: '4px',
+    marginTop: '2px',
     lineHeight: 1.2,
     textAlign: 'left',
   },
   bottomSection: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '5px',
+    gap: '4px',
     marginTop: 'auto',
   },
   footer: {
