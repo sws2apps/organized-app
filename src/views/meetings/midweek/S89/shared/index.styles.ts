@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
   toBeGiven: {
     marginTop: '11px',
-    fontSize: '12px',
+    fontSize: FIELD_SIZE,
     fontWeight: 800,
     textAlign: 'left',
   },
