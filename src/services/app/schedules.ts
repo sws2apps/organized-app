@@ -91,6 +91,7 @@ import {
   formatDateShortMonthWithYear,
   generateDateFromTime,
   timeAddMinutes,
+  weekDateToNormalCase,
 } from '@utils/date';
 import { personsByViewState } from '@states/persons';
 import { personsStateFind } from '@services/states/persons';
@@ -2085,6 +2086,16 @@ export const schedulesS89Data = (
     dataView,
   });
 
+  const printLocale =
+    LANGUAGE_LIST.find((record) => record.threeLettersCode === sourceLocale)
+      ?.locale ?? 'en';
+
+  const assignmentDate = weekDateToNormalCase(
+    meetingDate.locale,
+    generateMonthNames(sourceLocale),
+    printLocale
+  );
+
   const assignments =
     scope === 'all' ? S89_ALL_ASSIGNMENTS : S89_STUDENT_ASSIGNMENTS;
 
@@ -2119,7 +2130,7 @@ export const schedulesS89Data = (
       weekOf: schedule.weekOf,
       is_student: isStudentPart,
       student_name: name,
-      assignment_date: meetingDate.locale,
+      assignment_date: assignmentDate,
       part_number: number,
       part_title: title,
       main_hall: !assignment.endsWith('_B'),
