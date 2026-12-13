@@ -2118,6 +2118,28 @@ export const schedulesS89Data = (
     return '';
   };
 
+  const isDiscussion = (assignment: AssignmentFieldType) =>
+    schedulesGetAYFPart(assignment, source).partSource?.type[lang] ===
+    AssignmentCode.MM_Discussion;
+
+  // the chairman gets no extra slip for a discussion he leads himself
+  const isChairmanDiscussion = (assignment: AssignmentFieldType) => {
+    if (!isDiscussion(assignment)) return false;
+
+    const assigned = getAssigned(assignment);
+    const chairman = getAssigned('MM_Chairman_A');
+
+    if (!assigned?.value || !chairman?.value) return false;
+    if (assigned.value === chairman.value) return true;
+
+    // a typed name has no person to compare
+    return (
+      !!(assigned.solo || chairman.solo) &&
+      getParticipantName(assignment).trim() ===
+        getParticipantName('MM_Chairman_A').trim()
+    );
+  };
+
   const getLinkedAssignment = (assignment: AssignmentFieldType) => {
     if (assignment === 'MM_OpeningPrayer') return openingPrayerLinked;
     if (assignment === 'MM_ClosingPrayer') return closingPrayerLinked;
@@ -2161,13 +2183,12 @@ export const schedulesS89Data = (
     scope === 'all' ? S89_ALL_ASSIGNMENTS : S89_STUDENT_ASSIGNMENTS;
 
   for (const assignment of assignments) {
-    if (!isHeld(assignment)) continue;
+    if (!isHeld(assignment) || isChairmanDiscussion(assignment)) continue;
 
-    const { part, partSource } = schedulesGetAYFPart(assignment, source);
+    const { part } = schedulesGetAYFPart(assignment, source);
 
     const isStudentPart =
-      S89_STUDENT_ASSIGNMENTS.includes(assignment) &&
-      partSource?.type[lang] !== AssignmentCode.MM_Discussion;
+      S89_STUDENT_ASSIGNMENTS.includes(assignment) && !isDiscussion(assignment);
 
     const assignedField = getLinkedAssignment(assignment) || assignment;
 
