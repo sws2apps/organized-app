@@ -1861,6 +1861,18 @@ const schedulesGetAYFPart = (
   };
 };
 
+// a reimported workbook can have fewer parts than the week had before
+const schedulesIsAYFPartListed = (
+  assignment: AssignmentFieldType,
+  source: SourceWeekType | undefined,
+  lang: string
+) => {
+  const { part } = schedulesGetAYFPart(assignment, source);
+  const count = source?.midweek_meeting.ayf_count?.[lang];
+
+  return !part || count === undefined || part <= count;
+};
+
 const S89_PART_NUMBER_REGEX = /^(\d+)\s*[.．]\s*/;
 
 const S89_ROLE_LABELS: Partial<Record<AssignmentFieldType, string>> = {
@@ -1909,11 +1921,13 @@ const schedulesS89PartTitles = (
       ];
     }
 
-    case 'MM_LCPart3':
-      return [
-        midweek.lc_part3.title.find((record) => record.type === dataView)
-          ?.value,
-      ];
+    // not in the workbook, so a number can only come from the typed title
+    case 'MM_LCPart3': {
+      const title = midweek.lc_part3.title.find(
+        (record) => record.type === dataView
+      )?.value;
+      return [title, title];
+    }
 
     case 'MM_LCCBSConductor':
     case 'MM_LCCBSReader':
@@ -1937,9 +1951,11 @@ const schedulesS89PartDetails = (
     ? schedulesS89PartTitles(assignment, source, dataView, lang)
     : [];
 
+  const number = S89_PART_NUMBER_REGEX.exec(workbookTitle)?.[1] ?? '';
+
   return {
-    title: title.replace(S89_PART_NUMBER_REGEX, ''),
-    number: S89_PART_NUMBER_REGEX.exec(workbookTitle)?.[1] ?? '',
+    title: number ? title.replace(S89_PART_NUMBER_REGEX, '') : title,
+    number,
   };
 };
 
@@ -2027,6 +2043,7 @@ export const schedulesS89Data = (
     ) {
       return (
         MIDWEEK_WITH_STUDENTS.includes(weekType) &&
+        schedulesIsAYFPartListed(assignment, source, lang) &&
         !schedulesIsUnusedAuxClass(assignment, source, lang) &&
         !(source && schedulesIsAYFChairmanField(assignment, source, lang))
       );
@@ -2116,16 +2133,10 @@ export const schedulesS89Data = (
     );
   };
 
-  const getAssignmentName = (
-    assignment: AssignmentFieldType,
-    partNumber: string,
-    title: string
-  ) => {
+  const getRoleName = (assignment: AssignmentFieldType) => {
     const key = S89_ROLE_LABELS[assignment];
 
-    if (key) return getTranslation({ key, language: sourceLocale });
-
-    return partNumber ? undefined : title;
+    return key && getTranslation({ key, language: sourceLocale });
   };
 
   const meetingDate = schedulesGetMeetingDate({
@@ -2187,11 +2198,7 @@ export const schedulesS89Data = (
       obj.part_number ||= '3';
       obj.assistant_name = getAssistantName(assignment);
     } else {
-      obj.assignment_name = getAssignmentName(
-        assignment,
-        obj.part_number,
-        title
-      );
+      obj.assignment_name = getRoleName(assignment);
     }
 
     result.push(obj);

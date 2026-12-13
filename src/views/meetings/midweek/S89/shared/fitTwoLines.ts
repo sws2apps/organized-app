@@ -33,26 +33,47 @@ const fitTwoLines = ({ field, text, suffix, lang }: FitOptions) => {
   const firstWidth =
     (ROW_WIDTH - FIELD_GAP) * SAFETY - measure(field, 800, font) * 1.04;
 
-  const split = (value: string) => {
+  const fillFirstLine = (pieces: string[]) => {
     let first = '';
 
-    for (const word of value.match(WORDS) ?? []) {
-      if (width((first + word).trimEnd()) > firstWidth) break;
-      first += word;
+    for (const piece of pieces) {
+      if (width((first + piece).trimEnd()) > firstWidth) break;
+      first += piece;
     }
+
+    return first;
+  };
+
+  const split = (value: string) => {
+    let first = fillFirstLine(value.match(WORDS) ?? []);
+
+    // a single word too long for both lines is broken to use the first one too
+    if (!first && width(value) > secondWidth) first = fillFirstLine([...value]);
 
     return [first.trim(), value.slice(first.length).trim()];
   };
 
-  const characters = [...text];
-  let lines = split(text + suffix);
+  const lines = split(text + suffix);
 
-  while (characters.length > 0 && width(lines[1]) > secondWidth) {
-    characters.pop();
-    lines = split(`${characters.join('').trimEnd()}…${suffix}`);
+  if (width(lines[1]) <= secondWidth) return lines;
+
+  const characters = [...text];
+
+  const clip = (length: number) =>
+    split(`${characters.slice(0, length).join('').trimEnd()}…${suffix}`);
+
+  // the longest start of the text that still fits
+  let fits = 0;
+  let tooLong = characters.length;
+
+  while (tooLong - fits > 1) {
+    const middle = Math.floor((fits + tooLong) / 2);
+
+    if (width(clip(middle)[1]) <= secondWidth) fits = middle;
+    else tooLong = middle;
   }
 
-  return lines;
+  return clip(fits);
 };
 
 export default fitTwoLines;

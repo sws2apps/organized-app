@@ -122,12 +122,15 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
             <TemplateS89 data={data} lang={sourceLocale} />
           ).toBlob();
 
-          let name = 'S-89_';
-          name += data.weekOf.replaceAll('/', '') + '_';
-          name += data.student_name
+          const student = data.student_name
             .replace(' ', '_')
             .replaceAll(/[/\\:*?"<>|]/g, '-')
             .normalize('NFC');
+
+          let name = 'S-89_';
+          name += data.weekOf.replaceAll('/', '') + '_';
+          // file systems allow 255 bytes, and a character can take four
+          name += [...student].slice(0, 50).join('');
 
           let filename = `${name}.pdf`;
           let copy = 2;
