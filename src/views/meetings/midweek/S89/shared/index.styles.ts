@@ -7,9 +7,10 @@ export const S89_HEIGHT = 319.68;
 const PADDING_X = 12;
 
 export const ROW_WIDTH = S89_WIDTH - PADDING_X * 2;
-export const FIELD_SIZE = 11;
+export const FIELD_SIZE = 10;
 export const FIELD_GAP = 8;
 const ROW_GAP = 5;
+const FIELD_LINE_HEIGHT = 1.3;
 
 // sizes stay above the DIN 1450 legibility minimum for a 40 cm reading distance
 const styles = StyleSheet.create({
@@ -46,15 +47,16 @@ const styles = StyleSheet.create({
   field: {
     fontSize: FIELD_SIZE,
     fontWeight: 800,
-    lineHeight: 1.3,
+    lineHeight: FIELD_LINE_HEIGHT,
     flexShrink: 0,
   },
   fieldValue: {
     flex: '1 1 0',
-    minHeight: 16.3,
+    // one line plus its padding and border, so empty rows are as tall as filled ones
+    minHeight: FIELD_SIZE * FIELD_LINE_HEIGHT + 2,
     paddingBottom: 1,
     fontSize: FIELD_SIZE,
-    lineHeight: 1.3,
+    lineHeight: FIELD_LINE_HEIGHT,
     textAlign: 'left',
     borderBottom: '1px dashed black',
   },
