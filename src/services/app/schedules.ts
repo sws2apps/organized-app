@@ -2108,6 +2108,26 @@ export const schedulesS89Data = (
     return '';
   };
 
+  const getAssistantName = (assignment: AssignmentFieldType) => {
+    if (!assignment.startsWith('MM_AYFPart')) return undefined;
+
+    return getParticipantName(
+      assignment.replace('Student', 'Assistant') as AssignmentFieldType
+    );
+  };
+
+  const getAssignmentName = (
+    assignment: AssignmentFieldType,
+    partNumber: string,
+    title: string
+  ) => {
+    const key = S89_ROLE_LABELS[assignment];
+
+    if (key) return getTranslation({ key, language: sourceLocale });
+
+    return partNumber ? undefined : title;
+  };
+
   const meetingDate = schedulesGetMeetingDate({
     week: schedule.weekOf,
     meeting: 'midweek',
@@ -2165,26 +2185,13 @@ export const schedulesS89Data = (
 
     if (isStudentPart) {
       obj.part_number ||= '3';
-
-      if (part) {
-        const assistant = assignment.replace(
-          'Student',
-          'Assistant'
-        ) as AssignmentFieldType;
-
-        obj.assistant_name = getParticipantName(assistant);
-      }
+      obj.assistant_name = getAssistantName(assignment);
     } else {
-      const roleLabel = S89_ROLE_LABELS[assignment];
-
-      if (roleLabel) {
-        obj.assignment_name = getTranslation({
-          key: roleLabel,
-          language: sourceLocale,
-        });
-      } else if (!obj.part_number) {
-        obj.assignment_name = title;
-      }
+      obj.assignment_name = getAssignmentName(
+        assignment,
+        obj.part_number,
+        title
+      );
     }
 
     result.push(obj);

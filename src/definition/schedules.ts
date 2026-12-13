@@ -157,7 +157,7 @@ export type S89DataType = {
   weekOf: string;
   is_student: boolean;
   student_name: string;
-  assistant_name: string;
+  assistant_name?: string;
   assignment_name?: string;
   assignment_date: string;
   part_number: string;
