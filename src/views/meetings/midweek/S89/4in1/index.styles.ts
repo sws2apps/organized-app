@@ -1,20 +1,28 @@
 import { StyleSheet } from '@react-pdf/renderer';
 
+export const PAGE_WIDTH = 595.28;
+export const PAGE_HEIGHT = 841.89;
+
+const SLIP_PADDING = 22;
+
+export const SLIP_CONTENT_WIDTH = PAGE_WIDTH / 2 - SLIP_PADDING * 2;
+
 const stylesCustom = StyleSheet.create({
   page: {
-    display: 'flex',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: '20px',
-    width: '90%',
-    height: '90%',
-    padding: '60px 42px',
+    alignContent: 'flex-start',
+    padding: 0,
   },
-  content: {
-    height: '325px',
-    width: '244px',
-    border: '1px dashed black',
-    padding: '10px 12px',
+  cutLines: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  },
+  slip: {
+    width: PAGE_WIDTH / 2,
+    height: PAGE_HEIGHT / 2,
+    padding: `32px ${SLIP_PADDING}px`,
   },
 });
 

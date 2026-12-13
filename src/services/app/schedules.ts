@@ -1862,42 +1862,41 @@ const schedulesGetAYFPart = (
 
 const S89_PART_NUMBER_REGEX = /^(\d+)\s*[.．]\s*/;
 
-// for parts that are not student assignments, the slip names the assignment
-const schedulesS89AssignmentName = (
+const S89_ROLE_LABELS: Partial<Record<AssignmentFieldType, string>> = {
+  MM_Chairman_A: 'tr_chairman',
+  MM_Chairman_B: 'tr_auxClassCounselor',
+  MM_OpeningPrayer: 'tr_openingPrayer',
+  MM_LCCBSConductor: 'tr_cbsConductor',
+  MM_LCCBSReader: 'tr_cbsReader',
+  MM_ClosingPrayer: 'tr_closingPrayer',
+};
+
+const schedulesS89PartDetails = (
   assignment: AssignmentFieldType,
   source: SourceWeekType | undefined,
   dataView: string,
   lang: string
 ) => {
-  const language = store.get(JWLangLocaleState);
   const midweek = source?.midweek_meeting;
+  const { part, partSource } = schedulesGetAYFPart(assignment, source);
 
-  const labels: Partial<Record<AssignmentFieldType, string>> = {
-    MM_Chairman_A: 'tr_chairman',
-    MM_Chairman_B: 'tr_auxClassCounselor',
-    MM_OpeningPrayer: 'tr_openingPrayer',
-    MM_TGWTalk: 'tr_treasuresPart',
-    MM_TGWGems: 'tr_tgwGems',
-    MM_LCCBSConductor: 'tr_congregationBibleStudyConductor',
-    MM_LCCBSReader: 'tr_congregationBibleStudyReader',
-    MM_ClosingPrayer: 'tr_closingPrayer',
-  };
-
-  let title = '';
-  let workbookTitle = '';
+  let title: string | undefined = '';
+  let workbookTitle: string | undefined = '';
 
   if (assignment === 'MM_TGWTalk') {
-    title = workbookTitle = midweek?.tgw_talk.src[lang] ?? '';
+    title = workbookTitle = midweek?.tgw_talk.src[lang];
   }
 
   if (assignment === 'MM_TGWGems') {
-    title = workbookTitle = midweek?.tgw_gems.title[lang] ?? '';
+    title = workbookTitle = midweek?.tgw_gems.title[lang];
   }
 
-  if (assignment.startsWith('MM_AYFPart')) {
-    const { partSource } = schedulesGetAYFPart(assignment, source);
+  if (assignment.startsWith('MM_TGWBibleReading')) {
+    title = workbookTitle = midweek?.tgw_bible_reading.title[lang];
+  }
 
-    title = workbookTitle = partSource?.title[lang] ?? '';
+  if (part) {
+    title = workbookTitle = partSource?.title[lang];
   }
 
   if (assignment === 'MM_LCPart1' || assignment === 'MM_LCPart2') {
@@ -1905,28 +1904,26 @@ const schedulesS89AssignmentName = (
       midweek?.[assignment === 'MM_LCPart1' ? 'lc_part1' : 'lc_part2'];
 
     if (lcPart) {
-      title = sourcesLCGetTitle(lcPart, dataView, lang) ?? '';
-      workbookTitle = lcPart.title.default[lang] ?? '';
+      // a renamed part keeps its workbook number
+      title = sourcesLCGetTitle(lcPart, dataView, lang);
+      workbookTitle = lcPart.title.default[lang];
     }
   }
 
   if (assignment === 'MM_LCPart3') {
-    title =
-      midweek?.lc_part3.title.find((record) => record.type === dataView)
-        ?.value ?? '';
+    title = midweek?.lc_part3.title.find(
+      (record) => record.type === dataView
+    )?.value;
   }
 
-  if (assignment.startsWith('MM_LCCBS')) {
-    workbookTitle = midweek?.lc_cbs.title.default[lang] ?? '';
+  if (assignment.startsWith('MM_LCCBS') && midweek) {
+    title = sourcesCBSGetTitle(midweek.lc_cbs, dataView, lang);
+    workbookTitle = midweek.lc_cbs.title.default[lang];
   }
-
-  const name = title.replace(S89_PART_NUMBER_REGEX, '');
 
   return {
-    name:
-      name ||
-      getTranslation({ key: labels[assignment] ?? 'tr_assignment', language }),
-    partNumber: S89_PART_NUMBER_REGEX.exec(workbookTitle)?.[1] ?? '',
+    title: (title ?? '').replace(S89_PART_NUMBER_REGEX, ''),
+    number: S89_PART_NUMBER_REGEX.exec(workbookTitle ?? '')?.[1] ?? '',
   };
 };
 
@@ -2112,17 +2109,27 @@ export const schedulesS89Data = (
 
     if (!name) continue;
 
+    const { title, number } = schedulesS89PartDetails(
+      assignment,
+      source,
+      dataView,
+      lang
+    );
+
     const obj = {
       id: crypto.randomUUID(),
       weekOf: schedule.weekOf,
+      is_student: isStudentPart,
       student_name: name,
       assignment_date: meetingDate.locale,
+      part_number: number,
+      part_title: title,
       main_hall: !assignment.endsWith('_B'),
       aux_class_1: assignment.endsWith('_B'),
     } as S89DataType;
 
     if (isStudentPart) {
-      obj.part_number = part ? String(part + 3) : '3';
+      obj.part_number ||= part ? String(part + 3) : '3';
 
       if (part) {
         const assistant = assignment.replace(
@@ -2133,15 +2140,16 @@ export const schedulesS89Data = (
         obj.assistant_name = getPersonName(getAssigned(assistant)?.value);
       }
     } else {
-      const details = schedulesS89AssignmentName(
-        assignment,
-        source,
-        dataView,
-        lang
-      );
+      const roleLabel = S89_ROLE_LABELS[assignment];
 
-      obj.assignment_name = details.name;
-      obj.part_number = details.partNumber;
+      if (roleLabel) {
+        obj.assignment_name = getTranslation({
+          key: roleLabel,
+          language: sourceLocale,
+        });
+      } else if (!number) {
+        obj.assignment_name = title;
+      }
     }
 
     result.push(obj);

@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
   fieldValueText: {
     paddingBottom: '1px',
     paddingLeft: '5px',
-    borderBottom: '1px dashed black',
+    borderBottom: '1px dashed #B5B5B5',
     fontSize: '11px',
   },
   toBeGiven: {
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     fontSize: '10px',
     fontWeight: 'normal',
   },
-  studentNote: {
+  note: {
     fontSize: '8.5px',
     marginTop: '16px',
     lineHeight: 1.1,

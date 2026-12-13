@@ -155,11 +155,13 @@ export type AssignmentHistoryType = {
 export type S89DataType = {
   id: string;
   weekOf: string;
+  is_student: boolean;
   student_name: string;
   assistant_name: string;
   assignment_name?: string;
   assignment_date: string;
   part_number: string;
+  part_title?: string;
   main_hall: boolean;
   aux_class_1: boolean;
   aux_class_2?: boolean;
