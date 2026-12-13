@@ -2103,9 +2103,7 @@ export const schedulesS89Data = (
 
     const assignedField = getLinkedAssignment(assignment) || assignment;
 
-    const name = isStudentPart
-      ? getPersonName(getAssigned(assignment)?.value)
-      : getParticipantName(assignedField);
+    const name = getParticipantName(assignedField);
 
     if (!name) continue;
 
@@ -2137,7 +2135,7 @@ export const schedulesS89Data = (
           'Assistant'
         ) as AssignmentFieldType;
 
-        obj.assistant_name = getPersonName(getAssigned(assistant)?.value);
+        obj.assistant_name = getParticipantName(assistant);
       }
     } else {
       const roleLabel = S89_ROLE_LABELS[assignment];

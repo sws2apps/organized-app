@@ -115,7 +115,7 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
 
       if (S89Template === 'S89_1x1') {
         const pdfBlobs: PDFBlobType[] = [];
-        const filenames = new Map<string, number>();
+        const filenames = new Set<string>();
 
         for await (const data of S89) {
           const blob = await pdf(
@@ -126,13 +126,17 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
           name += data.weekOf.replaceAll('/', '') + '_';
           name += data.student_name
             .replace(' ', '_')
-            .replaceAll(/[/\\:*?"<>|]/g, '-');
+            .replaceAll(/[/\\:*?"<>|]/g, '-')
+            .normalize('NFC');
 
-          // one person can have several assignments in the same week
-          const count = (filenames.get(name) ?? 0) + 1;
-          filenames.set(name, count);
+          let filename = `${name}.pdf`;
 
-          const filename = count > 1 ? `${name}_${count}.pdf` : `${name}.pdf`;
+          // unzipping on Windows and macOS overwrites names differing only in case
+          for (let i = 2; filenames.has(filename.toLowerCase()); i++) {
+            filename = `${name}_${i}.pdf`;
+          }
+
+          filenames.add(filename.toLowerCase());
 
           pdfBlobs.push({ pdfBlob: blob, filename });
         }
