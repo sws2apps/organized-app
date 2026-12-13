@@ -130,10 +130,12 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
             .normalize('NFC');
 
           let filename = `${name}.pdf`;
+          let copy = 2;
 
           // unzipping on Windows and macOS overwrites names differing only in case
-          for (let i = 2; filenames.has(filename.toLowerCase()); i++) {
-            filename = `${name}_${i}.pdf`;
+          while (filenames.has(filename.toLowerCase())) {
+            filename = `${name}_${copy}.pdf`;
+            copy += 1;
           }
 
           filenames.add(filename.toLowerCase());

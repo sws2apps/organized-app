@@ -14,8 +14,11 @@ const S89Slip = ({ data, lang }: S89SlipType) => {
   const rtlStyles = applyRTL(styles, lang);
 
   // some translations already end with a colon
-  const label = (key: string) =>
-    t(key, { lng: lang }).replace(/\s*[:：]\s*$/, '') + ':';
+  const label = (key: string) => {
+    const text = t(key, { lng: lang }).trim();
+
+    return /[:：]$/.test(text) ? `${text.slice(0, -1).trim()}:` : `${text}:`;
+  };
 
   const part = [data.part_number, data.part_title].filter(Boolean).join('. ');
 

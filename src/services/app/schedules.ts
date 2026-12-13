@@ -1872,60 +1872,109 @@ const S89_ROLE_LABELS: Partial<Record<AssignmentFieldType, string>> = {
   MM_ClosingPrayer: 'tr_closingPrayer',
 };
 
+// the printed title, and the workbook title the part number is taken from
+const schedulesS89PartTitles = (
+  assignment: AssignmentFieldType,
+  source: SourceWeekType,
+  dataView: string,
+  lang: string
+): (string | undefined)[] => {
+  const midweek = source.midweek_meeting;
+  const { partSource } = schedulesGetAYFPart(assignment, source);
+
+  if (partSource) return [partSource.title[lang], partSource.title[lang]];
+
+  switch (assignment) {
+    case 'MM_TGWTalk':
+      return [midweek.tgw_talk.src[lang], midweek.tgw_talk.src[lang]];
+
+    case 'MM_TGWGems':
+      return [midweek.tgw_gems.title[lang], midweek.tgw_gems.title[lang]];
+
+    case 'MM_TGWBibleReading_A':
+    case 'MM_TGWBibleReading_B': {
+      const title = midweek.tgw_bible_reading.title[lang];
+      return [title, title];
+    }
+
+    // a renamed part keeps its workbook number
+    case 'MM_LCPart1':
+    case 'MM_LCPart2': {
+      const lcPart =
+        midweek[assignment === 'MM_LCPart1' ? 'lc_part1' : 'lc_part2'];
+
+      return [
+        sourcesLCGetTitle(lcPart, dataView, lang),
+        lcPart.title.default[lang],
+      ];
+    }
+
+    case 'MM_LCPart3':
+      return [
+        midweek.lc_part3.title.find((record) => record.type === dataView)
+          ?.value,
+      ];
+
+    case 'MM_LCCBSConductor':
+    case 'MM_LCCBSReader':
+      return [
+        sourcesCBSGetTitle(midweek.lc_cbs, dataView, lang),
+        midweek.lc_cbs.title.default[lang],
+      ];
+
+    default:
+      return [];
+  }
+};
+
 const schedulesS89PartDetails = (
   assignment: AssignmentFieldType,
   source: SourceWeekType | undefined,
   dataView: string,
   lang: string
 ) => {
-  const midweek = source?.midweek_meeting;
-  const { part, partSource } = schedulesGetAYFPart(assignment, source);
-
-  let title: string | undefined = '';
-  let workbookTitle: string | undefined = '';
-
-  if (assignment === 'MM_TGWTalk') {
-    title = workbookTitle = midweek?.tgw_talk.src[lang];
-  }
-
-  if (assignment === 'MM_TGWGems') {
-    title = workbookTitle = midweek?.tgw_gems.title[lang];
-  }
-
-  if (assignment.startsWith('MM_TGWBibleReading')) {
-    title = workbookTitle = midweek?.tgw_bible_reading.title[lang];
-  }
-
-  if (part) {
-    title = workbookTitle = partSource?.title[lang];
-  }
-
-  if (assignment === 'MM_LCPart1' || assignment === 'MM_LCPart2') {
-    const lcPart =
-      midweek?.[assignment === 'MM_LCPart1' ? 'lc_part1' : 'lc_part2'];
-
-    if (lcPart) {
-      // a renamed part keeps its workbook number
-      title = sourcesLCGetTitle(lcPart, dataView, lang);
-      workbookTitle = lcPart.title.default[lang];
-    }
-  }
-
-  if (assignment === 'MM_LCPart3') {
-    title = midweek?.lc_part3.title.find(
-      (record) => record.type === dataView
-    )?.value;
-  }
-
-  if (assignment.startsWith('MM_LCCBS') && midweek) {
-    title = sourcesCBSGetTitle(midweek.lc_cbs, dataView, lang);
-    workbookTitle = midweek.lc_cbs.title.default[lang];
-  }
+  const [title = '', workbookTitle = ''] = source
+    ? schedulesS89PartTitles(assignment, source, dataView, lang)
+    : [];
 
   return {
-    title: (title ?? '').replace(S89_PART_NUMBER_REGEX, ''),
-    number: S89_PART_NUMBER_REGEX.exec(workbookTitle ?? '')?.[1] ?? '',
+    title: title.replace(S89_PART_NUMBER_REGEX, ''),
+    number: S89_PART_NUMBER_REGEX.exec(workbookTitle)?.[1] ?? '',
   };
+};
+
+const schedulesIsLCPartAssigned = (
+  assignment: AssignmentFieldType,
+  source: SourceWeekType,
+  dataView: string,
+  lang: string,
+  sourceLocale: string
+) => {
+  const midweek = source.midweek_meeting;
+
+  let title: string;
+  let desc: string;
+
+  if (assignment === 'MM_LCPart3') {
+    const findValue = (records: typeof midweek.lc_part3.title) =>
+      records.find((record) => record.type === dataView)?.value ?? '';
+
+    title = findValue(midweek.lc_part3.title);
+    desc = findValue(midweek.lc_part3.desc);
+  } else {
+    const part = assignment === 'MM_LCPart1' ? 1 : 2;
+
+    if (part > midweek.lc_count.default[lang]) return false;
+
+    const lcPart = sourcesLCGet(midweek[`lc_part${part}`], dataView, lang);
+
+    title = lcPart.src;
+    desc = lcPart.desc;
+  }
+
+  return (
+    title?.length > 0 && !sourcesCheckLCAssignments(title, desc, sourceLocale)
+  );
 };
 
 export const schedulesS89Data = (
@@ -1976,10 +2025,11 @@ export const schedulesS89Data = (
       assignment.startsWith('MM_TGWBibleReading') ||
       assignment.startsWith('MM_AYFPart')
     ) {
-      if (!MIDWEEK_WITH_STUDENTS.includes(weekType)) return false;
-      if (schedulesIsUnusedAuxClass(assignment, source, lang)) return false;
-
-      return !source || !schedulesIsAYFChairmanField(assignment, source, lang);
+      return (
+        MIDWEEK_WITH_STUDENTS.includes(weekType) &&
+        !schedulesIsUnusedAuxClass(assignment, source, lang) &&
+        !(source && schedulesIsAYFChairmanField(assignment, source, lang))
+      );
     }
 
     if (assignment.startsWith('MM_LCCBS')) {
@@ -1989,36 +2039,16 @@ export const schedulesS89Data = (
     }
 
     if (assignment.startsWith('MM_LCPart')) {
-      if (!source || !MIDWEEK_WITH_LIVING.includes(weekType)) return false;
-
-      let title: string;
-      let desc: string;
-
-      if (assignment === 'MM_LCPart3') {
-        const { lc_part3 } = source.midweek_meeting;
-        const findValue = (records: typeof lc_part3.title) =>
-          records.find((record) => record.type === dataView)?.value ?? '';
-
-        title = findValue(lc_part3.title);
-        desc = findValue(lc_part3.desc);
-      } else {
-        const part = assignment === 'MM_LCPart1' ? 1 : 2;
-
-        if (part > source.midweek_meeting.lc_count.default[lang]) return false;
-
-        const lcPart = sourcesLCGet(
-          source.midweek_meeting[`lc_part${part}`],
-          dataView,
-          lang
-        );
-
-        title = lcPart.src;
-        desc = lcPart.desc;
-      }
-
       return (
-        title?.length > 0 &&
-        !sourcesCheckLCAssignments(title, desc, sourceLocale)
+        !!source &&
+        MIDWEEK_WITH_LIVING.includes(weekType) &&
+        schedulesIsLCPartAssigned(
+          assignment,
+          source,
+          dataView,
+          lang,
+          sourceLocale
+        )
       );
     }
 
