@@ -17,7 +17,8 @@ const stylesCustom = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignContent: 'flex-start',
-    padding: `${MARGIN_Y}px ${MARGIN_X}px`,
+    paddingTop: MARGIN_Y,
+    paddingLeft: MARGIN_X,
   },
   slip: {
     width: S89_WIDTH,
