@@ -1,5 +1,5 @@
 {
-  "tr_APApps": "Αιτήσεις επικουρικών σκαπανέων",
+  "tr_APApps": "Αιτήσεις βοηθητικού σκαπανικού",
   "tr_searchByName": "Αναζήτηση με όνομα",
   "tr_applicationsAmount": "Αιτήσεις: {{ amount }}",
   "tr_newApplications": "Νέες αιτήσεις",
@@ -37,7 +37,7 @@
   "tr_assistantOnly": "Μόνο βοηθός",
   "tr_congregationBibleStudyConductor": "Εκκλησιαστική γραφική μελέτη – οδηγός",
   "tr_congregationBibleStudyReader": "Εκκλησιαστική γραφική μελέτη – αναγνώστης",
-  "tr_watchtowerStudyConductor": "Μελέτη Σκοπιάς – oδηγός",
+  "tr_watchtowerStudyConductor": "Μελέτη Σκοπιάς – οδηγός",
   "tr_watchtowerStudyReader": "Μελέτη Σκοπιάς – αναγνώστης",
   "tr_inBusinessTerritory": "Τομέας επαγγελματιών",
   "tr_duties": "Καθήκοντα",
