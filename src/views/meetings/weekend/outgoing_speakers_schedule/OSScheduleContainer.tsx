@@ -7,10 +7,9 @@ const OSScheduleContainer = ({ data }: OSScheduleContainerProps) => {
   return (
     <View
       style={{
-        borderRight: '1px',
-        borderBottom: '1px',
-        borderLeft: '1px',
-        borderColor: '#D7E3DA',
+        borderRight: '1px solid #D7E3DA',
+        borderBottom: '1px solid #D7E3DA',
+        borderLeft: '1px solid #D7E3DA',
         borderBottomLeftRadius: getCSSPropertyValue('--radius-m'),
         borderBottomRightRadius: getCSSPropertyValue('--radius-m'),
         display: 'flex',
