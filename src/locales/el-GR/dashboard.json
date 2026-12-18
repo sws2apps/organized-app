@@ -58,7 +58,7 @@
   "tr_installAppStepsChromiumDesktop": "Εγκατάστησε το Organized ως εφαρμογή:<br/><br/>1. Βρες το <strong>εικονίδιο εγκατάστασης</strong> στο τέλος της γραμμής διευθύνσεων<br/>2. Αν δεν υπάρχει, άνοιξε το μενού του περιηγητή και επίλεξε <strong>Εγκατάσταση</strong> ή <strong>Προσθήκη στις εφαρμογές σου</strong><br/><br/>Δεν βλέπεις τίποτα; Τότε η εφαρμογή είναι ήδη εγκατεστημένη σε αυτή τη συσκευή.",
   "tr_installAppStepsUnsupported": "Αυτός ο περιηγητής δεν μπορεί να εγκαταστήσει εφαρμογές ιστού.<br/><br/>Άνοιξε το Organized στο <strong>Chrome</strong>, στο <strong>Edge</strong> ή στο <strong>Safari</strong> για να το εγκαταστήσεις και, στο μεταξύ, συνέχισε να το χρησιμοποιείς εδώ.",
   "tr_reminders": "Υπενθυμίσεις",
-  "tr_reminderS1NotReady": "The Congregation Field Service and Meeting Attendance (S-1) report has not been submitted yet.",
+  "tr_reminderS1NotReady": "Η έκθεση υπηρεσίας αγρού της εκκλησίας και παρευρισκομένων στις συναθροίσεις (S-1) δεν έχει υποβληθεί ακόμη.",
   "tr_reminderS1NotReadyDesc": "Πρέπει να υποβληθεί στο γραφείο τμήματος το αργότερο έως την 20ή ημέρα του μήνα.",
   "tr_reminderS4NotReady": "Η μηνιαία αναφορά σου για την υπηρεσία αγρού δεν έχει υποβληθεί ακόμη.",
   "tr_reminderS4NotReadyDesc": "Πρέπει να υποβληθεί στον γραμματέα το αργότερο έως την 6η ημέρα του μήνα.",
