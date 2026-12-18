@@ -57,6 +57,7 @@ import {
   MidweekMeetingDataType,
   OutgoingSpeakersScheduleType,
   S89DataType,
+  S89ScopeType,
   SchedWeekType,
   WeekendMeetingDataType,
   WeekTypeCongregation,
@@ -70,6 +71,8 @@ import {
   MIDWEEK_WITH_STUDENTS,
   MIDWEEK_WITH_STUDENTS_LANGUAGE_GROUP,
   MIDWEEK_WITH_TREASURES_TALKS,
+  S89_ALL_ASSIGNMENTS,
+  S89_STUDENT_ASSIGNMENTS,
   WEEK_TYPE_LANGUAGE_GROUPS,
   WEEK_TYPE_NO_MEETING,
   WEEKEND_FULL,
@@ -88,6 +91,7 @@ import {
   formatDateShortMonthWithYear,
   generateDateFromTime,
   timeAddMinutes,
+  weekDateToNormalCase,
 } from '@utils/date';
 import { personsByViewState } from '@states/persons';
 import { personsStateFind } from '@services/states/persons';
@@ -1843,140 +1847,386 @@ export const schedulesWeekNoMeeting = (week: Week) => {
   );
 };
 
-export const schedulesS89Data = (schedule: SchedWeekType, dataView: string) => {
+const schedulesGetAYFPart = (
+  assignment: AssignmentFieldType,
+  source: SourceWeekType | undefined
+) => {
+  const part = /^MM_AYFPart(\d)/.exec(assignment)?.[1];
+
+  return {
+    part: part ? Number(part) : undefined,
+    partSource: source?.midweek_meeting[
+      `ayf_part${part}` as SourceAssignmentType
+    ] as ApplyMinistryType | undefined,
+  };
+};
+
+// a reimported workbook can have fewer parts than the week had before
+const schedulesIsAYFPartListed = (
+  assignment: AssignmentFieldType,
+  source: SourceWeekType | undefined,
+  lang: string
+) => {
+  const { part } = schedulesGetAYFPart(assignment, source);
+  const count = source?.midweek_meeting.ayf_count?.[lang];
+
+  return !part || count === undefined || part <= count;
+};
+
+const S89_PART_NUMBER_REGEX = /^(\d+)\s*[.．]\s*/;
+
+const S89_ROLE_LABELS: Partial<Record<AssignmentFieldType, string>> = {
+  MM_Chairman_A: 'tr_chairman',
+  MM_Chairman_B: 'tr_auxClassCounselor',
+  MM_OpeningPrayer: 'tr_openingPrayer',
+  MM_LCCBSConductor: 'tr_cbsConductor',
+  MM_LCCBSReader: 'tr_cbsReader',
+  MM_ClosingPrayer: 'tr_closingPrayer',
+};
+
+// the printed title, and the workbook title the part number is taken from
+const schedulesS89PartTitles = (
+  assignment: AssignmentFieldType,
+  source: SourceWeekType,
+  dataView: string,
+  lang: string
+): (string | undefined)[] => {
+  const midweek = source.midweek_meeting;
+  const { partSource } = schedulesGetAYFPart(assignment, source);
+
+  if (partSource) return [partSource.title[lang], partSource.title[lang]];
+
+  switch (assignment) {
+    case 'MM_TGWTalk':
+      return [midweek.tgw_talk.src[lang], midweek.tgw_talk.src[lang]];
+
+    case 'MM_TGWGems':
+      return [midweek.tgw_gems.title[lang], midweek.tgw_gems.title[lang]];
+
+    case 'MM_TGWBibleReading_A':
+    case 'MM_TGWBibleReading_B': {
+      const title = midweek.tgw_bible_reading.title[lang];
+      return [title, title];
+    }
+
+    // a renamed part keeps its workbook number
+    case 'MM_LCPart1':
+    case 'MM_LCPart2': {
+      const lcPart =
+        midweek[assignment === 'MM_LCPart1' ? 'lc_part1' : 'lc_part2'];
+
+      return [
+        sourcesLCGetTitle(lcPart, dataView, lang),
+        lcPart.title.default[lang],
+      ];
+    }
+
+    // not in the workbook, so a number can only come from the typed title
+    case 'MM_LCPart3': {
+      const title = midweek.lc_part3.title.find(
+        (record) => record.type === dataView
+      )?.value;
+      return [title, title];
+    }
+
+    case 'MM_LCCBSConductor':
+    case 'MM_LCCBSReader':
+      return [
+        sourcesCBSGetTitle(midweek.lc_cbs, dataView, lang),
+        midweek.lc_cbs.title.default[lang],
+      ];
+
+    default:
+      return [];
+  }
+};
+
+const schedulesS89PartDetails = (
+  assignment: AssignmentFieldType,
+  source: SourceWeekType | undefined,
+  dataView: string,
+  lang: string
+) => {
+  const [title = '', workbookTitle = ''] = source
+    ? schedulesS89PartTitles(assignment, source, dataView, lang)
+    : [];
+
+  const number = S89_PART_NUMBER_REGEX.exec(workbookTitle)?.[1] ?? '';
+
+  return {
+    title: number ? title.replace(S89_PART_NUMBER_REGEX, '') : title,
+    number,
+  };
+};
+
+const schedulesIsLCPartAssigned = (
+  assignment: AssignmentFieldType,
+  source: SourceWeekType,
+  dataView: string,
+  lang: string,
+  sourceLocale: string
+) => {
+  const midweek = source.midweek_meeting;
+
+  let title: string;
+  let desc: string;
+
+  if (assignment === 'MM_LCPart3') {
+    const findValue = (records: typeof midweek.lc_part3.title) =>
+      records.find((record) => record.type === dataView)?.value ?? '';
+
+    title = findValue(midweek.lc_part3.title);
+    desc = findValue(midweek.lc_part3.desc);
+  } else {
+    const part = assignment === 'MM_LCPart1' ? 1 : 2;
+
+    if (part > midweek.lc_count.default[lang]) return false;
+
+    const lcPart = sourcesLCGet(midweek[`lc_part${part}`], dataView, lang);
+
+    title = lcPart.src;
+    desc = lcPart.desc;
+  }
+
+  return (
+    title?.length > 0 && !sourcesCheckLCAssignments(title, desc, sourceLocale)
+  );
+};
+
+export const schedulesS89Data = (
+  schedule: SchedWeekType,
+  dataView: string,
+  scope: S89ScopeType = 'students'
+) => {
   const fullnameOption = store.get(fullnameOptionState);
   const lang = store.get(JWLangState);
+  const sourceLocale = store.get(JWLangLocaleState);
+  const classCount = store.get(midweekMeetingClassCountState);
+  const openingPrayerLinked = store.get(midweekMeetingOpeningPrayerLinkedState);
+  const closingPrayerLinked = store.get(midweekMeetingClosingPrayerLinkedState);
   const source = sourcesFind(schedule.weekOf);
 
   const result: S89DataType[] = [];
 
-  const assignments: AssignmentFieldType[] = [
-    'MM_TGWBibleReading_A',
-    'MM_TGWBibleReading_B',
-    'MM_AYFPart1_Student_A',
-    'MM_AYFPart1_Student_B',
-    'MM_AYFPart2_Student_A',
-    'MM_AYFPart2_Student_B',
-    'MM_AYFPart3_Student_A',
-    'MM_AYFPart3_Student_B',
-    'MM_AYFPart4_Student_A',
-    'MM_AYFPart4_Student_B',
-  ];
+  const weekTypes = schedule.midweek_meeting.week_type;
 
   const weekType =
-    schedule.midweek_meeting.week_type.find(
-      (record) => record.type === dataView
-    )?.value ?? Week.NORMAL;
+    weekTypes.find((record) => record.type === dataView)?.value ?? Week.NORMAL;
 
-  const hasNoMeeting = WEEK_TYPE_NO_MEETING.includes(weekType);
-
-  if (hasNoMeeting) return result;
+  const mainWeekType =
+    weekTypes.find((record) => record.type === 'main')?.value ?? Week.NORMAL;
 
   const languageWeekType =
-    schedule.midweek_meeting.week_type.find((record) => record.type !== 'main')
-      ?.value ?? Week.NORMAL;
+    weekTypes.find((record) => record.type !== 'main')?.value ?? Week.NORMAL;
+
+  if (WEEK_TYPE_NO_MEETING.includes(weekType)) return result;
+
+  const hasAuxClass =
+    dataView === 'main' &&
+    classCount > 1 &&
+    weekType !== Week.CO_VISIT &&
+    !MIDWEEK_WITH_STUDENTS_LANGUAGE_GROUP.includes(languageWeekType);
+
+  const isGroupInCOWeek = dataView !== 'main' && mainWeekType === Week.CO_VISIT;
+
+  // names can stay saved for parts that are no longer held that week
+  const isHeld = (assignment: AssignmentFieldType) => {
+    if (assignment.endsWith('_B') && !hasAuxClass) return false;
+
+    // a group joins the congregation for the end of the circuit overseer's meeting
+    if (assignment === 'MM_ClosingPrayer' && isGroupInCOWeek) return false;
+    if (assignment.endsWith('Prayer')) return MIDWEEK_FULL.includes(weekType);
+
+    if (assignment === 'MM_TGWTalk' || assignment === 'MM_TGWGems') {
+      return MIDWEEK_WITH_TREASURES_TALKS.includes(weekType);
+    }
+
+    if (
+      assignment.startsWith('MM_TGWBibleReading') ||
+      assignment.startsWith('MM_AYFPart')
+    ) {
+      return (
+        MIDWEEK_WITH_STUDENTS.includes(weekType) &&
+        schedulesIsAYFPartListed(assignment, source, lang) &&
+        !schedulesIsUnusedAuxClass(assignment, source, lang) &&
+        !(source && schedulesIsAYFChairmanField(assignment, source, lang))
+      );
+    }
+
+    if (assignment.startsWith('MM_LCCBS')) {
+      return (
+        MIDWEEK_WITH_CBS.includes(weekType) && mainWeekType !== Week.CO_VISIT
+      );
+    }
+
+    if (assignment.startsWith('MM_LCPart')) {
+      return (
+        !!source &&
+        MIDWEEK_WITH_LIVING.includes(weekType) &&
+        schedulesIsLCPartAssigned(
+          assignment,
+          source,
+          dataView,
+          lang,
+          sourceLocale
+        )
+      );
+    }
+
+    return true;
+  };
+
+  const getAssigned = (assignment: AssignmentFieldType) =>
+    schedulesGetData(schedule, ASSIGNMENT_PATH[assignment], dataView) as
+      AssignmentCongregation | undefined;
+
+  const getPersonName = (person_uid: string | undefined) => {
+    const person = person_uid ? personsStateFind(person_uid) : undefined;
+
+    if (!person) return '';
+
+    return buildPersonFullname(
+      person.person_data.person_lastname.value,
+      person.person_data.person_firstname.value,
+      fullnameOption
+    );
+  };
+
+  const isAuxClassUsed = () =>
+    S89_STUDENT_ASSIGNMENTS.some(
+      (assignment) =>
+        assignment.endsWith('_B') &&
+        isHeld(assignment) &&
+        getAssigned(assignment)?.value
+    );
+
+  const getParticipantName = (assignment: AssignmentFieldType) => {
+    const assigned = getAssigned(assignment);
+
+    if (assigned?.value) {
+      return (
+        getPersonName(assigned.value) ||
+        (assigned.solo ? assigned.value : assigned.name) ||
+        ''
+      );
+    }
+
+    if (
+      assignment === 'MM_Chairman_B' &&
+      store.get(midweekMeetingAuxCounselorDefaultEnabledState) &&
+      isAuxClassUsed()
+    ) {
+      return getPersonName(store.get(midweekMeetingAuxCounselorDefaultState));
+    }
+
+    return '';
+  };
+
+  const isDiscussion = (assignment: AssignmentFieldType) =>
+    schedulesGetAYFPart(assignment, source).partSource?.type[lang] ===
+    AssignmentCode.MM_Discussion;
+
+  // the chairman gets no extra slip for a discussion he leads himself
+  const isChairmanDiscussion = (assignment: AssignmentFieldType) => {
+    if (!isDiscussion(assignment)) return false;
+
+    const assigned = getAssigned(assignment);
+    const chairman = getAssigned('MM_Chairman_A');
+
+    if (!assigned?.value || !chairman?.value) return false;
+    if (assigned.value === chairman.value) return true;
+
+    // a typed name has no person to compare
+    return (
+      !!(assigned.solo || chairman.solo) &&
+      getParticipantName(assignment).trim() ===
+        getParticipantName('MM_Chairman_A').trim()
+    );
+  };
+
+  const getLinkedAssignment = (assignment: AssignmentFieldType) => {
+    if (assignment === 'MM_OpeningPrayer') return openingPrayerLinked;
+    if (assignment === 'MM_ClosingPrayer') return closingPrayerLinked;
+
+    return '';
+  };
+
+  const getAssistantName = (assignment: AssignmentFieldType) => {
+    if (!assignment.startsWith('MM_AYFPart')) return undefined;
+
+    return getParticipantName(
+      assignment.replace('Student', 'Assistant') as AssignmentFieldType
+    );
+  };
+
+  const getRoleName = (assignment: AssignmentFieldType) => {
+    const key = S89_ROLE_LABELS[assignment];
+
+    return key && getTranslation({ key, language: sourceLocale });
+  };
+
+  const meetingDate = schedulesGetMeetingDate({
+    week: schedule.weekOf,
+    meeting: 'midweek',
+    forPrint: true,
+    key: 'tr_longDateWithYearLocale',
+    dataView,
+  });
+
+  const printLocale =
+    LANGUAGE_LIST.find((record) => record.threeLettersCode === sourceLocale)
+      ?.locale ?? 'en';
+
+  const assignmentDate = weekDateToNormalCase(
+    meetingDate.locale,
+    generateMonthNames(sourceLocale),
+    printLocale
+  );
+
+  const assignments =
+    scope === 'all' ? S89_ALL_ASSIGNMENTS : S89_STUDENT_ASSIGNMENTS;
 
   for (const assignment of assignments) {
-    // skip aux class assignments for language group
-    if (dataView !== 'main' && assignment.endsWith('_B')) {
-      continue;
+    if (!isHeld(assignment) || isChairmanDiscussion(assignment)) continue;
+
+    const { part } = schedulesGetAYFPart(assignment, source);
+
+    const isStudentPart =
+      S89_STUDENT_ASSIGNMENTS.includes(assignment) && !isDiscussion(assignment);
+
+    const assignedField = getLinkedAssignment(assignment) || assignment;
+
+    const name = getParticipantName(assignedField);
+
+    if (!name) continue;
+
+    const { title, number } = schedulesS89PartDetails(
+      assignment,
+      source,
+      dataView,
+      lang
+    );
+
+    const obj = {
+      id: crypto.randomUUID(),
+      weekOf: schedule.weekOf,
+      is_student: isStudentPart,
+      student_name: name,
+      assignment_date: assignmentDate,
+      part_number: number || (part ? String(part + 3) : ''),
+      part_title: title,
+      main_hall: !assignment.endsWith('_B'),
+      aux_class_1: assignment.endsWith('_B'),
+    } as S89DataType;
+
+    if (isStudentPart) {
+      obj.part_number ||= '3';
+      obj.assistant_name = getAssistantName(assignment);
+    } else {
+      obj.assignment_name = getRoleName(assignment);
     }
 
-    // skip aux class assignments for congregation when group use the hall
-    if (
-      dataView === 'main' &&
-      MIDWEEK_WITH_STUDENTS_LANGUAGE_GROUP.includes(languageWeekType) &&
-      assignment.endsWith('_B')
-    ) {
-      continue;
-    }
-
-    if (schedulesIsUnusedAuxClass(assignment, source, lang)) continue;
-    if (source && schedulesIsAYFChairmanField(assignment, source, lang)) {
-      continue;
-    }
-
-    const path = ASSIGNMENT_PATH[assignment];
-    const assigned = schedulesGetData(
-      schedule,
-      path,
-      dataView
-    ) as AssignmentCongregation;
-
-    if (assigned.value?.length > 0) {
-      const person = personsStateFind(assigned.value);
-
-      if (!person) continue;
-
-      const obj = {} as S89DataType;
-
-      obj.id = crypto.randomUUID();
-      obj.weekOf = schedule.weekOf;
-      obj.student_name = buildPersonFullname(
-        person.person_data.person_lastname.value,
-        person.person_data.person_firstname.value,
-        fullnameOption
-      );
-
-      if (assignment.includes('AYFPart')) {
-        const assistant = assignment.replace('Student', 'Assistant');
-        const path = ASSIGNMENT_PATH[assistant];
-        const assistantAssigned = schedulesGetData(
-          schedule,
-          path,
-          dataView
-        ) as AssignmentCongregation;
-
-        if (assistantAssigned?.value.length > 0) {
-          const assistantPerson = personsStateFind(assistantAssigned.value)!;
-
-          obj.assistant_name = buildPersonFullname(
-            assistantPerson.person_data.person_lastname.value,
-            assistantPerson.person_data.person_firstname.value,
-            fullnameOption
-          );
-        }
-      }
-
-      const meetingDate = schedulesGetMeetingDate({
-        week: schedule.weekOf,
-        meeting: 'midweek',
-        forPrint: true,
-        key: 'tr_longDateWithYearLocale',
-      });
-
-      obj.assignment_date = meetingDate.locale;
-
-      if (assignment.includes('TGWBibleReading')) {
-        obj.part_number = '3';
-      }
-
-      if (assignment.includes('Part1')) {
-        obj.part_number = '4';
-      }
-
-      if (assignment.includes('Part2')) {
-        obj.part_number = '5';
-      }
-
-      if (assignment.includes('Part3')) {
-        obj.part_number = '6';
-      }
-
-      if (assignment.includes('Part4')) {
-        obj.part_number = '7';
-      }
-
-      if (assignment.endsWith('_A')) {
-        obj.main_hall = true;
-      }
-
-      if (assignment.endsWith('_B')) {
-        obj.aux_class_1 = true;
-      }
-
-      result.push(obj);
-    }
+    result.push(obj);
   }
 
   return result;

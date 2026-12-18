@@ -36,6 +36,7 @@
   "tr_endMonth": "End month",
   "tr_MMScheduleS140": "Midweek meeting schedule (S-140)",
   "tr_assignmentFormS89": "Assignment form (S-89)",
+  "tr_allAssignments": "All assignments",
   "tr_clearMultipleDesc": "Choose the schedules you want to clear. Assignments within the selected date range will be removed, but the weeks themselves will remain.",
   "tr_clearSelectedWeeks": "Clear selected weeks",
   "tr_unsavedChanges": "You have unsaved changes",

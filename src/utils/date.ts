@@ -548,3 +548,41 @@ export const unshiftWeekday = (
   const shift = (firstDayWeek + 6) % 7;
   return (day + shift) % 7;
 };
+
+/**
+ * Workbooks print the week in capitals ("DECEMBER 14-20"). The month is matched
+ * loosely since many languages inflect it, e.g. "ЛИСТОПАДА" for "Листопад".
+ */
+export const weekDateToNormalCase = (
+  value: string,
+  monthNames: string[],
+  locale: string
+) => {
+  // some app locales, e.g. "mg-TND", are not valid language tags
+  const language = locale.split('-')[0];
+
+  const isAllCaps =
+    value === value.toLocaleUpperCase(language) &&
+    value !== value.toLocaleLowerCase(language);
+
+  if (!isAllCaps) return value;
+
+  const capitalize = (word: string) =>
+    word.charAt(0).toLocaleUpperCase(language) + word.slice(1);
+
+  const isMonth = (word: string) =>
+    monthNames.some((month) => {
+      const name = month.toLocaleLowerCase(language);
+      const stem = name.slice(0, Math.min(3, name.length - 1));
+
+      return word === name || (stem.length > 1 && word.startsWith(stem));
+    });
+
+  const result = value
+    .toLocaleLowerCase(language)
+    .replaceAll(/[\p{L}\p{M}]+/gu, (word) =>
+      isMonth(word) ? capitalize(word) : word
+    );
+
+  return capitalize(result);
+};

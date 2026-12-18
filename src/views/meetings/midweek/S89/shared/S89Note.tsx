@@ -1,20 +1,24 @@
 import { Text as PdfText, View } from '@react-pdf/renderer';
-import { useAppTranslation } from '@hooks/index';
-import { S89StudentNoteProps } from './index.types';
+import { S89NoteProps } from './index.types';
 import styles from './index.styles';
 import { applyRTL, isRTL } from '@views/utils/pdf_utils';
 
 const RICH_TEXT_REGEX = /((?:<b>.*?<\/b>)|(?:<i>.*?<\/i>))/g;
 
-const S89StudentNote = ({ lang }: S89StudentNoteProps) => {
-  const { t } = useAppTranslation();
-  const text = `${isRTL(lang) ? '\u200f' : ''}${t('tr_s89DescFooter', { lng: lang })}`;
+const RTL_TEXT_REGEX = /[\u0590-\u08ff]/;
+
+const S89Note = ({ text: note, lang }: S89NoteProps) => {
+  // not yet translated notes are still English
+  const rtl = isRTL(lang) && RTL_TEXT_REGEX.test(note);
+
+  // the Hebrew font has no italics, and splitting there breaks the lines wrongly
+  const text = rtl ? note.replaceAll(/<\/?i>/g, '') : note;
 
   const parts = text.split(RICH_TEXT_REGEX).filter(Boolean);
   const rtlStyles = applyRTL(styles, lang);
 
   return (
-    <View style={rtlStyles.studentNote}>
+    <View style={rtlStyles.note}>
       <PdfText>
         {parts.map((part, index) => {
           let content = part;
@@ -29,7 +33,10 @@ const S89StudentNote = ({ lang }: S89StudentNoteProps) => {
           }
 
           return (
-            <PdfText key={`${index}-${part}`} style={style}>
+            <PdfText
+              key={`${index}-${part}`}
+              style={rtl ? { ...style, direction: 'rtl' } : style}
+            >
               {content}
             </PdfText>
           );
@@ -39,4 +46,4 @@ const S89StudentNote = ({ lang }: S89StudentNoteProps) => {
   );
 };
 
-export default S89StudentNote;
+export default S89Note;

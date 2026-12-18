@@ -1,8 +1,21 @@
 import { StyleSheet } from '@react-pdf/renderer';
 
+// the printed S-89 form, in points (85 x 113 mm)
+export const S89_WIDTH = 241.2;
+export const S89_HEIGHT = 319.68;
+
+const PADDING_X = 12;
+
+export const ROW_WIDTH = S89_WIDTH - PADDING_X * 2;
+export const FIELD_SIZE = 10;
+export const FIELD_GAP = 8;
+const ROW_GAP = 5;
+const FIELD_LINE_HEIGHT = 1.3;
+
+// sizes stay above the DIN 1450 legibility minimum for a 40 cm reading distance
 const styles = StyleSheet.create({
   body: {
-    padding: '10px 12px',
+    padding: `10px ${PADDING_X}px`,
     fontSize: '10px',
     color: 'black',
   },
@@ -14,7 +27,7 @@ const styles = StyleSheet.create({
   },
   header: {
     fontWeight: 800,
-    marginBottom: '8px',
+    marginBottom: '6px',
     lineHeight: 1.1,
     textAlign: 'center',
     fontSize: '11.5px',
@@ -23,31 +36,42 @@ const styles = StyleSheet.create({
   details: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px',
+    flexShrink: 0,
+    gap: ROW_GAP,
   },
   detailsRow: {
     display: 'flex',
     flexDirection: 'row',
-    gap: '4px',
-    alignItems: 'flex-end',
+    gap: FIELD_GAP / 2,
   },
   field: {
+    fontSize: FIELD_SIZE,
     fontWeight: 800,
-    fontSize: '11px',
-    paddingBottom: '2px',
+    lineHeight: FIELD_LINE_HEIGHT,
+    flexShrink: 0,
   },
   fieldValue: {
-    flex: '1 0 0',
-  },
-  fieldValueText: {
-    paddingBottom: '1px',
-    paddingLeft: '5px',
+    flex: '1 1 0',
+    // one line plus its padding and border, so empty rows are as tall as filled ones
+    minHeight: FIELD_SIZE * FIELD_LINE_HEIGHT + 2,
+    paddingBottom: 1,
+    fontSize: FIELD_SIZE,
+    lineHeight: FIELD_LINE_HEIGHT,
+    textAlign: 'left',
     borderBottom: '1px dashed black',
-    fontSize: '11px',
+  },
+  row: {
+    flexShrink: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: ROW_GAP,
+  },
+  firstLine: {
+    paddingLeft: FIELD_GAP / 2,
   },
   toBeGiven: {
-    marginTop: '16px',
-    fontSize: '12px',
+    marginTop: '11px',
+    fontSize: FIELD_SIZE,
     fontWeight: 800,
     textAlign: 'left',
   },
@@ -68,17 +92,16 @@ const styles = StyleSheet.create({
     fontSize: '10px',
     fontWeight: 'normal',
   },
-  studentNote: {
-    fontSize: '8.5px',
-    marginTop: '16px',
-    lineHeight: 1.1,
-    letterSpacing: -0.4,
-    textAlign: 'justify',
+  note: {
+    fontSize: '8px',
+    marginTop: '2px',
+    lineHeight: 1.2,
+    textAlign: 'left',
   },
   bottomSection: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '10px',
+    gap: '4px',
     marginTop: 'auto',
   },
   footer: {
@@ -86,7 +109,7 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     gap: '10px',
-    fontWeight: 300,
+    fontWeight: 400,
   },
 });
 

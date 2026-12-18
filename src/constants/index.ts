@@ -27,7 +27,7 @@ import {
   he,
 } from 'date-fns/locale';
 import { AppRoleType, LanguageItem } from '@definition/app';
-import { AssignmentCode } from '@definition/assignment';
+import { AssignmentCode, AssignmentFieldType } from '@definition/assignment';
 import { FullnameOption } from '@definition/settings';
 import { Week } from '@definition/week_type';
 
@@ -959,6 +959,34 @@ export const MIDWEEK_WITH_CBS = [
   Week.NORMAL,
   Week.STUDENTS_LIVING,
   Week.LIVING_PART,
+];
+
+export const S89_STUDENT_ASSIGNMENTS: AssignmentFieldType[] = [
+  'MM_TGWBibleReading_A',
+  'MM_TGWBibleReading_B',
+  'MM_AYFPart1_Student_A',
+  'MM_AYFPart1_Student_B',
+  'MM_AYFPart2_Student_A',
+  'MM_AYFPart2_Student_B',
+  'MM_AYFPart3_Student_A',
+  'MM_AYFPart3_Student_B',
+  'MM_AYFPart4_Student_A',
+  'MM_AYFPart4_Student_B',
+];
+
+export const S89_ALL_ASSIGNMENTS: AssignmentFieldType[] = [
+  'MM_Chairman_A',
+  'MM_Chairman_B',
+  'MM_OpeningPrayer',
+  'MM_TGWTalk',
+  'MM_TGWGems',
+  ...S89_STUDENT_ASSIGNMENTS,
+  'MM_LCPart1',
+  'MM_LCPart2',
+  'MM_LCPart3',
+  'MM_LCCBSConductor',
+  'MM_LCCBSReader',
+  'MM_ClosingPrayer',
 ];
 
 export const WEEKEND_FULL = [Week.NORMAL, Week.CO_VISIT, Week.SPECIAL_TALK];

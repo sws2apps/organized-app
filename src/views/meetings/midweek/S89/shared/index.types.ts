@@ -1,3 +1,10 @@
+import { S89DataType } from '@definition/schedules';
+
+export type S89SlipType = {
+  data: S89DataType;
+  lang: string;
+};
+
 export type S89ClassType = {
   name: string;
   checked?: boolean;
@@ -6,8 +13,8 @@ export type S89ClassType = {
 
 export type S89DetailsRowType = {
   field: string;
-  value: string;
-  align?: 'left' | 'center' | 'right' | 'justify';
+  value?: string;
+  suffix?: string;
   lang: string;
 };
 
@@ -26,6 +33,7 @@ export type S89HeaderType = {
   lang: string;
 };
 
-export type S89StudentNoteProps = {
+export type S89NoteProps = {
+  text: string;
   lang: string;
 };
