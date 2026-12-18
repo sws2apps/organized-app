@@ -4,6 +4,7 @@ import { personsUpdateAssignments } from '@services/app/persons';
 import { getTranslation } from '@services/i18n/translation';
 import { getRandomArrayItem, getRandomNumber } from '@utils/common';
 import { computeYearsDiff } from '@utils/date';
+import { personRemoveBrotherAssignments } from '@utils/person';
 
 const dbUpdatePersonMetadata = async () => {
   const metadata = await appDb.metadata.get(1);
@@ -103,7 +104,9 @@ export const dbPersonsSave = async (person: PersonType, isNew?: boolean) => {
     }
   }
 
-  await appDb.persons.put(person);
+  await appDb.persons.put(
+    personRemoveBrotherAssignments(person, new Date().toISOString())
+  );
   await dbUpdatePersonMetadata();
 };
 
