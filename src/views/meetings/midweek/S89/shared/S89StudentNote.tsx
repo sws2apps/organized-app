@@ -6,9 +6,17 @@ import { applyRTL, isRTL } from '@views/utils/pdf_utils';
 
 const RICH_TEXT_REGEX = /((?:<b>.*?<\/b>)|(?:<i>.*?<\/i>))/g;
 
+const RTL_TEXT_REGEX = /[\u0590-\u08ff]/;
+
 const S89StudentNote = ({ lang }: S89StudentNoteProps) => {
   const { t } = useAppTranslation();
-  const text = `${isRTL(lang) ? '\u200f' : ''}${t('tr_s89DescFooter', { lng: lang })}`;
+  const note = t('tr_s89DescFooter', { lng: lang });
+
+  // not yet translated notes are still English
+  const rtl = isRTL(lang) && RTL_TEXT_REGEX.test(note);
+
+  // the Hebrew font has no italics, and splitting there breaks the lines wrongly
+  const text = rtl ? note.replaceAll(/<\/?i>/g, '') : note;
 
   const parts = text.split(RICH_TEXT_REGEX).filter(Boolean);
   const rtlStyles = applyRTL(styles, lang);
@@ -29,7 +37,10 @@ const S89StudentNote = ({ lang }: S89StudentNoteProps) => {
           }
 
           return (
-            <PdfText key={`${index}-${part}`} style={style}>
+            <PdfText
+              key={`${index}-${part}`}
+              style={rtl ? { ...style, direction: 'rtl' } : style}
+            >
               {content}
             </PdfText>
           );
