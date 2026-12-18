@@ -572,11 +572,10 @@ export const weekDateToNormalCase = (
 
   const isMonth = (word: string) =>
     monthNames.some((month) => {
-      const stem = month
-        .toLocaleLowerCase(language)
-        .slice(0, Math.min(3, month.length - 1));
+      const name = month.toLocaleLowerCase(language);
+      const stem = name.slice(0, Math.min(3, name.length - 1));
 
-      return stem.length > 1 && word.startsWith(stem);
+      return word === name || (stem.length > 1 && word.startsWith(stem));
     });
 
   const result = value

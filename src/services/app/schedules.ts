@@ -2027,10 +2027,14 @@ export const schedulesS89Data = (
     weekType !== Week.CO_VISIT &&
     !MIDWEEK_WITH_STUDENTS_LANGUAGE_GROUP.includes(languageWeekType);
 
+  const isGroupInCOWeek = dataView !== 'main' && mainWeekType === Week.CO_VISIT;
+
   // names can stay saved for parts that are no longer held that week
   const isHeld = (assignment: AssignmentFieldType) => {
     if (assignment.endsWith('_B') && !hasAuxClass) return false;
 
+    // a group joins the congregation for the end of the circuit overseer's meeting
+    if (assignment === 'MM_ClosingPrayer' && isGroupInCOWeek) return false;
     if (assignment.endsWith('Prayer')) return MIDWEEK_FULL.includes(weekType);
 
     if (assignment === 'MM_TGWTalk' || assignment === 'MM_TGWGems') {

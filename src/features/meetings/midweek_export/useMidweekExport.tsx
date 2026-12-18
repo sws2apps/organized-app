@@ -37,6 +37,7 @@ import {
   TemplateS89,
   TemplateS89Doc4in1,
 } from '@views/index';
+import { loadFitFonts } from '@views/meetings/midweek/S89/shared/fitTwoLines';
 import { cookiesConsentState } from '@states/app';
 import { addDays } from '@utils/date';
 import { headerForScheduleState } from '@states/field_service_groups';
@@ -100,6 +101,8 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
     }
 
     if (S89.length > 0) {
+      await loadFitFonts(sourceLocale);
+
       const firstWeek = S89.at(0).weekOf.replaceAll('/', '');
       const lastWeek = S89.at(-1).weekOf.replaceAll('/', '');
 

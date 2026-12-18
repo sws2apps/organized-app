@@ -20,13 +20,26 @@ const measure = (text: string, weight: number, font: string) => {
   return context.measureText(text).width;
 };
 
+const getFont = (lang: string) =>
+  LANGUAGE_LIST.find((record) => record.threeLettersCode === lang)?.font ??
+  'Inter';
+
+// measuring before the fonts are loaded would use another font's widths
+export const loadFitFonts = async (lang: string) => {
+  const font = getFont(lang);
+
+  await Promise.allSettled(
+    [400, 800].map((weight) =>
+      document.fonts.load(`${weight} ${FIELD_SIZE}px ${font}`)
+    )
+  );
+};
+
 type FitOptions = { field: string; text: string; suffix: string; lang: string };
 
 // react-pdf hyphenates words and adds a hyphen before its ellipsis, so the text is split here
 const fitTwoLines = ({ field, text, suffix, lang }: FitOptions) => {
-  const font =
-    LANGUAGE_LIST.find((record) => record.threeLettersCode === lang)?.font ??
-    'Inter';
+  const font = getFont(lang);
 
   const width = (value: string) => measure(value, 400, font);
   const secondWidth = ROW_WIDTH * SAFETY;
