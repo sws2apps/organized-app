@@ -14,7 +14,6 @@ import { languageGroupsState } from '@states/field_service_groups';
 import { CLASSROOM_QUALIFICATIONS_ASSIGNMENT } from '@constants/index';
 import { clearClassroomQualification } from '@utils/assignments';
 import { primaryTranslation } from '@utils/i18n';
-import { personRemoveBrotherAssignments } from '@utils/person';
 
 const useAssignments = () => {
   const { t } = useAppTranslation();
@@ -328,11 +327,7 @@ const useAssignments = () => {
     checked: boolean,
     code: AssignmentCode
   ) => {
-    // editing a sister's assignments confirms the gender change, so the hidden
-    // brothers' assignments must not come back and conflict with the new ones
-    const newPerson = structuredClone(
-      personRemoveBrotherAssignments(person, new Date().toISOString())
-    );
+    const newPerson = structuredClone(person);
 
     if (checked) {
       const views: string[] = [];
@@ -387,6 +382,22 @@ const useAssignments = () => {
             personAssignments.values = personAssignments.values.filter(
               (c) => c !== AssignmentCode.WM_Speaker
             );
+          }
+        }
+
+        // hidden for sisters, but would return if the gender is switched back
+        if (code === AssignmentCode.MM_AssistantOnly && personAssignments) {
+          const conflicts = [
+            AssignmentCode.MM_Discussion,
+            AssignmentCode.MM_Talk,
+          ];
+
+          personAssignments.values = personAssignments.values.filter(
+            (c) => !conflicts.includes(c)
+          );
+
+          for (const conflict of conflicts) {
+            clearClassroomQualification(personAssignments, conflict);
           }
         }
       }
