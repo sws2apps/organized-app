@@ -14,6 +14,7 @@ import { languageGroupsState } from '@states/field_service_groups';
 import { CLASSROOM_QUALIFICATIONS_ASSIGNMENT } from '@constants/index';
 import { clearClassroomQualification } from '@utils/assignments';
 import { primaryTranslation } from '@utils/i18n';
+import { personRemoveBrotherAssignments } from '@utils/person';
 
 const useAssignments = () => {
   const { t } = useAppTranslation();
@@ -327,7 +328,11 @@ const useAssignments = () => {
     checked: boolean,
     code: AssignmentCode
   ) => {
-    const newPerson = structuredClone(person);
+    // editing a sister's assignments confirms the gender change, so the hidden
+    // brothers' assignments must not come back and conflict with the new ones
+    const newPerson = structuredClone(
+      personRemoveBrotherAssignments(person, new Date().toISOString())
+    );
 
     if (checked) {
       const views: string[] = [];

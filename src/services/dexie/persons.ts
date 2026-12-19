@@ -104,9 +104,29 @@ export const dbPersonsSave = async (person: PersonType, isNew?: boolean) => {
     }
   }
 
-  await appDb.persons.put(
-    personRemoveBrotherAssignments(person, new Date().toISOString())
+  const updatedAt = new Date().toISOString();
+  const newPerson = structuredClone(
+    personRemoveBrotherAssignments(person, updatedAt)
   );
+
+  // loading already removed brothers' assignments from sisters without a new
+  // timestamp, so set it here or the correction never reaches other devices
+  const stored = await appDb.persons.get(person.person_uid);
+
+  for (const record of newPerson.person_data.assignments ?? []) {
+    const storedRecord = stored?.person_data.assignments?.find(
+      (a) => a.type === record.type
+    );
+
+    if (
+      storedRecord?.updatedAt === record.updatedAt &&
+      storedRecord.values?.length !== record.values?.length
+    ) {
+      record.updatedAt = updatedAt;
+    }
+  }
+
+  await appDb.persons.put(newPerson);
   await dbUpdatePersonMetadata();
 };
 
