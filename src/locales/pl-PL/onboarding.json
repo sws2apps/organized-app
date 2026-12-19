@@ -1,7 +1,7 @@
 {
   "tr_login": "Zaloguj się",
   "tr_welcomeApp": "Witaj w Organized!",
-  "tr_whatIsApp": "Czy Organized jest oficjalną aplikacją organizacji Świadków Jehowy?",
+  "tr_whatIsApp": "Czy Organized jest oficjalną aplikacją Świadków Jehowy?",
   "tr_descApp": "<p>Nie, nie jest to oficjalna aplikacja. Możesz swobodnie zdecydować, czy jest ona odpowiednia dla Ciebie. Jeśli chciałbyś, aby korzystał z niej cały zbór, sugerujemy uzyskanie zgody grona starszych. Wiemy, że istnieją inne aplikacje zaprojektowane do pomagania w podobnych zadaniach i wierzymy, że każda ma swoje mocne strony i metody, ale wszystkie przyświeca ten sam cel.</p>",
   "tr_appPWA": "Organized to aplikacja PWA. Co to oznacza?",
   "tr_appPWADesc": "<p>Jako Progressive Web Application (PWA), Organized działa bezpośrednio w przeglądarce internetowej. Została zaprojektowana do działania na różnych systemach operacyjnych, obsługuje więc zarówno komputery stacjonarne, jak i urządzenia mobilne.</p><p>Po zainstalowaniu na urządzeniu i ukończeniu początkowej konfiguracji, Organized pozostaje dostępne offline, zapewniając korzystanie z głównych funkcji bez dostępu do Internetu.</p>",
