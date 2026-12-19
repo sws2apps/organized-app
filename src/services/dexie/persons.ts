@@ -4,6 +4,7 @@ import { personsUpdateAssignments } from '@services/app/persons';
 import { getTranslation } from '@services/i18n/translation';
 import { getRandomArrayItem, getRandomNumber } from '@utils/common';
 import { computeYearsDiff } from '@utils/date';
+import { personRemoveBrotherAssignments } from '@utils/person';
 
 const dbUpdatePersonMetadata = async () => {
   const metadata = await appDb.metadata.get(1);
@@ -103,7 +104,29 @@ export const dbPersonsSave = async (person: PersonType, isNew?: boolean) => {
     }
   }
 
-  await appDb.persons.put(person);
+  const updatedAt = new Date().toISOString();
+  const newPerson = structuredClone(
+    personRemoveBrotherAssignments(person, updatedAt)
+  );
+
+  // loading already removed brothers' assignments from sisters without a new
+  // timestamp, so set it here or the correction never reaches other devices
+  const stored = await appDb.persons.get(person.person_uid);
+
+  for (const record of newPerson.person_data.assignments ?? []) {
+    const storedRecord = stored?.person_data.assignments?.find(
+      (a) => a.type === record.type
+    );
+
+    if (
+      storedRecord?.updatedAt === record.updatedAt &&
+      storedRecord.values?.length !== record.values?.length
+    ) {
+      record.updatedAt = updatedAt;
+    }
+  }
+
+  await appDb.persons.put(newPerson);
   await dbUpdatePersonMetadata();
 };
 
