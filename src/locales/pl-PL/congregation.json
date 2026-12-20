@@ -1,7 +1,7 @@
 {
   "tr_APApps": "Wnioski do pomocniczej służby pionierskiej",
   "tr_searchByName": "Wyszukaj według nazw",
-  "tr_applicationsAmount": "Wnioski: {{ amount }}",
+  "tr_applicationsAmount": "Zgłoszenia: {{ amount }}",
   "tr_newApplications": "Nowe wnioski",
   "tr_approved": "Zatwierdzone",
   "tr_submittedOnDate": "Złożone {{ date }}",
