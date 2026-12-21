@@ -1,18 +1,32 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { weekTypeLocaleState } from '@states/weekType';
+import { appLangState } from '@states/app';
 import { schedulesState } from '@states/schedules';
 import { Week } from '@definition/week_type';
-import { userDataViewState } from '@states/settings';
+import { hour24FormatState, userDataViewState } from '@states/settings';
 import { dbSchedUpdate } from '@services/dexie/schedules';
 import { WeekTypeSelectorType } from './index.types';
 import { SchedWeekType, WeekTypeCongregation } from '@definition/schedules';
 import { UpdateSpec } from 'dexie';
+import { schedulesGetDayTimeOverride } from '@services/app/schedules';
+import {
+  generateDayShortNames,
+  generateWeekday,
+} from '@services/i18n/translation';
+import { useBreakpoints } from '@hooks/index';
+import { formatDate, generateDateFromTime } from '@utils/date';
 
 const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
   const weekTypeOptions = useAtomValue(weekTypeLocaleState);
   const schedules = useAtomValue(schedulesState);
   const userDataView = useAtomValue(userDataViewState);
+  const hour24 = useAtomValue(hour24FormatState);
+  const appLang = useAtomValue(appLangState);
+
+  const { desktopUp } = useBreakpoints();
+
+  const [dayTimeOpen, setDayTimeOpen] = useState(false);
 
   const schedule = useMemo(() => {
     return schedules.find((record) => record.weekOf === week);
@@ -62,6 +76,35 @@ const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
   }, [meeting, schedule, userDataView, week]);
 
   const [weekType, setWeekType] = useState(weekTypeInitial);
+
+  const dayTimeLabel = useMemo(() => {
+    if (!schedule) return '';
+
+    const override = schedulesGetDayTimeOverride({
+      schedule,
+      meeting,
+      dataView: userDataView,
+    });
+
+    if (!override) return '';
+
+    const language = appLang ?? undefined;
+
+    // short names start on Sunday, the override counts from Monday
+    const weekday = desktopUp
+      ? generateWeekday(language)[override.weekday]
+      : generateDayShortNames(language)[(override.weekday + 1) % 7];
+    const time = formatDate(
+      generateDateFromTime(override.time),
+      hour24 ? 'HH:mm' : 'h:mm a'
+    );
+
+    return `${weekday} ${time}`;
+  }, [schedule, meeting, userDataView, hour24, appLang, desktopUp]);
+
+  const handleOpenDayTime = () => setDayTimeOpen(true);
+
+  const handleCloseDayTime = () => setDayTimeOpen(false);
 
   const handleWeekTypeChange = async (value: Week) => {
     setWeekType(value);
@@ -134,7 +177,16 @@ const useWeekTypeSelector = ({ meeting, week }: WeekTypeSelectorType) => {
     setWeekType(weekTypeInitial);
   }, [weekTypeInitial]);
 
-  return { options, weekType, handleWeekTypeChange, options_partial };
+  return {
+    options,
+    weekType,
+    handleWeekTypeChange,
+    options_partial,
+    dayTimeLabel,
+    dayTimeOpen,
+    handleOpenDayTime,
+    handleCloseDayTime,
+  };
 };
 
 export default useWeekTypeSelector;

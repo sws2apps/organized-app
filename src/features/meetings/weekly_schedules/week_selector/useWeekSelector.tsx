@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAtomValue } from 'jotai';
+import { schedulesState } from '@states/schedules';
 import { addMonths, formatDate, getWeekDate, isMondayDate } from '@utils/date';
 import { WeeklySchedulesType, WeekSelectorProps } from './index.types';
 import { sourcesState } from '@states/sources';
@@ -15,6 +16,7 @@ const useWeekSelector = ({ onChange, value }: WeekSelectorProps) => {
     'midweek') as WeeklySchedulesType;
 
   const sources = useAtomValue(sourcesState);
+  const schedules = useAtomValue(schedulesState);
   const lang = useAtomValue(JWLangState);
 
   const [currentTab, setCurrentTab] = useState<number | boolean>(false);
@@ -64,7 +66,8 @@ const useWeekSelector = ({ onChange, value }: WeekSelectorProps) => {
           ) : undefined,
       };
     });
-  }, [currentWeekIndex, scheduleType, weeksList]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentWeekIndex, scheduleType, weeksList, schedules]);
 
   const handleWeekChange = (value: number) => {
     setCurrentTab(value);

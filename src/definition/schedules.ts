@@ -24,6 +24,14 @@ export type WeekTypeCongregation = {
   updatedAt: string;
 };
 
+export type MeetingDayTimeOverrideType = {
+  type: string;
+  // 0 = Monday, like the congregation meeting day; null = usual day and time
+  weekday: number | null;
+  time: string;
+  updatedAt: string;
+};
+
 export type AssignmentAYFType = {
   main_hall: {
     student: AssignmentCongregation[];
@@ -107,6 +115,7 @@ export type SchedWeekType = {
     circuit_overseer: AssignmentCongregation;
     aux_fsg?: { value: string; updatedAt: string };
     week_type: WeekTypeCongregation[];
+    day_time_override?: MeetingDayTimeOverrideType[];
   };
   weekend_meeting: {
     chairman: AssignmentCongregation[];
@@ -124,6 +133,7 @@ export type SchedWeekType = {
     closing_prayer: AssignmentCongregation[];
     circuit_overseer: AssignmentCongregation;
     week_type: WeekTypeCongregation[];
+    day_time_override?: MeetingDayTimeOverrideType[];
     outgoing_talks: OutgoingTalkScheduleType[];
   };
 };

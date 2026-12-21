@@ -8,6 +8,13 @@ import { useAppTranslation } from '@hooks/index';
 import InputTextField from './slots/textfield';
 import ActionBar from './slots/actionbar';
 
+// a stable key while empty, so the picker is not remounted on every render
+const getPickerKey = (value: Date | null) => {
+  if (!value || Number.isNaN(value.getTime())) return 'empty';
+
+  return value.toISOString();
+};
+
 /**
  * Custom time picker component.
  *
@@ -66,7 +73,7 @@ const TimePicker = ({
         sx={{ flex: 1, minWidth: '120px', width: '100%', ...sx }}
       >
         <DesktopTimePicker
-          key={value ? value.toISOString() : crypto.randomUUID()}
+          key={getPickerKey(value)}
           readOnly={readOnly}
           localeText={{ toolbarTitle: t('tr_pickerSelectTime') }}
           open={!readOnly && open}
