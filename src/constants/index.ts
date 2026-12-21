@@ -872,6 +872,11 @@ export const ASSISTANT_ASSIGNMENT = [
   AssignmentCode.MM_AssistantOnly,
 ];
 
+export const SISTER_ASSIGNMENT = [
+  ...ASSISTANT_ASSIGNMENT,
+  AssignmentCode.MINISTRY_HOURS_CREDIT,
+];
+
 export const CLASSROOM_QUALIFICATIONS_ASSIGNMENT = [
   AssignmentCode.MM_BibleReading,
   ...STUDENT_ASSIGNMENT,

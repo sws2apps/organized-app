@@ -384,6 +384,22 @@ const useAssignments = () => {
             );
           }
         }
+
+        // hidden for sisters, but would return if the gender is switched back
+        if (code === AssignmentCode.MM_AssistantOnly && personAssignments) {
+          const conflicts = [
+            AssignmentCode.MM_Discussion,
+            AssignmentCode.MM_Talk,
+          ];
+
+          personAssignments.values = personAssignments.values.filter(
+            (c) => !conflicts.includes(c)
+          );
+
+          for (const conflict of conflicts) {
+            clearClassroomQualification(personAssignments, conflict);
+          }
+        }
       }
     }
 

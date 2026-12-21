@@ -1,4 +1,5 @@
 import { useAtomValue } from 'jotai';
+import { SISTER_ASSIGNMENT } from '@constants/index';
 import { AssignmentCode } from '@definition/assignment';
 import { useAppTranslation } from '@hooks/index';
 import {
@@ -8,6 +9,7 @@ import {
 } from '@services/app/persons';
 import { personCurrentDetailsState } from '@states/persons';
 import { userDataViewState } from '@states/settings';
+import { personRemoveBrotherAssignments } from '@utils/person';
 
 const useAssignmentGroup = (male: boolean) => {
   const { t } = useAppTranslation();
@@ -40,11 +42,10 @@ const useAssignmentGroup = (male: boolean) => {
   };
 
   const checkAssignmentDisabled = (code: AssignmentCode) => {
-    let isDisabled = true;
-
     const assignments =
-      person.person_data.assignments.find((a) => a.type === dataView)?.values ??
-      [];
+      personRemoveBrotherAssignments(person).person_data.assignments.find(
+        (a) => a.type === dataView
+      )?.values ?? [];
 
     if (code === AssignmentCode.MINISTRY_HOURS_CREDIT) {
       const isFR = personIsFR(person);
@@ -80,16 +81,7 @@ const useAssignmentGroup = (male: boolean) => {
       }
     }
 
-    if (male) isDisabled = false;
-
-    if (!male) {
-      if (code === AssignmentCode.MM_StartingConversation) isDisabled = false;
-      if (code === AssignmentCode.MM_FollowingUp) isDisabled = false;
-      if (code === AssignmentCode.MM_MakingDisciples) isDisabled = false;
-      if (code === AssignmentCode.MM_ExplainingBeliefs) isDisabled = false;
-      if (code === AssignmentCode.MM_AssistantOnly) isDisabled = false;
-    }
-    return isDisabled;
+    return !male && !SISTER_ASSIGNMENT.includes(code);
   };
 
   const isMinistryDisabled = (
