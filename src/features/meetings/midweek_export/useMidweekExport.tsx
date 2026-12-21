@@ -16,6 +16,7 @@ import {
   MidweekMeetingDataType,
   S140TemplateType,
   S89DataType,
+  S89ScopeType,
   S89TemplateType,
   SchedWeekType,
 } from '@definition/schedules';
@@ -36,6 +37,7 @@ import {
   TemplateS89,
   TemplateS89Doc4in1,
 } from '@views/index';
+import { loadFitFonts } from '@views/meetings/midweek/S89/shared/fitTwoLines';
 import { cookiesConsentState } from '@states/app';
 import { addDays } from '@utils/date';
 import { headerForScheduleState } from '@states/field_service_groups';
@@ -62,6 +64,7 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [exportS140, setExportS140] = useState(false);
   const [exportS89, setExportS89] = useState(false);
+  const [S89Scope, setS89Scope] = useState<S89ScopeType>('students');
 
   const handleSetStartWeek = (value: string) => setStartWeek(value);
 
@@ -70,6 +73,8 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
   const handleToggleS140 = () => setExportS140((prev) => !prev);
 
   const handleToggleS89 = () => setExportS89((prev) => !prev);
+
+  const handleSelectS89Scope = (scope: S89ScopeType) => setS89Scope(scope);
 
   const handleSelectS89Template = (template: S89TemplateType) => {
     setS89Template(template);
@@ -91,11 +96,13 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
     const S89: S89DataType[] = [];
 
     for (const schedule of weeks) {
-      const data = schedulesS89Data(schedule, dataView);
+      const data = schedulesS89Data(schedule, dataView, S89Scope);
       S89.push(...data);
     }
 
     if (S89.length > 0) {
+      await loadFitFonts(sourceLocale);
+
       const firstWeek = S89.at(0).weekOf.replaceAll('/', '');
       const lastWeek = S89.at(-1).weekOf.replaceAll('/', '');
 
@@ -111,15 +118,33 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
 
       if (S89Template === 'S89_1x1') {
         const pdfBlobs: PDFBlobType[] = [];
+        const filenames = new Set<string>();
 
         for await (const data of S89) {
           const blob = await pdf(
             <TemplateS89 data={data} lang={sourceLocale} />
           ).toBlob();
 
-          let filename = 'S-89_';
-          filename += data.weekOf.replaceAll('/', '') + '_';
-          filename += data.student_name.replace(' ', '_') + '.pdf';
+          const student = data.student_name
+            .replace(' ', '_')
+            .replaceAll(/[/\\:*?"<>|]/g, '-')
+            .normalize('NFC');
+
+          let name = 'S-89_';
+          name += data.weekOf.replaceAll('/', '') + '_';
+          // file systems allow 255 bytes, and a character can take four
+          name += [...student].slice(0, 50).join('');
+
+          let filename = `${name}.pdf`;
+          let copy = 2;
+
+          // unzipping on Windows and macOS overwrites names differing only in case
+          while (filenames.has(filename.toLowerCase())) {
+            filename = `${name}_${copy}.pdf`;
+            copy += 1;
+          }
+
+          filenames.add(filename.toLowerCase());
 
           pdfBlobs.push({ pdfBlob: blob, filename });
         }
@@ -246,6 +271,8 @@ const useMidweekExport = (onClose: MidweekExportType['onClose']) => {
     exportS89,
     handleToggleS140,
     handleToggleS89,
+    S89Scope,
+    handleSelectS89Scope,
     S89Template,
     handleSelectS89Template,
     S140Template,
