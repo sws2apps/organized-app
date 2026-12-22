@@ -1,8 +1,8 @@
 {
   "tr_addNewDate": "Dodaj nową datę",
   "tr_deepCleaning": "Generalne sprzątanie",
-  "tr_noCleaningSchedulesYet": "Nie masz jeszcze utworzonych żadnych planów sprzątania. Dodaj nowy miesiąc, aby zacząć tworzyć swój pierwszy plan.",
-  "tr_addMonthDesc": "Najpierw wybierz miesiące, które chcesz zaplanować. Następnie utwórz plan dla każdej konkretnej daty zebrania.",
+  "tr_noCleaningSchedulesYet": "Nie masz jeszcze utworzonych żadnych harmonogramów sprzątania. Dodaj nowy miesiąc, by zacząć tworzyć pierwszy harmonogram.",
+  "tr_addMonthDesc": "Najpierw wybierz miesiące, które chcesz zaplanować. Następnie utwórz harmonogram dla każdej daty zebrania.",
   "tr_responsiblePerson": "Osoba odpowiedzialna",
   "tr_deleteDate": "Usuń datę",
   "tr_deleteDateDecs": "Nie możesz cofnąć tej czynności, ale możesz utworzyć nową datę w dowolnym momencie.",
