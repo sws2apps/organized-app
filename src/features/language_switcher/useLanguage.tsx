@@ -11,7 +11,10 @@ import {
 import { LANGUAGE_LIST } from '@constants/index';
 import { getTranslation } from '@services/i18n/translation';
 import { FullnameOption } from '@definition/settings';
-import { dbAppSettingsUpdate } from '@services/dexie/settings';
+import {
+  dbAppSettingsUpdate,
+  dbAppSettingsUpdateSourceLanguage,
+} from '@services/dexie/settings';
 import { settingsState, userDataViewState } from '@states/settings';
 import i18n, { refreshLocalesResources } from '@services/i18n';
 import { dbAssignmentUpdate } from '@services/dexie/assignment';
@@ -21,6 +24,7 @@ import { schedulesBuildHistoryList } from '@services/app/schedules';
 import { setAssignmentsHistory } from '@services/states/schedules';
 import { dbWeekTypeUpdate } from '@services/dexie/weekType';
 import { determineAppLocale } from '@services/app';
+import { sourceLanguageApplyDefault } from '@utils/source_language';
 
 const useLanguage = () => {
   const { tabletDown } = useBreakpoints();
@@ -76,25 +80,19 @@ const useLanguage = () => {
       });
     }
 
-    const sourceLanguage = structuredClone(
-      settings.cong_settings.source_material.language
-    );
-
-    if (isAppLoad) {
-      const findSource = sourceLanguage.find(
-        (record) => record.type === dataView
-      );
-
-      if (findSource) {
-        findSource.value = findLanguage?.code.toUpperCase() || 'E';
-        findSource.updatedAt = new Date().toISOString();
-      }
-    }
-
     await dbAppSettingsUpdate({
       'cong_settings.fullname_option': nameOption,
-      'cong_settings.source_material.language': sourceLanguage,
     });
+
+    if (isAppLoad) {
+      await dbAppSettingsUpdateSourceLanguage((languages) =>
+        sourceLanguageApplyDefault(
+          languages,
+          dataView,
+          findLanguage?.code ?? 'E'
+        )
+      );
+    }
 
     const font =
       LANGUAGE_LIST.find((lang) => lang.threeLettersCode === ui_lang)?.font ||

@@ -34,10 +34,9 @@ import { LANGUAGE_LIST } from '@constants/index';
 import { dbMetadataDefault } from '@services/dexie/metadata';
 import {
   dbAppSettingsCreatePublishersSort,
-  dbAppSettingsGet,
   dbAppSettingsUpdate,
   dbAppSettingsUpdateCongNumber,
-  dbAppSettingsUpdateWithoutNotice,
+  dbAppSettingsUpdateSourceLanguage,
   dbConvertAutoAssignPrayers,
 } from '@services/dexie/settings';
 import { dbRemoveDuplicateReports } from '@services/dexie/cong_field_service_reports';
@@ -64,6 +63,7 @@ import { UserLoginResponseType } from '@definition/api';
 import { settingSchema } from '@services/dexie/schema';
 import { dbUpcomingEventsCleanup } from '@services/dexie/upcoming_events';
 import appDb from '@db/appDb';
+import { sourceLanguageApplyDefault } from '@utils/source_language';
 import { dbSpeakersCongregationsSetName } from '@services/dexie/speakers_congregations';
 
 export const loadApp = () => {
@@ -169,19 +169,9 @@ const convertBrowserLanguage = () => {
 };
 
 const setSourceLanguageDefault = async (lang: string) => {
-  const settings = await dbAppSettingsGet();
-
-  const sourceLanguages = structuredClone(
-    settings.cong_settings.source_material.language
+  await dbAppSettingsUpdateSourceLanguage((languages) =>
+    sourceLanguageApplyDefault(languages, 'main', lang)
   );
-
-  const main = sourceLanguages.find((record) => record.type === 'main');
-  main.value = lang.toUpperCase();
-  main.updatedAt = new Date().toISOString();
-
-  await dbAppSettingsUpdateWithoutNotice({
-    'cong_settings.source_material.language': sourceLanguages,
-  });
 };
 
 export const getAppLang = () => {

@@ -158,7 +158,7 @@ const personIsPrivilegeActive = (
   return isActive;
 };
 
-const syncFromRemote = <T extends object>(local: T, remote: T): T => {
+export const syncFromRemote = <T extends object>(local: T, remote: T): T => {
   const localRecord = local as Record<string, unknown>;
   const remoteRecord = remote as Record<string, unknown>;
 

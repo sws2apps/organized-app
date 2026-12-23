@@ -8,6 +8,7 @@ import { settingSchema } from './schema';
 import { AssignmentCode } from '@definition/assignment';
 import { getRandomArrayItem } from '@utils/common';
 import { LANGUAGE_LIST } from '@constants/index';
+import { SourceLanguages } from '@utils/source_language';
 import appDb from '@db/appDb';
 import { dbAppLocalsClearAvatar, dbAppLocalsSaveAvatar } from './app_locals';
 
@@ -20,6 +21,20 @@ export const dbAppSettingsUpdateWithoutNotice = async (
   changes: UpdateSpec<SettingsType>
 ) => {
   await appDb.app_settings.update(1, changes);
+};
+
+export const dbAppSettingsUpdateSourceLanguage = async (
+  update: (languages: SourceLanguages) => SourceLanguages
+) => {
+  await appDb.transaction('rw', appDb.app_settings, async () => {
+    const settings = await appDb.app_settings.get(1);
+
+    await appDb.app_settings.update(1, {
+      'cong_settings.source_material.language': update(
+        settings.cong_settings.source_material.language
+      ),
+    });
+  });
 };
 
 export const dbAppSettingsUpdate = async (
