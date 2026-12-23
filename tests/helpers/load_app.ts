@@ -40,14 +40,16 @@ export const loadApp = async <T>(
   if (uiLang) storage.set('ui_lang', uiLang);
 
   const db = {
+    transaction: (_mode: string, _table: unknown, run: () => unknown) => run(),
     app_settings: {
-      get: async () => structuredClone(settings),
-      update: async (_: number, changes: Changes) => {
+      get: () => Promise.resolve(structuredClone(settings)),
+      update: (_: number, changes: Changes) => {
         const language = changes['cong_settings.source_material.language'];
         if (language) {
           settings.cong_settings.source_material.language =
             language as Language[];
         }
+        return Promise.resolve(1);
       },
     },
   };
@@ -55,7 +57,7 @@ export const loadApp = async <T>(
   Object.assign(globalThis, {
     __testDb: db,
     Worker: class {
-      postMessage() {}
+      postMessage = () => undefined;
     },
   });
   Object.defineProperty(globalThis, 'localStorage', {

@@ -11,7 +11,10 @@ import {
 import { LANGUAGE_LIST } from '@constants/index';
 import { getTranslation } from '@services/i18n/translation';
 import { FullnameOption } from '@definition/settings';
-import { dbAppSettingsUpdate } from '@services/dexie/settings';
+import {
+  dbAppSettingsUpdate,
+  dbAppSettingsUpdateSourceLanguage,
+} from '@services/dexie/settings';
 import { settingsState, userDataViewState } from '@states/settings';
 import i18n, { refreshLocalesResources } from '@services/i18n';
 import { dbAssignmentUpdate } from '@services/dexie/assignment';
@@ -79,14 +82,17 @@ const useLanguage = () => {
 
     await dbAppSettingsUpdate({
       'cong_settings.fullname_option': nameOption,
-      ...(isAppLoad && {
-        'cong_settings.source_material.language': sourceLanguageApplyDefault(
-          settings.cong_settings.source_material.language,
+    });
+
+    if (isAppLoad) {
+      await dbAppSettingsUpdateSourceLanguage((languages) =>
+        sourceLanguageApplyDefault(
+          languages,
           dataView,
           findLanguage?.code ?? 'E'
-        ),
-      }),
-    });
+        )
+      );
+    }
 
     const font =
       LANGUAGE_LIST.find((lang) => lang.threeLettersCode === ui_lang)?.font ||

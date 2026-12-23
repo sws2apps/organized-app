@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test, type TestContext } from 'node:test';
 import { renderToBuffer } from '@react-pdf/renderer';
 import { createElement } from 'react';
 import { createSettings, loadApp } from './helpers/load_app';
@@ -46,7 +46,7 @@ const s89 = {
   aux_class_2: false,
 };
 
-test('#5119: Hebrew pages are mirrored, English pages are not', () => {
+test('#5119: Hebrew styles are mirrored, English styles are not', () => {
   const styles = {
     row: { flexDirection: 'row', marginLeft: '10px' },
     text: { textAlign: 'left', padding: '1px 2px 3px 4px' },
@@ -94,23 +94,33 @@ test('#5581: the S-88 uses the Hebrew font', async () => {
 });
 
 // the italic Hebrew font is registered in #5666
-const todo = 'needs #5666';
+const ITALIC_ERROR = /font for NotoSansHebrew.*fontStyle italic/;
 
-test('#5664: the S-89 with four slips per page prints', { todo }, async () => {
-  const fonts = await getFonts(
+const assertPrints = async (
+  t: TestContext,
+  element: Parameters<typeof getFonts>[0]
+) => {
+  try {
+    assertHebrewFont(await getFonts(element));
+  } catch (error) {
+    if (!ITALIC_ERROR.test((error as Error).message)) throw error;
+    t.todo('needs #5666');
+  }
+};
+
+test('#5664: the S-89 with four slips per page prints', async (t) => {
+  await assertPrints(
+    t,
     createElement(app.TemplateS89Doc4in1, {
       s89Data: [s89],
       lang: 'heb',
     }) as never
   );
-
-  assertHebrewFont(fonts);
 });
 
-test('#5664: the S-89 with one slip per page prints', { todo }, async () => {
-  const fonts = await getFonts(
+test('#5664: the S-89 with one slip per page prints', async (t) => {
+  await assertPrints(
+    t,
     createElement(app.TemplateS89, { data: s89, lang: 'heb' }) as never
   );
-
-  assertHebrewFont(fonts);
 });

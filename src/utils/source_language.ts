@@ -1,6 +1,6 @@
 import { SettingsType } from '@definition/settings';
 
-type SourceLanguages =
+export type SourceLanguages =
   SettingsType['cong_settings']['source_material']['language'];
 
 // an empty updatedAt marks a default, so a synced congregation choice wins

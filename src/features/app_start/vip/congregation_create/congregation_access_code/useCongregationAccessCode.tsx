@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useAtomValue, useSetAtom } from 'jotai';
+import { useSetAtom } from 'jotai';
 import { useAppTranslation } from '@hooks/index';
 import { encryptData, generateKey } from '@services/encryption/index';
 import { displayOnboardingFeedback } from '@services/states/app';
 import { getMessageByCode } from '@services/i18n/translation';
 import { apiSetCongregationAccessCode } from '@services/api/congregation';
-import { dbAppSettingsUpdate } from '@services/dexie/settings';
+import {
+  dbAppSettingsUpdate,
+  dbAppSettingsUpdateSourceLanguage,
+} from '@services/dexie/settings';
 import { isAppLoadState, isSetupState } from '@states/app';
-import { settingsState } from '@states/settings';
 import { loadApp, runUpdater } from '@services/app';
 import { sourceLanguageConfirm } from '@utils/source_language';
 import useFeedback from '@features/app_start/shared/hooks/useFeedback';
@@ -19,8 +21,6 @@ const useCongregationAccessCode = () => {
 
   const setIsSetup = useSetAtom(isSetupState);
   const setIsAppLoad = useSetAtom(isAppLoadState);
-
-  const settings = useAtomValue(settingsState);
 
   const [tmpAccessCode, setTmpAccessCode] = useState('');
   const [tmpAccessCodeVerify, setTmpAccessCodeVerify] = useState('');
@@ -58,11 +58,11 @@ const useCongregationAccessCode = () => {
       await dbAppSettingsUpdate({
         'cong_settings.cong_access_code': tmpAccessCode,
         'cong_settings.cong_new': true,
-        'cong_settings.source_material.language': sourceLanguageConfirm(
-          settings.cong_settings.source_material.language,
-          new Date().toISOString()
-        ),
       });
+
+      await dbAppSettingsUpdateSourceLanguage((languages) =>
+        sourceLanguageConfirm(languages, new Date().toISOString())
+      );
 
       setIsSetup(false);
       await runUpdater();

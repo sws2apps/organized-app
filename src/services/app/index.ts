@@ -34,10 +34,9 @@ import { LANGUAGE_LIST } from '@constants/index';
 import { dbMetadataDefault } from '@services/dexie/metadata';
 import {
   dbAppSettingsCreatePublishersSort,
-  dbAppSettingsGet,
   dbAppSettingsUpdate,
   dbAppSettingsUpdateCongNumber,
-  dbAppSettingsUpdateWithoutNotice,
+  dbAppSettingsUpdateSourceLanguage,
   dbConvertAutoAssignPrayers,
 } from '@services/dexie/settings';
 import { dbRemoveDuplicateReports } from '@services/dexie/cong_field_service_reports';
@@ -170,17 +169,9 @@ const convertBrowserLanguage = () => {
 };
 
 const setSourceLanguageDefault = async (lang: string) => {
-  const settings = await dbAppSettingsGet();
-
-  const sourceLanguages = sourceLanguageApplyDefault(
-    settings.cong_settings.source_material.language,
-    'main',
-    lang
+  await dbAppSettingsUpdateSourceLanguage((languages) =>
+    sourceLanguageApplyDefault(languages, 'main', lang)
   );
-
-  await dbAppSettingsUpdateWithoutNotice({
-    'cong_settings.source_material.language': sourceLanguages,
-  });
 };
 
 export const getAppLang = () => {
