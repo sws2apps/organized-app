@@ -6,6 +6,7 @@ import useAccessCodeChange from './useAccessCodeChange';
 import Button from '@components/button';
 import Dialog from '@components/dialog';
 import DialogActions from '@components/dialog_actions';
+import KeyCriteria from '../key_criteria';
 import TextField from '@components/textfield';
 
 const AccessCodeChange = ({ open, onClose }: AccessCodeChangeType) => {
@@ -13,6 +14,9 @@ const AccessCodeChange = ({ open, onClose }: AccessCodeChangeType) => {
 
   const {
     isProcessing,
+    isSaveDisabled,
+    isCurrentInvalid,
+    criteria,
     handleChangeAccessCode,
     currentAccessCode,
     handleCurrentAccessCodeChange,
@@ -38,7 +42,8 @@ const AccessCodeChange = ({ open, onClose }: AccessCodeChangeType) => {
         value={currentAccessCode}
         onChange={(e) => handleCurrentAccessCodeChange(e.target.value)}
         startIcon={<IconEncryptionKey color="var(--black)" />}
-        resetHelperPadding={true}
+        error={isCurrentInvalid}
+        helperText={isCurrentInvalid && t('tr_encryptionCodeInvalid')}
       />
 
       <TextField
@@ -63,6 +68,12 @@ const AccessCodeChange = ({ open, onClose }: AccessCodeChangeType) => {
         onChange={(e) => handleConfirmAccessCodeChange(e.target.value)}
         startIcon={<IconEncryptionKey color="var(--black)" />}
         resetHelperPadding={true}
+        helperText={
+          <KeyCriteria
+            criteria={criteria}
+            lengthLabel={t('tr_congregationAccessCodeNoticeLength')}
+          />
+        }
       />
 
       <DialogActions>
@@ -71,7 +82,7 @@ const AccessCodeChange = ({ open, onClose }: AccessCodeChangeType) => {
         </Button>
         <Button
           variant="main"
-          disabled={isProcessing}
+          disabled={isSaveDisabled}
           endIcon={isProcessing && <IconLoading />}
           onClick={handleChangeAccessCode}
         >

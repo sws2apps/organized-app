@@ -6,6 +6,7 @@ import useMasterKeyChange from './useMasterKeyChange';
 import Button from '@components/button';
 import Dialog from '@components/dialog';
 import DialogActions from '@components/dialog_actions';
+import KeyCriteria from '../key_criteria';
 import TextField from '@components/textfield';
 
 const MasterKeyChange = ({ open, onClose }: MasterKeyChangeType) => {
@@ -13,6 +14,9 @@ const MasterKeyChange = ({ open, onClose }: MasterKeyChangeType) => {
 
   const {
     isProcessing,
+    isSaveDisabled,
+    isCurrentInvalid,
+    criteria,
     handleChangeMasterKey,
     currentMasterKey,
     handleCurrentMasterKeyChange,
@@ -38,7 +42,8 @@ const MasterKeyChange = ({ open, onClose }: MasterKeyChangeType) => {
         value={currentMasterKey}
         onChange={(e) => handleCurrentMasterKeyChange(e.target.value)}
         startIcon={<IconEncryptionKey color="var(--black)" />}
-        resetHelperPadding={true}
+        error={isCurrentInvalid}
+        helperText={isCurrentInvalid && t('tr_encryptionCodeInvalid')}
       />
 
       <TextField
@@ -63,6 +68,12 @@ const MasterKeyChange = ({ open, onClose }: MasterKeyChangeType) => {
         onChange={(e) => handleConfirmMasterKeyChange(e.target.value)}
         startIcon={<IconEncryptionKey color="var(--black)" />}
         resetHelperPadding={true}
+        helperText={
+          <KeyCriteria
+            criteria={criteria}
+            lengthLabel={t('tr_encryptionCodeNoticeLength')}
+          />
+        }
       />
 
       <DialogActions>
@@ -71,7 +82,7 @@ const MasterKeyChange = ({ open, onClose }: MasterKeyChangeType) => {
         </Button>
         <Button
           variant="main"
-          disabled={isProcessing}
+          disabled={isSaveDisabled}
           endIcon={isProcessing && <IconLoading />}
           onClick={handleChangeMasterKey}
         >

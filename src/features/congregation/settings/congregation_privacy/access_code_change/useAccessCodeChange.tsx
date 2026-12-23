@@ -10,6 +10,11 @@ import {
 import { decryptData, encryptData } from '@services/encryption';
 import { congAccessCodeState } from '@states/settings';
 import { dbAppSettingsUpdate } from '@services/dexie/settings';
+import { ACCESS_CODE_MIN_LENGTH } from '@constants/index';
+import {
+  encryptionKeyCriteria,
+  encryptionKeyIsValid,
+} from '@utils/encryption_key';
 
 const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
   const localAccessCode = useAtomValue(congAccessCodeState);
@@ -19,8 +24,23 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
   const [newAccessCode, setNewAccessCode] = useState('');
   const [confirmAccessCode, setConfirmAccessCode] = useState('');
 
-  const handleCurrentAccessCodeChange = (value: string) =>
+  const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
+
+  const criteria = encryptionKeyCriteria(
+    newAccessCode,
+    confirmAccessCode,
+    ACCESS_CODE_MIN_LENGTH
+  );
+
+  const isSaveDisabled =
+    isProcessing ||
+    currentAccessCode.length === 0 ||
+    !encryptionKeyIsValid(criteria);
+
+  const handleCurrentAccessCodeChange = (value: string) => {
     setCurrentAccessCode(value);
+    setIsCurrentInvalid(false);
+  };
 
   const handleNewAccessCodeChange = (value: string) => setNewAccessCode(value);
 
@@ -28,14 +48,12 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
     setConfirmAccessCode(value);
 
   const handleChangeAccessCode = async () => {
-    if (
-      currentAccessCode.length === 0 ||
-      newAccessCode.length === 0 ||
-      confirmAccessCode.length === 0 ||
-      confirmAccessCode.length < 8 ||
-      newAccessCode !== confirmAccessCode
-    )
+    if (isSaveDisabled) return;
+
+    if (currentAccessCode !== localAccessCode) {
+      setIsCurrentInvalid(true);
       return;
+    }
 
     try {
       setIsProcessing(true);
@@ -76,12 +94,10 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
         'cong_settings.cong_access_code': confirmAccessCode,
       });
 
-      setIsProcessing(false);
       onClose?.();
     } catch (error) {
       console.error(error);
 
-      setIsProcessing(false);
       onClose?.();
 
       displaySnackNotification({
@@ -89,11 +105,16 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
         message: getMessageByCode(error.message),
         severity: 'error',
       });
+    } finally {
+      setIsProcessing(false);
     }
   };
 
   return {
     isProcessing,
+    isSaveDisabled,
+    isCurrentInvalid,
+    criteria,
     handleChangeAccessCode,
     currentAccessCode,
     handleCurrentAccessCodeChange,

@@ -10,6 +10,11 @@ import {
 import { congMasterKeyState } from '@states/settings';
 import { decryptData, encryptData } from '@services/encryption';
 import { dbAppSettingsUpdate } from '@services/dexie/settings';
+import { MASTER_KEY_MIN_LENGTH } from '@constants/index';
+import {
+  encryptionKeyCriteria,
+  encryptionKeyIsValid,
+} from '@utils/encryption_key';
 
 const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
   const localMasterKey = useAtomValue(congMasterKeyState);
@@ -19,8 +24,23 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
   const [newMasterKey, setNewMasterKey] = useState('');
   const [confirmMasterKey, setConfirmMasterKey] = useState('');
 
-  const handleCurrentMasterKeyChange = (value: string) =>
+  const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
+
+  const criteria = encryptionKeyCriteria(
+    newMasterKey,
+    confirmMasterKey,
+    MASTER_KEY_MIN_LENGTH
+  );
+
+  const isSaveDisabled =
+    isProcessing ||
+    currentMasterKey.length === 0 ||
+    !encryptionKeyIsValid(criteria);
+
+  const handleCurrentMasterKeyChange = (value: string) => {
     setCurrentMasterKey(value);
+    setIsCurrentInvalid(false);
+  };
 
   const handleNewMasterKeyChange = (value: string) => setNewMasterKey(value);
 
@@ -28,14 +48,12 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
     setConfirmMasterKey(value);
 
   const handleChangeMasterKey = async () => {
-    if (
-      currentMasterKey.length === 0 ||
-      newMasterKey.length === 0 ||
-      confirmMasterKey.length === 0 ||
-      confirmMasterKey.length < 16 ||
-      newMasterKey !== confirmMasterKey
-    )
+    if (isSaveDisabled) return;
+
+    if (currentMasterKey !== localMasterKey) {
+      setIsCurrentInvalid(true);
       return;
+    }
 
     try {
       setIsProcessing(true);
@@ -76,12 +94,10 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
         'cong_settings.cong_master_key': confirmMasterKey,
       });
 
-      setIsProcessing(false);
       onClose?.();
     } catch (error) {
       console.error(error);
 
-      setIsProcessing(false);
       onClose?.();
 
       displaySnackNotification({
@@ -89,11 +105,16 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
         message: getMessageByCode(error.message),
         severity: 'error',
       });
+    } finally {
+      setIsProcessing(false);
     }
   };
 
   return {
     isProcessing,
+    isSaveDisabled,
+    isCurrentInvalid,
+    criteria,
     handleChangeMasterKey,
     currentMasterKey,
     handleCurrentMasterKeyChange,
