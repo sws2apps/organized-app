@@ -24,7 +24,7 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
   const [newMasterKey, setNewMasterKey] = useState('');
   const [confirmMasterKey, setConfirmMasterKey] = useState('');
 
-  const [remoteMasterKey, setRemoteMasterKey] = useState(localMasterKey);
+  const [pendingMasterKey, setPendingMasterKey] = useState('');
   const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
 
   const criteria = encryptionKeyCriteria(
@@ -60,7 +60,7 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
       setIsProcessing(true);
 
       // already set if only the local save failed last time
-      if (remoteMasterKey !== confirmMasterKey) {
+      if (pendingMasterKey !== confirmMasterKey) {
         const { status, message } = await apiGetCongregationMasterKey();
 
         if (status !== 200) {
@@ -75,7 +75,7 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
 
         const decryptionKey = decryptData(
           message,
-          remoteMasterKey,
+          pendingMasterKey || localMasterKey,
           'master_key'
         );
 
@@ -93,7 +93,7 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
           return;
         }
 
-        setRemoteMasterKey(confirmMasterKey);
+        setPendingMasterKey(confirmMasterKey);
       }
 
       await dbAppSettingsUpdate({

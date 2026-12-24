@@ -24,7 +24,7 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
   const [newAccessCode, setNewAccessCode] = useState('');
   const [confirmAccessCode, setConfirmAccessCode] = useState('');
 
-  const [remoteAccessCode, setRemoteAccessCode] = useState(localAccessCode);
+  const [pendingAccessCode, setPendingAccessCode] = useState('');
   const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
 
   const criteria = encryptionKeyCriteria(
@@ -60,7 +60,7 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
       setIsProcessing(true);
 
       // already set if only the local save failed last time
-      if (remoteAccessCode !== confirmAccessCode) {
+      if (pendingAccessCode !== confirmAccessCode) {
         const { status, message } = await apiGetCongregationAccessCode();
 
         if (status !== 200) {
@@ -75,7 +75,7 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
 
         const decryptionKey = decryptData(
           message,
-          remoteAccessCode,
+          pendingAccessCode || localAccessCode,
           'access_code'
         );
 
@@ -93,7 +93,7 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
           return;
         }
 
-        setRemoteAccessCode(confirmAccessCode);
+        setPendingAccessCode(confirmAccessCode);
       }
 
       await dbAppSettingsUpdate({
