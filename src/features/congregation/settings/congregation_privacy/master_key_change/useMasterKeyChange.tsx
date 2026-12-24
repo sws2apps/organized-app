@@ -24,6 +24,7 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
   const [newMasterKey, setNewMasterKey] = useState('');
   const [confirmMasterKey, setConfirmMasterKey] = useState('');
 
+  const [remoteMasterKey, setRemoteMasterKey] = useState(localMasterKey);
   const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
 
   const criteria = encryptionKeyCriteria(
@@ -58,36 +59,41 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
     try {
       setIsProcessing(true);
 
-      const { status, message } = await apiGetCongregationMasterKey();
+      // already set if only the local save failed last time
+      if (remoteMasterKey !== confirmMasterKey) {
+        const { status, message } = await apiGetCongregationMasterKey();
 
-      if (status !== 200) {
-        displaySnackNotification({
-          header: getMessageByCode('error_app_generic-title'),
-          message: getMessageByCode(message),
-          severity: 'error',
-        });
+        if (status !== 200) {
+          displaySnackNotification({
+            header: getMessageByCode('error_app_generic-title'),
+            message: getMessageByCode(message),
+            severity: 'error',
+          });
 
-        return;
-      }
+          return;
+        }
 
-      const remoteMasterKey = decryptData(
-        message,
-        localMasterKey,
-        'master_key'
-      );
+        const decryptionKey = decryptData(
+          message,
+          remoteMasterKey,
+          'master_key'
+        );
 
-      const newMasterKey = encryptData(remoteMasterKey, confirmMasterKey);
+        const encryptedKey = encryptData(decryptionKey, confirmMasterKey);
 
-      const setKeyFetch = await apiSetCongregationMasterKey(newMasterKey);
+        const setKeyFetch = await apiSetCongregationMasterKey(encryptedKey);
 
-      if (setKeyFetch.status !== 200) {
-        displaySnackNotification({
-          header: getMessageByCode('error_app_generic-title'),
-          message: getMessageByCode(setKeyFetch.data.message),
-          severity: 'error',
-        });
+        if (setKeyFetch.status !== 200) {
+          displaySnackNotification({
+            header: getMessageByCode('error_app_generic-title'),
+            message: getMessageByCode(setKeyFetch.data.message),
+            severity: 'error',
+          });
 
-        return;
+          return;
+        }
+
+        setRemoteMasterKey(confirmMasterKey);
       }
 
       await dbAppSettingsUpdate({
@@ -97,8 +103,6 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
       onClose?.();
     } catch (error) {
       console.error(error);
-
-      onClose?.();
 
       displaySnackNotification({
         header: getMessageByCode('error_app_generic-title'),

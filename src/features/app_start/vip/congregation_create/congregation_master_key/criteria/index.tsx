@@ -10,7 +10,12 @@ const Criteria = ({
   passed: boolean;
 }) => {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+    <Box
+      role="checkbox"
+      aria-checked={passed}
+      aria-readonly
+      sx={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+    >
       {!passed && <IconClose width={16} height={16} color="var(--red-main)" />}
       {passed && <IconCheck width={16} height={16} color="var(--green-main)" />}
       <Typography

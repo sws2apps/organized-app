@@ -24,6 +24,7 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
   const [newAccessCode, setNewAccessCode] = useState('');
   const [confirmAccessCode, setConfirmAccessCode] = useState('');
 
+  const [remoteAccessCode, setRemoteAccessCode] = useState(localAccessCode);
   const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
 
   const criteria = encryptionKeyCriteria(
@@ -58,36 +59,41 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
     try {
       setIsProcessing(true);
 
-      const { status, message } = await apiGetCongregationAccessCode();
+      // already set if only the local save failed last time
+      if (remoteAccessCode !== confirmAccessCode) {
+        const { status, message } = await apiGetCongregationAccessCode();
 
-      if (status !== 200) {
-        displaySnackNotification({
-          header: getMessageByCode('error_app_generic-title'),
-          message: getMessageByCode(message),
-          severity: 'error',
-        });
+        if (status !== 200) {
+          displaySnackNotification({
+            header: getMessageByCode('error_app_generic-title'),
+            message: getMessageByCode(message),
+            severity: 'error',
+          });
 
-        return;
-      }
+          return;
+        }
 
-      const remoteAccessCode = decryptData(
-        message,
-        localAccessCode,
-        'access_code'
-      );
+        const decryptionKey = decryptData(
+          message,
+          remoteAccessCode,
+          'access_code'
+        );
 
-      const newAccessCode = encryptData(remoteAccessCode, confirmAccessCode);
+        const encryptedKey = encryptData(decryptionKey, confirmAccessCode);
 
-      const setCodeFetch = await apiSetCongregationAccessCode(newAccessCode);
+        const setCodeFetch = await apiSetCongregationAccessCode(encryptedKey);
 
-      if (setCodeFetch.status !== 200) {
-        displaySnackNotification({
-          header: getMessageByCode('error_app_generic-title'),
-          message: getMessageByCode(setCodeFetch.data.message),
-          severity: 'error',
-        });
+        if (setCodeFetch.status !== 200) {
+          displaySnackNotification({
+            header: getMessageByCode('error_app_generic-title'),
+            message: getMessageByCode(setCodeFetch.data.message),
+            severity: 'error',
+          });
 
-        return;
+          return;
+        }
+
+        setRemoteAccessCode(confirmAccessCode);
       }
 
       await dbAppSettingsUpdate({
@@ -97,8 +103,6 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
       onClose?.();
     } catch (error) {
       console.error(error);
-
-      onClose?.();
 
       displaySnackNotification({
         header: getMessageByCode('error_app_generic-title'),
