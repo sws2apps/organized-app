@@ -94,13 +94,14 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
         return;
       }
 
-      setPending({ local: localMasterKey, remote: confirmMasterKey });
+      const saved = { local: localMasterKey, remote: confirmMasterKey };
+      setPending(saved);
 
       await dbAppSettingsUpdate({
         'cong_settings.cong_master_key': confirmMasterKey,
       });
 
-      setPending({ local: '', remote: '' });
+      setPending((prev) => (prev === saved ? { local: '', remote: '' } : prev));
       onClose?.();
     } catch (error) {
       console.error(error);

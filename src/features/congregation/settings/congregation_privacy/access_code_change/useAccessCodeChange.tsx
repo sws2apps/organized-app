@@ -94,13 +94,14 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
         return;
       }
 
-      setPending({ local: localAccessCode, remote: confirmAccessCode });
+      const saved = { local: localAccessCode, remote: confirmAccessCode };
+      setPending(saved);
 
       await dbAppSettingsUpdate({
         'cong_settings.cong_access_code': confirmAccessCode,
       });
 
-      setPending({ local: '', remote: '' });
+      setPending((prev) => (prev === saved ? { local: '', remote: '' } : prev));
       onClose?.();
     } catch (error) {
       console.error(error);
