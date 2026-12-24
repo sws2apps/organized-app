@@ -24,7 +24,8 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
   const [newAccessCode, setNewAccessCode] = useState('');
   const [confirmAccessCode, setConfirmAccessCode] = useState('');
 
-  const [pendingAccessCode, setPendingAccessCode] = useState('');
+  // key the server already has while the local save is still missing
+  const [pending, setPending] = useState({ local: '', remote: '' });
   const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
 
   const criteria = encryptionKeyCriteria(
@@ -59,42 +60,39 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
     try {
       setIsProcessing(true);
 
-      // already set if only the local save failed last time
-      if (pendingAccessCode !== confirmAccessCode) {
-        const { status, message } = await apiGetCongregationAccessCode();
+      const { status, message } = await apiGetCongregationAccessCode();
 
-        if (status !== 200) {
-          displaySnackNotification({
-            header: getMessageByCode('error_app_generic-title'),
-            message: getMessageByCode(message),
-            severity: 'error',
-          });
+      if (status !== 200) {
+        displaySnackNotification({
+          header: getMessageByCode('error_app_generic-title'),
+          message: getMessageByCode(message),
+          severity: 'error',
+        });
 
-          return;
-        }
-
-        const decryptionKey = decryptData(
-          message,
-          pendingAccessCode || localAccessCode,
-          'access_code'
-        );
-
-        const encryptedKey = encryptData(decryptionKey, confirmAccessCode);
-
-        const setCodeFetch = await apiSetCongregationAccessCode(encryptedKey);
-
-        if (setCodeFetch.status !== 200) {
-          displaySnackNotification({
-            header: getMessageByCode('error_app_generic-title'),
-            message: getMessageByCode(setCodeFetch.data.message),
-            severity: 'error',
-          });
-
-          return;
-        }
-
-        setPendingAccessCode(confirmAccessCode);
+        return;
       }
+
+      const decryptionKey = decryptData(
+        message,
+        pending.local === localAccessCode ? pending.remote : localAccessCode,
+        'access_code'
+      );
+
+      const encryptedKey = encryptData(decryptionKey, confirmAccessCode);
+
+      const setCodeFetch = await apiSetCongregationAccessCode(encryptedKey);
+
+      if (setCodeFetch.status !== 200) {
+        displaySnackNotification({
+          header: getMessageByCode('error_app_generic-title'),
+          message: getMessageByCode(setCodeFetch.data.message),
+          severity: 'error',
+        });
+
+        return;
+      }
+
+      setPending({ local: localAccessCode, remote: confirmAccessCode });
 
       await dbAppSettingsUpdate({
         'cong_settings.cong_access_code': confirmAccessCode,

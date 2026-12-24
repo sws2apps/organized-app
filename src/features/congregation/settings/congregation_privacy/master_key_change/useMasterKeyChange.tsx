@@ -24,7 +24,8 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
   const [newMasterKey, setNewMasterKey] = useState('');
   const [confirmMasterKey, setConfirmMasterKey] = useState('');
 
-  const [pendingMasterKey, setPendingMasterKey] = useState('');
+  // key the server already has while the local save is still missing
+  const [pending, setPending] = useState({ local: '', remote: '' });
   const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
 
   const criteria = encryptionKeyCriteria(
@@ -59,42 +60,39 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
     try {
       setIsProcessing(true);
 
-      // already set if only the local save failed last time
-      if (pendingMasterKey !== confirmMasterKey) {
-        const { status, message } = await apiGetCongregationMasterKey();
+      const { status, message } = await apiGetCongregationMasterKey();
 
-        if (status !== 200) {
-          displaySnackNotification({
-            header: getMessageByCode('error_app_generic-title'),
-            message: getMessageByCode(message),
-            severity: 'error',
-          });
+      if (status !== 200) {
+        displaySnackNotification({
+          header: getMessageByCode('error_app_generic-title'),
+          message: getMessageByCode(message),
+          severity: 'error',
+        });
 
-          return;
-        }
-
-        const decryptionKey = decryptData(
-          message,
-          pendingMasterKey || localMasterKey,
-          'master_key'
-        );
-
-        const encryptedKey = encryptData(decryptionKey, confirmMasterKey);
-
-        const setKeyFetch = await apiSetCongregationMasterKey(encryptedKey);
-
-        if (setKeyFetch.status !== 200) {
-          displaySnackNotification({
-            header: getMessageByCode('error_app_generic-title'),
-            message: getMessageByCode(setKeyFetch.data.message),
-            severity: 'error',
-          });
-
-          return;
-        }
-
-        setPendingMasterKey(confirmMasterKey);
+        return;
       }
+
+      const decryptionKey = decryptData(
+        message,
+        pending.local === localMasterKey ? pending.remote : localMasterKey,
+        'master_key'
+      );
+
+      const encryptedKey = encryptData(decryptionKey, confirmMasterKey);
+
+      const setKeyFetch = await apiSetCongregationMasterKey(encryptedKey);
+
+      if (setKeyFetch.status !== 200) {
+        displaySnackNotification({
+          header: getMessageByCode('error_app_generic-title'),
+          message: getMessageByCode(setKeyFetch.data.message),
+          severity: 'error',
+        });
+
+        return;
+      }
+
+      setPending({ local: localMasterKey, remote: confirmMasterKey });
 
       await dbAppSettingsUpdate({
         'cong_settings.cong_master_key': confirmMasterKey,
