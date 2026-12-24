@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAtomValue } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import { AccessCodeChangeType } from './index.types';
 import { displaySnackNotification } from '@services/states/app';
 import { getMessageByCode } from '@services/i18n/translation';
@@ -8,7 +8,10 @@ import {
   apiSetCongregationAccessCode,
 } from '@services/api/congregation';
 import { decryptData, encryptData } from '@services/encryption';
-import { congAccessCodeState } from '@states/settings';
+import {
+  congAccessCodePendingState,
+  congAccessCodeState,
+} from '@states/settings';
 import { dbAppSettingsUpdate } from '@services/dexie/settings';
 import { ACCESS_CODE_MIN_LENGTH } from '@constants/index';
 import {
@@ -18,14 +21,13 @@ import {
 
 const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
   const localAccessCode = useAtomValue(congAccessCodeState);
+  const [pending, setPending] = useAtom(congAccessCodePendingState);
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [currentAccessCode, setCurrentAccessCode] = useState('');
   const [newAccessCode, setNewAccessCode] = useState('');
   const [confirmAccessCode, setConfirmAccessCode] = useState('');
 
-  // key the server already has while the local save is still missing
-  const [pending, setPending] = useState({ local: '', remote: '' });
   const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
 
   const criteria = encryptionKeyCriteria(
@@ -98,6 +100,7 @@ const useAccessCodeChange = (onClose: AccessCodeChangeType['onClose']) => {
         'cong_settings.cong_access_code': confirmAccessCode,
       });
 
+      setPending({ local: '', remote: '' });
       onClose?.();
     } catch (error) {
       console.error(error);

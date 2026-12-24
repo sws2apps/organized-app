@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAtomValue } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import { MasterKeyChangeType } from './index.types';
 import { displaySnackNotification } from '@services/states/app';
 import { getMessageByCode } from '@services/i18n/translation';
@@ -7,7 +7,10 @@ import {
   apiGetCongregationMasterKey,
   apiSetCongregationMasterKey,
 } from '@services/api/congregation';
-import { congMasterKeyState } from '@states/settings';
+import {
+  congMasterKeyPendingState,
+  congMasterKeyState,
+} from '@states/settings';
 import { decryptData, encryptData } from '@services/encryption';
 import { dbAppSettingsUpdate } from '@services/dexie/settings';
 import { MASTER_KEY_MIN_LENGTH } from '@constants/index';
@@ -18,14 +21,13 @@ import {
 
 const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
   const localMasterKey = useAtomValue(congMasterKeyState);
+  const [pending, setPending] = useAtom(congMasterKeyPendingState);
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [currentMasterKey, setCurrentMasterKey] = useState('');
   const [newMasterKey, setNewMasterKey] = useState('');
   const [confirmMasterKey, setConfirmMasterKey] = useState('');
 
-  // key the server already has while the local save is still missing
-  const [pending, setPending] = useState({ local: '', remote: '' });
   const [isCurrentInvalid, setIsCurrentInvalid] = useState(false);
 
   const criteria = encryptionKeyCriteria(
@@ -98,6 +100,7 @@ const useMasterKeyChange = (onClose: MasterKeyChangeType['onClose']) => {
         'cong_settings.cong_master_key': confirmMasterKey,
       });
 
+      setPending({ local: '', remote: '' });
       onClose?.();
     } catch (error) {
       console.error(error);
