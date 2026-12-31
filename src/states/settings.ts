@@ -68,11 +68,16 @@ export const congMasterKeyState = atom((get) => {
   return settings.cong_settings.cong_master_key;
 });
 
+// key the server already has while the local save is still missing
+export const congMasterKeyPendingState = atom({ local: '', remote: '' });
+
 export const congAccessCodeState = atom((get) => {
   const settings = get(settingsState);
 
   return settings.cong_settings.cong_access_code;
 });
+
+export const congAccessCodePendingState = atom({ local: '', remote: '' });
 
 export const congNewState = atom((get) => {
   const settings = get(settingsState);

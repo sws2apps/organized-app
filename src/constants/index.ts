@@ -1156,3 +1156,7 @@ export const EASING = {
   expoOut: 'cubic-bezier(0.16, 1, 0.3, 1)',
   easeIn: 'cubic-bezier(0.55, 0, 1, 0.45)',
 };
+
+export const MASTER_KEY_MIN_LENGTH = 16;
+
+export const ACCESS_CODE_MIN_LENGTH = 8;
