@@ -17,6 +17,7 @@ import {
   schedulesGetData,
   schedulesMidweekGetTiming,
   schedulesWeekNoMeeting,
+  schedulesGetDayTimeOverride,
 } from '@services/app/schedules';
 import { AssignmentCongregation } from '@definition/schedules';
 import { sourcesState } from '@states/sources';
@@ -63,17 +64,23 @@ const useMidweekMeeting = ({
     )?.opening_prayer_linked_assignment.value;
   }, [settings, dataView]);
 
+  const schedule = useMemo(() => {
+    return schedules.find((record) => record.weekOf === week);
+  }, [schedules, week]);
+
   const pgmStart = useMemo(() => {
+    const override =
+      schedule &&
+      schedulesGetDayTimeOverride({ schedule, meeting: 'midweek', dataView });
+
+    if (override) return override.time;
+
     return (
       settings.cong_settings.midweek_meeting.find(
         (record) => record.type === dataView
       )?.time.value ?? '08:00'
     );
-  }, [settings, dataView]);
-
-  const schedule = useMemo(() => {
-    return schedules.find((record) => record.weekOf === week);
-  }, [schedules, week]);
+  }, [settings, dataView, schedule]);
 
   const source = useMemo(() => {
     return sources.find((record) => record.weekOf === week);

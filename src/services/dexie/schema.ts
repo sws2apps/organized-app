@@ -168,6 +168,7 @@ export const scheduleSchema: SchedWeekType = {
     circuit_overseer: { type: 'main', value: '', name: '', updatedAt: '' },
     aux_fsg: { value: '', updatedAt: '' },
     week_type: [{ type: 'main', value: Week.NORMAL, updatedAt: '' }],
+    day_time_override: [],
   },
   weekend_meeting: {
     chairman: [{ type: 'main', value: '', name: '', updatedAt: '' }],
@@ -185,6 +186,7 @@ export const scheduleSchema: SchedWeekType = {
     closing_prayer: [{ type: 'main', value: '', name: '', updatedAt: '' }],
     circuit_overseer: { type: 'main', value: '', name: '', updatedAt: '' },
     week_type: [{ type: 'main', value: Week.NORMAL, updatedAt: '' }],
+    day_time_override: [],
     outgoing_talks: [],
   },
 };

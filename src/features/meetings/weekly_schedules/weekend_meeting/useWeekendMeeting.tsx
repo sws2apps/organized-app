@@ -14,6 +14,7 @@ import {
   schedulesGetData,
   schedulesGetMeetingDate,
   schedulesWeekNoMeeting,
+  schedulesGetDayTimeOverride,
 } from '@services/app/schedules';
 import {
   AssignmentCongregation,
@@ -58,17 +59,23 @@ const useWeekendMeeting = ({
     )?.opening_prayer_auto_assigned.value;
   }, [settings, dataView]);
 
+  const schedule = useMemo(() => {
+    return schedules.find((record) => record.weekOf === week);
+  }, [schedules, week]);
+
   const pgmStart = useMemo(() => {
+    const override =
+      schedule &&
+      schedulesGetDayTimeOverride({ schedule, meeting: 'weekend', dataView });
+
+    if (override) return override.time;
+
     return (
       settings.cong_settings.weekend_meeting.find(
         (record) => record.type === dataView
       )?.time.value ?? '08:00'
     );
-  }, [settings, dataView]);
-
-  const schedule = useMemo(() => {
-    return schedules.find((record) => record.weekOf === week);
-  }, [schedules, week]);
+  }, [settings, dataView, schedule]);
 
   const source = useMemo(() => {
     return sources.find((record) => record.weekOf === week);
@@ -112,7 +119,8 @@ const useWeekendMeeting = ({
     });
 
     return meetingDate.locale;
-  }, [source, noSchedule, dataView]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [source, noSchedule, dataView, schedule]);
 
   const scheduleLastUpdated = useMemo(() => {
     if (!schedule || noSchedule) return;
