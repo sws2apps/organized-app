@@ -5,9 +5,13 @@ import { encryptData, generateKey } from '@services/encryption/index';
 import { displayOnboardingFeedback } from '@services/states/app';
 import { getMessageByCode } from '@services/i18n/translation';
 import { apiSetCongregationAccessCode } from '@services/api/congregation';
-import { dbAppSettingsUpdate } from '@services/dexie/settings';
+import {
+  dbAppSettingsUpdate,
+  dbAppSettingsUpdateSourceLanguage,
+} from '@services/dexie/settings';
 import { isAppLoadState, isSetupState } from '@states/app';
 import { loadApp, runUpdater } from '@services/app';
+import { sourceLanguageConfirm } from '@utils/source_language';
 import useFeedback from '@features/app_start/shared/hooks/useFeedback';
 
 const useCongregationAccessCode = () => {
@@ -50,6 +54,11 @@ const useCongregationAccessCode = () => {
       if (status !== 200) {
         throw new Error(data.message);
       }
+
+      // first, as a saved access code marks the setup as finished
+      await dbAppSettingsUpdateSourceLanguage((languages) =>
+        sourceLanguageConfirm(languages, new Date().toISOString())
+      );
 
       await dbAppSettingsUpdate({
         'cong_settings.cong_access_code': tmpAccessCode,
