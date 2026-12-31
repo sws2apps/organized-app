@@ -24,6 +24,7 @@ import { upcomingEventsDbState } from '@states/upcoming_events';
 import { publicTalksState } from '@states/public_talks';
 import { songsState } from '@states/songs';
 import { appLocalsState } from '@states/app_locals';
+import { personRemoveBrotherAssignments } from '@utils/person';
 
 const useIndexedDb = () => {
   const dbSettings = useLiveQuery(() => appDb.app_settings.toArray());
@@ -100,7 +101,10 @@ const useIndexedDb = () => {
 
   const loadPersons = useCallback(() => {
     if (dbPersons) {
-      setPersons(dbPersons);
+      // records saved before this rule existed may still hold them
+      setPersons(
+        dbPersons.map((person) => personRemoveBrotherAssignments(person))
+      );
     }
   }, [dbPersons, setPersons]);
 

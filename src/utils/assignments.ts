@@ -1,3 +1,4 @@
+import { SISTER_ASSIGNMENT } from '@constants/index';
 import { AssignmentCode } from '@definition/assignment';
 import { PersonType, AssignmentType } from '@definition/person';
 import { AssignmentHistoryType } from '@definition/schedules';
@@ -55,8 +56,6 @@ const checkAssignmentUnappliable = (
   dataView: string,
   code: AssignmentCode
 ) => {
-  let isDisabled = true;
-
   const assignments =
     person.person_data.assignments.find((a) => a.type === dataView)?.values ??
     [];
@@ -94,17 +93,10 @@ const checkAssignmentUnappliable = (
       return true;
     }
   }
-  const male = person.person_data.male.value;
-  if (male) isDisabled = false;
 
-  if (!male) {
-    if (code === AssignmentCode.MM_StartingConversation) isDisabled = false;
-    if (code === AssignmentCode.MM_FollowingUp) isDisabled = false;
-    if (code === AssignmentCode.MM_MakingDisciples) isDisabled = false;
-    if (code === AssignmentCode.MM_ExplainingBeliefs) isDisabled = false;
-    if (code === AssignmentCode.MM_AssistantOnly) isDisabled = false;
-  }
-  return isDisabled;
+  const male = person.person_data.male.value;
+
+  return !male && !SISTER_ASSIGNMENT.includes(code);
 };
 
 export const toggleAssignment = (

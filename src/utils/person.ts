@@ -1,3 +1,4 @@
+import { SISTER_ASSIGNMENT } from '@constants/index';
 import { PersonType } from '@definition/person';
 import { generateDisplayName } from './common';
 
@@ -46,6 +47,42 @@ export const toggleGender = (
     newPerson.person_data.female.value = true;
     newPerson.person_data.female.updatedAt = new Date().toISOString();
   }
+};
+
+export const personRemoveBrotherAssignments = (
+  person: PersonType,
+  updatedAt?: string
+): PersonType => {
+  const { female, assignments } = person.person_data;
+
+  const hasBrotherAssignment =
+    female.value &&
+    assignments?.some((record) =>
+      record.values?.some((code) => !SISTER_ASSIGNMENT.includes(code))
+    );
+
+  if (!hasBrotherAssignment) return person;
+
+  const newPerson = structuredClone(person);
+
+  for (const record of newPerson.person_data.assignments) {
+    const values = record.values?.filter((code) =>
+      SISTER_ASSIGNMENT.includes(code)
+    );
+
+    if (!values || values.length === record.values.length) continue;
+
+    record.values = values;
+    record.updatedAt = updatedAt ?? record.updatedAt;
+
+    if (record.classroom_qualifications) {
+      record.classroom_qualifications = record.classroom_qualifications.filter(
+        ({ code }) => SISTER_ASSIGNMENT.includes(code)
+      );
+    }
+  }
+
+  return newPerson;
 };
 
 export const changeBirthDate = (newPerson: PersonType, value: Date) => {
