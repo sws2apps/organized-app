@@ -5,6 +5,8 @@ export type S140TemplateType = 'S140_default' | 'S140_app_normal';
 
 export type S89TemplateType = 'S89_1x1' | 'S89_4x1';
 
+export type S89ScopeType = 'students' | 'all';
+
 // name and cong_name are stored when publishing: users without access to the
 // persons and speakers data can only display those
 export type AssignmentCongregation = {
@@ -153,10 +155,13 @@ export type AssignmentHistoryType = {
 export type S89DataType = {
   id: string;
   weekOf: string;
+  is_student: boolean;
   student_name: string;
-  assistant_name: string;
+  assistant_name?: string;
+  assignment_name?: string;
   assignment_date: string;
   part_number: string;
+  part_title?: string;
   main_hall: boolean;
   aux_class_1: boolean;
   aux_class_2?: boolean;

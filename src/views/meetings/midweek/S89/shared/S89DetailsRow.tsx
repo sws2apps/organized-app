@@ -1,31 +1,34 @@
 import { Text, View } from '@react-pdf/renderer';
 import { S89DetailsRowType } from './index.types';
 import styles from './index.styles';
+import fitTwoLines from './fitTwoLines';
 import { applyRTL, isRTL } from '@views/utils/pdf_utils';
 
 const S89DetailsRow = ({
-  field = '',
+  field,
   value = '',
-  align = 'left',
+  suffix = '',
   lang,
-}: S89DetailsRowType & { lang: string }) => {
+}: S89DetailsRowType) => {
   const rtlStyles = applyRTL(styles, lang);
-  const rtl = isRTL(lang);
+  const mark = isRTL(lang) ? '\u200f' : '';
+
+  const [first, second] = fitTwoLines({ field, text: value, suffix, lang });
 
   return (
-    <View style={rtlStyles.detailsRow}>
-      <Text style={rtlStyles.field}>
-        {rtl && '\u200f'}
-        {field}
-        {rtl && '\u200f'}
-      </Text>
-      <View style={{ ...rtlStyles.fieldValue, textAlign: rtl ? 'right' : align }}>
-        <Text style={rtlStyles.fieldValueText}>
-          {rtl && '\u200f'}
-          {value}
-          {rtl && '\u200f'}
+    <View style={rtlStyles.row}>
+      <View style={rtlStyles.detailsRow}>
+        <Text style={rtlStyles.field}>{`${mark}${field}${mark}`}</Text>
+        <Text style={[rtlStyles.fieldValue, rtlStyles.firstLine]}>
+          {`${mark}${first}${mark}`}
         </Text>
       </View>
+
+      {second && (
+        <View style={rtlStyles.detailsRow}>
+          <Text style={rtlStyles.fieldValue}>{`${mark}${second}${mark}`}</Text>
+        </View>
+      )}
     </View>
   );
 };

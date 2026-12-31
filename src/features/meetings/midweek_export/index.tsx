@@ -1,12 +1,14 @@
-import { Box, Stack } from '@mui/material';
+import { Box, FormControlLabel, RadioGroup, Stack } from '@mui/material';
 import IconLoading from '@components/icon_loading';
 import { useAppTranslation } from '@hooks/index';
+import { S89ScopeType } from '@definition/schedules';
 import { MidweekExportType } from './index.types';
 import useMidweekExport from './useMidweekExport';
 import Button from '@components/button';
 import Checkbox from '@components/checkbox';
 import Dialog from '@components/dialog';
 import DialogActions from '@components/dialog_actions';
+import Radio from '@components/radio';
 import Tabs from '@components/tabs';
 import Typography from '@components/typography';
 import S89TemplateSelector from './S89TemplateSelector';
@@ -23,6 +25,8 @@ const MidweekExport = ({ open, onClose }: MidweekExportType) => {
     exportS89,
     handleToggleS140,
     handleToggleS89,
+    S89Scope,
+    handleSelectS89Scope,
     S89Template,
     S140Template,
     handleSelectS140Template,
@@ -32,15 +36,13 @@ const MidweekExport = ({ open, onClose }: MidweekExportType) => {
   } = useMidweekExport(onClose);
 
   return (
-    <Dialog onClose={onClose} open={open} sx={{ position: 'relative' }}>
+    <Dialog onClose={onClose} open={open}>
       <Box
         sx={{
           display: 'flex',
           gap: '24px',
           flexDirection: 'column',
           width: '100%',
-          marginBottom: '110px',
-          overflow: 'auto',
         }}
       >
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -71,6 +73,28 @@ const MidweekExport = ({ open, onClose }: MidweekExportType) => {
             checked={exportS89}
             onChange={handleToggleS89}
           />
+          {exportS89 && (
+            <RadioGroup
+              row
+              aria-label={t('tr_assignmentFormS89')}
+              value={S89Scope}
+              onChange={(e) =>
+                handleSelectS89Scope(e.target.value as S89ScopeType)
+              }
+              sx={{ gap: '8px 16px', paddingLeft: '32px' }}
+            >
+              <FormControlLabel
+                value="students"
+                label={<Typography>{t('tr_studentAssignments')}</Typography>}
+                control={<Radio />}
+              />
+              <FormControlLabel
+                value="all"
+                label={<Typography>{t('tr_allAssignments')}</Typography>}
+                control={<Radio />}
+              />
+            </RadioGroup>
+          )}
         </Stack>
 
         <Tabs
@@ -97,14 +121,7 @@ const MidweekExport = ({ open, onClose }: MidweekExportType) => {
         />
       </Box>
 
-      <DialogActions
-        sx={{
-          position: 'absolute',
-          bottom: 0,
-          right: 0,
-          padding: '24px',
-        }}
-      >
+      <DialogActions>
         <Button variant="secondary" onClick={onClose}>
           {t('tr_cancel')}
         </Button>
