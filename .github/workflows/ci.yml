@@ -29,7 +29,7 @@ jobs:
         run: npm ci && npm i -D @rollup/rollup-linux-x64-gnu
 
       - name: Cypress run testing
-        uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601
+        uses: cypress-io/github-action@ff1bfba8c015f37c569bbd298653c288a1914cb6
         with:
           command-prefix: '--'
           install: false
