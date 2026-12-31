@@ -36,10 +36,12 @@ Font.register({
   ],
 });
 
+// Noto Sans ships without italics here, and an unknown style fails the whole PDF
 Font.register({
   family: 'NotoSans',
   fonts: [
     { src: NotoSansFontRegular, fontWeight: 400 },
+    { src: NotoSansFontRegular, fontWeight: 400, fontStyle: 'italic' },
     { src: NotoSansFontBold, fontWeight: 700 },
   ],
 });
@@ -48,6 +50,7 @@ Font.register({
   family: 'NotoSansSC',
   fonts: [
     { src: NotoSansSCFontRegular, fontWeight: 400 },
+    { src: NotoSansSCFontRegular, fontWeight: 400, fontStyle: 'italic' },
     { src: NotoSansSCFontBold, fontWeight: 700 },
   ],
 });
@@ -56,6 +59,7 @@ Font.register({
   family: 'NotoSansJP',
   fonts: [
     { src: NotoSansJPFontRegular, fontWeight: 400 },
+    { src: NotoSansJPFontRegular, fontWeight: 400, fontStyle: 'italic' },
     { src: NotoSansJPFontBold, fontWeight: 700 },
   ],
 });
@@ -64,6 +68,7 @@ Font.register({
   family: 'NotoSansHebrew',
   fonts: [
     { src: NotoSansHebrewRegular, fontWeight: 400 },
+    { src: NotoSansHebrewRegular, fontWeight: 400, fontStyle: 'italic' },
     { src: NotoSansHebrewBold, fontWeight: 700 },
   ],
 });

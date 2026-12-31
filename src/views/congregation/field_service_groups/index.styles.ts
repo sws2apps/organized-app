@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: '4px',
     padding: '6px 8px 6px 8px',
     borderWidth: '0.5px',
-    borderTop: '0px',
+    borderTopWidth: 0,
     borderColor: '#AAAAAA',
     borderStyle: 'solid',
     display: 'flex',
