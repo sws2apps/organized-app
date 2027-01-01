@@ -18,8 +18,8 @@
   "tr_type": "Είδος",
   "tr_sourceMaterial": "Υλικό πηγής",
   "tr_overwriteWithCustomData": "Αντικατάσταση με προσαρμοσμένα δεδομένα",
-  "tr_governingBodyUpdate": "Governing Body Update",
-  "tr_governingBodyUpdateTitle": "Governing Body Update #{{ number }}",
+  "tr_governingBodyUpdate": "Ενημέρωση από το Κυβερνών Σώμα",
+  "tr_governingBodyUpdateTitle": "Ενημέρωση από το Κυβερνών Σώμα #{{ number }}",
   "tr_title": "Τίτλος",
   "tr_addCustomMeetingPart": "Προσθήκη προσαρμοσμένου μέρους",
   "tr_appointedBrothers": "Διορισμένοι αδελφοί",
@@ -94,7 +94,7 @@
   "tr_exportS99": "Εξαγωγή S-99",
   "tr_alreadyInSchedule": "Ήδη στο πρόγραμμα",
   "tr_createS1": "Δημιούργησε αναφορά S-1",
-  "tr_recordS88": "Congregation meeting attendance record (S-88)",
+  "tr_recordS88": "Αρχείο παρευρισκομένων στις συναθροίσεις της εκκλησίας (S-88)",
   "tr_average": "Μέσος όρος",
   "tr_online": "Διαδικτυακά",
   "tr_present": "Παρόντες",
@@ -194,6 +194,6 @@
   "tr_watchtowerStudyOnly": "Μόνο Μελέτη Σκοπιάς",
   "tr_meetingPortion": "Μέρος συνάθροισης",
   "tr_specialTalkOnly": "Μόνο ειδική ομιλία",
-  "tr_hostCongregationShort": "Host",
+  "tr_hostCongregationShort": "Υποδοχής",
   "tr_outgoingSpeakersSchedule": "Πρόγραμμα ομιλητών για άλλες εκκλησίες"
 }

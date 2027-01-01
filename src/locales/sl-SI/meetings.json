@@ -156,7 +156,7 @@
   "tr_outgoingTalkDelete": "Izbriši govor, ki ga bo imel brat v drug občini",
   "tr_outgoingTalkDeleteDesc": "Ali si prepričan, da želiš izbrisati razpored tega govora, ki ga bodo imeli bratje v drugih občinah?",
   "tr_deliveredBy": "Predava: {{ name }}",
-  "tr_toCurrentWeek": "Do trenutnega tedna",
+  "tr_toCurrentWeek": "Pojdi na trenutni teden",
   "tr_recordAttendance": "Poročila o obisku",
   "tr_assignmentPreferences": "Nastavitve za naloge",
   "tr_linkedParts": "Povezane točke",
